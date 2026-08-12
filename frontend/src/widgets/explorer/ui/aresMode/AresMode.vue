@@ -117,6 +117,7 @@ import InputText from "primevue/inputtext";
 import SvgIcon from "@/shared/ui/svgIcon";
 import { mdiChevronRight } from "@mdi/js";
 import config from "@/widgets/explorer/config";
+import { useDefaultSource } from "@/widgets/explorer/lib/useDefaultSource";
 import type {
   Source,
   SourceRelease,
@@ -138,6 +139,7 @@ interface ReportOption {
 const route = useRoute();
 const router = useRouter();
 const store = useStore();
+const { getDefaultSource, getDefaultSourceRelease } = useDefaultSource();
 
 const hasData = computed(() => !!store.getters.getSelectedFolder);
 const conceptParam = computed(() => route.params.concept || null);
@@ -173,40 +175,20 @@ function changeFolder(folder: FolderOption): void {
   const sources = store.getters.getSources;
   if (!settings || !sources?.length) return;
 
-  const selectedSource: Source | null = store.getters.getSelectedSource;
-  const selectedRelease: SourceRelease | null =
-    store.getters.getSelectedRelease;
-
-  const defaultSourceKey = Object.keys(settings.defaultSources ?? {}).find(
-    (key) => sources.some((s: Source) => s.cdm_source_key === key)
-  );
-  const defaultSource: Source | undefined = sources.find(
-    (s: Source) => s.cdm_source_key === defaultSourceKey
-  );
-  const fallbackSource: Source = selectedSource ?? sources[0];
-
   if (folder.key === "datasource") {
-    const cdm = (defaultSource ?? fallbackSource).cdm_source_key;
-    router.push({ name: folder.key, params: { cdm } });
+    const result = getDefaultSource();
+    if (!result) return;
+    router.push({ name: folder.key, params: { cdm: result.cdm } });
     return;
   }
 
   if (folder.key === "cdm") {
-    if (defaultSource && !selectedRelease) {
-      const release = defaultSource.releases.find((r) =>
-        settings.defaultSources[defaultSource.cdm_source_key].includes(
-          r.release_id
-        )
-      )?.release_id;
-      router.push({
-        name: folder.key,
-        params: { cdm: defaultSource.cdm_source_key, release },
-      });
-    } else {
-      const cdm = fallbackSource.cdm_source_key;
-      const release = fallbackSource.releases[0].release_id;
-      router.push({ name: folder.key, params: { cdm, release } });
-    }
+    const result = getDefaultSourceRelease();
+    if (!result) return;
+    router.push({
+      name: folder.key,
+      params: { cdm: result.cdm, release: result.release },
+    });
     return;
   }
 
@@ -237,7 +219,10 @@ function changeReport(report: ReportOption): void {
 
 .explorer-dropdown-enter-active,
 .explorer-dropdown-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease, max-width 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    max-width 0.2s ease;
   overflow: hidden;
   max-width: 400px;
 }

@@ -105,7 +105,11 @@
       Select an outcome, database, TAR, and washout, then click Generate.
     </div>
 
-    <ResultsLoader :loader-state="loaderState" />
+    <ResultsLoader
+      :loader-state="loaderState"
+      :steps="jobSteps"
+      :progress="jobProgress"
+    />
   </div>
 </template>
 
@@ -132,6 +136,7 @@ import GenerateButton from "@/pages/strategus/characterization/shared/generateBu
 import { StrategusService } from "@/shared/api/aresApi/services/strategusService";
 import { useStore } from "vuex";
 import { useCharacterizationUrl } from "@/shared/lib/composables/useCharacterizationUrl";
+import { useCharacterizationJob } from "../shared/useCharacterizationJob";
 import SvgIcon from "@/shared/ui/svgIcon";
 import { mdiFullscreenExit } from "@mdi/js";
 import CsBinaryTable from "./csBinaryTable";
@@ -164,6 +169,11 @@ const props = defineProps({
 const emit = defineEmits(["state-change"]);
 
 const { updateUrl } = useCharacterizationUrl();
+const {
+  steps: jobSteps,
+  progress: jobProgress,
+  run: runScreenJob,
+} = useCharacterizationJob();
 
 const loading = ref(false);
 const showResults = ref(false);
@@ -194,7 +204,7 @@ const outcomeName = computed(() => selectedOutcome.value?.cohortName ?? "");
 const selectedDatabaseName = computed(
   () =>
     availableDatabases.value.find((d) => d.id === selectedDatabase.value)
-      ?.name ?? ""
+      ?.name ?? "",
 );
 
 const availableDatabases = useAvailableDatabases(toRef(props, "targetRow"));
@@ -213,47 +223,8 @@ watch(
   () => props.targetRow,
   () => {
     showResults.value = false;
-  }
+  },
 );
-
-async function fetchBinaryCaseSeries(targetId, outcomeId, databaseId, tar) {
-  const res = await StrategusService.characterization.getBinaryCaseSeries({
-    targetId,
-    outcomeId,
-    databaseId,
-    riskWindowStart: tar?.riskWindowStart,
-    riskWindowEnd: tar?.riskWindowEnd,
-    startAnchor: tar?.startAnchor,
-    endAnchor: tar?.endAnchor,
-  });
-  return res.data;
-}
-
-async function fetchContinuousCaseSeries(targetId, outcomeId, databaseId, tar) {
-  const res = await StrategusService.characterization.getContinuousCaseSeries({
-    targetId,
-    outcomeId,
-    databaseId,
-    riskWindowStart: tar?.riskWindowStart,
-    riskWindowEnd: tar?.riskWindowEnd,
-    startAnchor: tar?.startAnchor,
-    endAnchor: tar?.endAnchor,
-  });
-  return res.data;
-}
-
-async function fetchCaseCounts(targetId, outcomeId, databaseId, tar) {
-  const res = await StrategusService.characterization.getCaseCounts({
-    targetIds: [targetId],
-    outcomeIds: [outcomeId],
-    databaseIds: databaseId ? [databaseId] : undefined,
-    riskWindowStart: tar?.riskWindowStart,
-    riskWindowEnd: tar?.riskWindowEnd,
-    startAnchor: tar?.startAnchor,
-    endAnchor: tar?.endAnchor,
-  });
-  return res.data;
-}
 
 function pivotBinary(raw) {
   const map = new Map();
@@ -278,7 +249,7 @@ function pivotBinary(raw) {
     const row = map.get(key);
     const av = r.averageValue ?? 0;
     row[`sumValue_${r.type}`] =
-      av < 0 ? -Math.abs(r.sumValue ?? 0) : r.sumValue ?? 0;
+      av < 0 ? -Math.abs(r.sumValue ?? 0) : (r.sumValue ?? 0);
     row[`averageValue_${r.type}`] = av;
   }
   return [...map.values()];
@@ -355,11 +326,21 @@ async function generate() {
       return;
     }
 
-    const [rawBinary, rawContinuous, counts] = await Promise.all([
-      fetchBinaryCaseSeries(targetId, outcomeId, databaseId, tar),
-      fetchContinuousCaseSeries(targetId, outcomeId, databaseId, tar),
-      fetchCaseCounts(targetId, outcomeId, databaseId, tar),
-    ]);
+    const {
+      binaryCaseSeries: rawBinary,
+      continuousCaseSeries: rawContinuous,
+      caseCounts: counts,
+    } = await runScreenJob(() =>
+      StrategusService.characterization.getCaseSeriesScreen({
+        targetId,
+        outcomeId,
+        databaseId,
+        riskWindowStart: tar?.riskWindowStart,
+        riskWindowEnd: tar?.riskWindowEnd,
+        startAnchor: tar?.startAnchor,
+        endAnchor: tar?.endAnchor,
+      }),
+    );
 
     const pivotedBin = pivotBinary(rawBinary);
     const pivotedCont = pivotContinuous(rawContinuous);
@@ -372,13 +353,13 @@ async function generate() {
       (r) =>
         r.minPriorObservation === minObs &&
         r.casePostOutcomeDuration === postDur &&
-        r.casePreTargetDuration === preDur
+        r.casePreTargetDuration === preDur,
     );
     continuousRows.value = pivotedCont.filter(
       (r) =>
         r.minPriorObservation === minObs &&
         r.casePostOutcomeDuration === postDur &&
-        r.casePreTargetDuration === preDur
+        r.casePreTargetDuration === preDur,
     );
 
     binaryPhases.value = detectPhases(binaryRows.value, "sumValue");
@@ -450,7 +431,7 @@ onMounted(async () => {
   const url = props.initialUrlState;
   if (url?.outcomeId && outcomeOptions.value.length) {
     const match = outcomeOptions.value.find(
-      (o) => o.cohortId === url.outcomeId
+      (o) => o.cohortId === url.outcomeId,
     );
     if (match) selectedOutcome.value = match;
   }

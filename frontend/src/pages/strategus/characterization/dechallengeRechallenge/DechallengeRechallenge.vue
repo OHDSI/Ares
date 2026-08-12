@@ -67,7 +67,11 @@
       Select an outcome, then click Generate.
     </div>
 
-    <ResultsLoader :loader-state="loaderState" />
+    <ResultsLoader
+      :loader-state="loaderState"
+      :steps="jobSteps"
+      :progress="jobProgress"
+    />
   </div>
 </template>
 
@@ -85,6 +89,7 @@ import DrTable from "./drTable";
 
 import { StrategusService } from "@/shared/api/aresApi/services/strategusService";
 import { useStore } from "vuex";
+import { useCharacterizationJob } from "../shared/useCharacterizationJob";
 
 const store = useStore();
 
@@ -108,6 +113,12 @@ function exitFullscreen() {
   }, 230);
 }
 
+const {
+  steps: jobSteps,
+  progress: jobProgress,
+  run: runScreenJob,
+} = useCharacterizationJob();
+
 const loading = ref(false);
 const showResults = ref(false);
 const loaderState = ref("idle");
@@ -126,23 +137,8 @@ watch(
   () => {
     showResults.value = false;
     tableData.value = [];
-  }
+  },
 );
-
-async function fetchDechalRechalData(targetId: number, outcomeId: number) {
-  const res = await StrategusService.characterization.getDechallengeRechallenge(
-    [targetId],
-    [outcomeId]
-  );
-  return res.data;
-}
-
-async function fetchIsUniquePeople(cohortId: number) {
-  const res = await StrategusService.characterization.getCohortUniquePeople(
-    cohortId
-  );
-  return res.data;
-}
 
 async function generate() {
   if (!selectedOutcome.value || !props.targetRow) {
@@ -158,15 +154,16 @@ async function generate() {
     const targetId = props.targetRow.cohortId;
     const outcomeId = selectedOutcome.value.cohortId;
 
-    const [data, targetUnique, outcomeUnique] = await Promise.all([
-      fetchDechalRechalData(targetId, outcomeId),
-      fetchIsUniquePeople(targetId),
-      fetchIsUniquePeople(outcomeId),
-    ]);
+    const { data, targetUnique, outcomeUnique } = await runScreenJob(() =>
+      StrategusService.characterization.getDechallengeRechallengeScreen(
+        targetId,
+        outcomeId,
+      ),
+    );
 
     tableData.value = data;
-    targetWarning.value = targetUnique.isUnique;
-    outcomeWarning.value = outcomeUnique.isUnique;
+    targetWarning.value = targetUnique;
+    outcomeWarning.value = outcomeUnique;
     if (Date.now() - loadStart >= 600) {
       loaderState.value = "success";
       await new Promise((r) => setTimeout(r, 1100));
@@ -206,7 +203,7 @@ onMounted(async () => {
 
   if (url?.outcomeId && outcomeOptions.value.length) {
     const match = outcomeOptions.value.find(
-      (o) => o.cohortId === url.outcomeId
+      (o) => o.cohortId === url.outcomeId,
     );
     if (match) selectedOutcome.value = match;
   }

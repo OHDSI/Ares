@@ -30,6 +30,12 @@
       ],
       "#controllers/*": [
         "./src/controllers/*"
+      ],
+      "#services/*": [
+        "./src/services/*"
+      ],
+      "#mcp/*": [
+        "./src/mcp/*"
       ]
     },
     "noUncheckedIndexedAccess": true,

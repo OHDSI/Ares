@@ -24,6 +24,8 @@
         <ResultsLoader
           :loader-state="targetLoaderState"
           :text="'Loading targets'"
+          :steps="targetJobSteps"
+          :progress="targetJobProgress"
         />
       </div>
 
@@ -154,6 +156,8 @@
             <ResultsLoader
               :loader-state="outcomeLoaderState"
               :text="'Loading outcomes'"
+              :steps="outcomeJobSteps"
+              :progress="outcomeJobProgress"
             />
           </div>
         </div>
@@ -213,6 +217,7 @@ import { StrategusService } from "@/shared/api/aresApi/services/strategusService
 import { useCharacterizationUrl } from "@/shared/lib/composables/useCharacterizationUrl";
 import useRubberBandSelection from "@/shared/lib/composables/useRubberBandSelection";
 import CopyButton from "@/shared/lib/copyButton";
+import { useCharacterizationJob } from "../shared/useCharacterizationJob";
 
 const route = useRoute();
 const store = useStore();
@@ -304,6 +309,17 @@ const activeTab = ref(0);
 const initialUrlState = ref(null);
 const navKey = ref(0);
 
+const {
+  steps: targetJobSteps,
+  progress: targetJobProgress,
+  run: runTargetJob,
+} = useCharacterizationJob();
+const {
+  steps: outcomeJobSteps,
+  progress: outcomeJobProgress,
+  run: runOutcomeJob,
+} = useCharacterizationJob();
+
 const pillNavAnchor = ref(null);
 const pillNavVisible = ref(true);
 const stickyCtxItems = ref([]);
@@ -394,8 +410,9 @@ async function fetchTargetTable() {
   targetTableError.value = false;
   const loadStart = Date.now();
   try {
-    const res = await StrategusService.characterization.getTargetTable();
-    targetTable.value = res.data;
+    targetTable.value = await runTargetJob(() =>
+      StrategusService.characterization.getTargetTable(),
+    );
     if (Date.now() - loadStart >= 600) {
       targetLoaderState.value = "success";
       await new Promise((r) => setTimeout(r, 1100));
@@ -415,9 +432,10 @@ async function fetchOutcomeTable(targetId) {
   outcomeLoaderState.value = "loading";
   const loadStart = Date.now();
   try {
-    const res =
-      await StrategusService.characterization.getOutcomeTable(targetId);
-    const outcomes = res.data ?? [];
+    const outcomes =
+      (await runOutcomeJob(() =>
+        StrategusService.characterization.getOutcomeTable(targetId),
+      )) ?? [];
     if (outcomes.length) {
       try {
         const outcomeIds = outcomes.map((o) => o.cohortId);

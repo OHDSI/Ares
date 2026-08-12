@@ -263,6 +263,12 @@ export interface TimeToEventResult {
   timeScale: string;
 }
 
+export interface TimeToEventSourceRow {
+  databaseId: string;
+  databaseName: string;
+  totalEvents: number;
+}
+
 export interface DeChallengeRechallengeResult {
   databaseName: string;
   databaseId: string;

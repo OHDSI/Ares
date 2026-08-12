@@ -2,6 +2,7 @@ import { queryDb } from "#config/db.js";
 import logger from "#utils/logger.js";
 import { getCohortDefinitions, extractSubsetCohorts } from "../cohorts.js";
 import { getAdapter } from "./adapters/registry.js";
+import { withStep } from "#services/jobs/jobContext.js";
 import type { TargetTableOptions, OutcomeTableOptions } from "#types/index.js";
 
 type Row = Record<string, unknown>;
@@ -138,15 +139,17 @@ export async function getTargetTable({
   getCohortMethodInclusion = true,
   getSccsInclusion = true,
 }: TargetTableOptions): Promise<Row[]> {
-  const cohorts = (await getCohortDefinitions({ schema, slim: true })).map(
-    (r) => ({
-      cohortId: r["cohortDefinitionId"],
-      cohortName: r["cohortName"],
-      subsetParent: r["subsetParent"],
-      subsetDefinitionId: r["subsetDefinitionId"],
-      subsetDefinitionJson: r["subsetDefinitionJson"],
-    }),
-  ) as Row[];
+  const cohorts = (
+    await withStep("Fetching cohort definitions", () =>
+      getCohortDefinitions({ schema, slim: true }),
+    )
+  ).map((r) => ({
+    cohortId: r["cohortDefinitionId"],
+    cohortName: r["cohortName"],
+    subsetParent: r["subsetParent"],
+    subsetDefinitionId: r["subsetDefinitionId"],
+    subsetDefinitionJson: r["subsetDefinitionJson"],
+  })) as Row[];
 
   for (const c of cohorts) {
     c["subsetCohortId"] = extractSubsetCohorts(
@@ -164,10 +167,8 @@ export async function getTargetTable({
     c["parentName"] = parents.get(c["subsetParent"] as number) ?? null;
   }
 
-  const rawCounts = await fetchCohortCountsRaw(
-    schema,
-    cgTablePrefix,
-    databaseTable,
+  const rawCounts = await withStep("Fetching cohort counts", () =>
+    fetchCohortCountsRaw(schema, cgTablePrefix, databaseTable),
   );
   const counts = summarizeCounts(rawCounts);
 
@@ -181,8 +182,10 @@ export async function getTargetTable({
   const adapter = await getAdapter(schema);
 
   if (getIncidenceInclusion) {
-    const inc = await safeCall(() =>
-      adapter.getIncidenceTargets({ schema, cgTablePrefix, ciTablePrefix }),
+    const inc = await withStep("Fetching incidence data", () =>
+      safeCall(() =>
+        adapter.getIncidenceTargets({ schema, cgTablePrefix, ciTablePrefix }),
+      ),
     );
     if (inc)
       cohortCounts = leftMerge(
@@ -194,12 +197,14 @@ export async function getTargetTable({
   }
 
   if (getCharacterizationInclusion) {
-    const char = await safeCall(() =>
-      adapter.getCharacterizationTargets({
-        schema,
-        cgTablePrefix,
-        cTablePrefix,
-      }),
+    const char = await withStep("Fetching characterization data", () =>
+      safeCall(() =>
+        adapter.getCharacterizationTargets({
+          schema,
+          cgTablePrefix,
+          cTablePrefix,
+        }),
+      ),
     );
     if (char)
       cohortCounts = leftMerge(
@@ -211,8 +216,10 @@ export async function getTargetTable({
   }
 
   if (getPredictionInclusion) {
-    const pred = await safeCall(() =>
-      adapter.getPredictionTargets({ schema, cgTablePrefix, plpTablePrefix }),
+    const pred = await withStep("Fetching prediction data", () =>
+      safeCall(() =>
+        adapter.getPredictionTargets({ schema, cgTablePrefix, plpTablePrefix }),
+      ),
     );
     if (pred)
       cohortCounts = leftMerge(
@@ -224,8 +231,10 @@ export async function getTargetTable({
   }
 
   if (getCohortMethodInclusion) {
-    const cm = await safeCall(() =>
-      adapter.getCmTargets({ schema, cgTablePrefix, cmTablePrefix }),
+    const cm = await withStep("Fetching cohort method data", () =>
+      safeCall(() =>
+        adapter.getCmTargets({ schema, cgTablePrefix, cmTablePrefix }),
+      ),
     );
     if (cm)
       cohortCounts = leftMerge(
@@ -237,8 +246,10 @@ export async function getTargetTable({
   }
 
   if (getSccsInclusion) {
-    const sccs = await safeCall(() =>
-      adapter.getSccsTargets({ schema, cgTablePrefix, sccsTablePrefix }),
+    const sccs = await withStep("Fetching SCCS data", () =>
+      safeCall(() =>
+        adapter.getSccsTargets({ schema, cgTablePrefix, sccsTablePrefix }),
+      ),
     );
     if (sccs)
       cohortCounts = leftMerge(
@@ -284,56 +295,70 @@ export async function getOutcomeTable({
   const adapter = await getAdapter(schema);
 
   const [rawCohorts, rawCounts, inc, char, pred, cm, sccs] = await Promise.all([
-    getCohortDefinitions({ schema, slim: true }),
-    fetchCohortCountsRaw(schema, cgTablePrefix, databaseTable),
+    withStep("Fetching cohort definitions", () =>
+      getCohortDefinitions({ schema, slim: true }),
+    ),
+    withStep("Fetching cohort counts", () =>
+      fetchCohortCountsRaw(schema, cgTablePrefix, databaseTable),
+    ),
     getIncidenceInclusion
-      ? safeCall(() =>
-          adapter.getIncidenceOutcomes({
-            schema,
-            cgTablePrefix,
-            ciTablePrefix,
-            targetId,
-          }),
+      ? withStep("Fetching incidence data", () =>
+          safeCall(() =>
+            adapter.getIncidenceOutcomes({
+              schema,
+              cgTablePrefix,
+              ciTablePrefix,
+              targetId,
+            }),
+          ),
         )
       : null,
     getCharacterizationInclusion
-      ? safeCall(() =>
-          adapter.getCharacterizationOutcomes({
-            schema,
-            cgTablePrefix,
-            cTablePrefix,
-            targetId,
-          }),
+      ? withStep("Fetching characterization data", () =>
+          safeCall(() =>
+            adapter.getCharacterizationOutcomes({
+              schema,
+              cgTablePrefix,
+              cTablePrefix,
+              targetId,
+            }),
+          ),
         )
       : null,
     getPredictionInclusion
-      ? safeCall(() =>
-          adapter.getPredictionOutcomes({
-            schema,
-            cgTablePrefix,
-            plpTablePrefix,
-            targetId,
-          }),
+      ? withStep("Fetching prediction data", () =>
+          safeCall(() =>
+            adapter.getPredictionOutcomes({
+              schema,
+              cgTablePrefix,
+              plpTablePrefix,
+              targetId,
+            }),
+          ),
         )
       : null,
     getCohortMethodInclusion
-      ? safeCall(() =>
-          adapter.getCmOutcomes({
-            schema,
-            cgTablePrefix,
-            cmTablePrefix,
-            targetId,
-          }),
+      ? withStep("Fetching cohort method data", () =>
+          safeCall(() =>
+            adapter.getCmOutcomes({
+              schema,
+              cgTablePrefix,
+              cmTablePrefix,
+              targetId,
+            }),
+          ),
         )
       : null,
     getSccsInclusion
-      ? safeCall(() =>
-          adapter.getSccsOutcomes({
-            schema,
-            cgTablePrefix,
-            sccsTablePrefix,
-            targetId,
-          }),
+      ? withStep("Fetching SCCS data", () =>
+          safeCall(() =>
+            adapter.getSccsOutcomes({
+              schema,
+              cgTablePrefix,
+              sccsTablePrefix,
+              targetId,
+            }),
+          ),
         )
       : null,
   ]);

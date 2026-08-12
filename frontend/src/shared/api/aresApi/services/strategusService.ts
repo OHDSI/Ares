@@ -40,6 +40,19 @@ export const StrategusService = {
         {},
       );
     },
+    getJobStatus(jobId: string) {
+      return apiService(
+        {
+          url: `${environment.ARES_API_URL}/api/characterization/jobs/${jobId}`,
+          baseURL: "./",
+          method: "get",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        },
+        {},
+      );
+    },
     getCohortBinary(
       targetIds: number[],
       databaseIds?: string[],
@@ -125,6 +138,104 @@ export const StrategusService = {
             databaseId,
             dechallengeStopInterval,
             dechallengeEvaluationWindow,
+            schema: _currentSchema,
+          },
+        },
+        {},
+      );
+    },
+    getRiskFactorsScreen(params: {
+      targetId: number;
+      outcomeId: number;
+      databaseIds?: string[];
+      riskWindowStart?: number;
+      riskWindowEnd?: number;
+      startAnchor?: string;
+      endAnchor?: string;
+    }) {
+      return apiService(
+        {
+          url: `${environment.ARES_API_URL}/api/characterization/risk-factors-screen`,
+          baseURL: "./",
+          method: "get",
+          headers: { "Content-Type": "application/json" },
+          params: {
+            targetId: params.targetId,
+            outcomeId: params.outcomeId,
+            databaseId: params.databaseIds?.join(","),
+            riskWindowStart: params.riskWindowStart,
+            riskWindowEnd: params.riskWindowEnd,
+            startAnchor: params.startAnchor,
+            endAnchor: params.endAnchor,
+            schema: _currentSchema,
+          },
+        },
+        {},
+      );
+    },
+    getCaseSeriesScreen(params: {
+      targetId: number;
+      outcomeId: number;
+      databaseId?: string;
+      riskWindowStart?: number;
+      riskWindowEnd?: number;
+      startAnchor?: string;
+      endAnchor?: string;
+    }) {
+      return apiService(
+        {
+          url: `${environment.ARES_API_URL}/api/characterization/case-series-screen`,
+          baseURL: "./",
+          method: "get",
+          headers: { "Content-Type": "application/json" },
+          params: { ...params, schema: _currentSchema },
+        },
+        {},
+      );
+    },
+    getDechallengeRechallengeScreen(targetId: number, outcomeId: number) {
+      return apiService(
+        {
+          url: `${environment.ARES_API_URL}/api/characterization/dechallenge-rechallenge-screen`,
+          baseURL: "./",
+          method: "get",
+          headers: { "Content-Type": "application/json" },
+          params: { targetId, outcomeId, schema: _currentSchema },
+        },
+        {},
+      );
+    },
+    getCohortComparisonScreen(targetIds: number[], databaseIds?: string[]) {
+      return apiService(
+        {
+          url: `${environment.ARES_API_URL}/api/characterization/cohort-comparison-screen`,
+          baseURL: "./",
+          method: "get",
+          headers: { "Content-Type": "application/json" },
+          params: {
+            targetIds: targetIds.join(","),
+            databaseIds: databaseIds ? databaseIds.join(",") : undefined,
+            schema: _currentSchema,
+          },
+        },
+        {},
+      );
+    },
+    getDatabaseComparisonScreen(
+      targetIds: number[],
+      databaseIds: string[],
+      minThreshold = 0,
+    ) {
+      return apiService(
+        {
+          url: `${environment.ARES_API_URL}/api/characterization/database-comparison-screen`,
+          baseURL: "./",
+          method: "get",
+          headers: { "Content-Type": "application/json" },
+          params: {
+            targetIds: targetIds.join(","),
+            databaseIds: databaseIds.join(","),
+            minThreshold,
             schema: _currentSchema,
           },
         },

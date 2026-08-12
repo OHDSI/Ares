@@ -81,8 +81,7 @@ const createAnnotation = async (
       [chart_id],
     );
     let chart = chartResult.getRowObjects()?.[0] as unknown as
-      | Chart
-      | undefined;
+      Chart | undefined;
 
     if (!chart) {
       const chartId = crypto.randomUUID();
@@ -450,6 +449,147 @@ const getPaginatedAnnotations = async (
   }
 };
 
+export interface AiAnnotationScope {
+  source: string[];
+  concept: string[];
+  release: string[];
+}
+
+export interface AiAnnotationMatch {
+  title: string;
+  description: string;
+  reportName: string | null;
+  domainName: string | null;
+  chartName: string;
+  createdBy: string;
+  createdAt: number;
+  scope: AiAnnotationScope | null;
+}
+
+interface AiAnnotationRow extends Record<string, unknown> {
+  annotation_id: string;
+  created_by: string;
+  created_at: DuckDBTimestamp;
+  bodyTitle: string | null;
+  bodyDescription: string | null;
+  chart_name: string;
+  report_name: string;
+  domain_name: string | null;
+  scopeValue: string | null;
+}
+
+const toStringArray = (value: unknown): string[] =>
+  Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+
+const normalizeAiAnnotationScope = (
+  value: unknown,
+): AiAnnotationScope | null => {
+  if (!value || typeof value !== "object") return null;
+  const v = value as Record<string, unknown>;
+  return {
+    source: toStringArray(v.source),
+    concept: toStringArray(v.concept),
+    release: toStringArray(v.release),
+  };
+};
+
+const SEARCHABLE_COLUMNS = [
+  "ab.title",
+  "ab.description",
+  "an.title",
+  "an.description",
+  "c.report_name",
+  "c.domain_name",
+  "c.chart_name",
+  "a.created_by",
+];
+
+export const searchAnnotationsForAi = async (
+  connection: DuckDBConnection,
+  query: string | undefined,
+  limit: number,
+): Promise<{ annotations: AiAnnotationMatch[]; totalCount: number }> => {
+  try {
+    const tokens = (query ?? "")
+      .split(/\s+/)
+      .map((t) => t.trim())
+      .filter((t) => t.length >= 2);
+
+    let whereClause = "";
+    let params: string[] = [];
+    if (tokens.length > 0) {
+      const tokenClauses = tokens.map(
+        () =>
+          `(${SEARCHABLE_COLUMNS.map((col) => `${col} ILIKE ?`).join(" OR ")})`,
+      );
+      whereClause = ` AND (${tokenClauses.join(" OR ")})`;
+      params = tokens.flatMap((t) => SEARCHABLE_COLUMNS.map(() => `%${t}%`));
+    }
+
+    const countQuery = `
+      SELECT COUNT(DISTINCT a.id) AS count
+      FROM charts c
+      JOIN annotations a ON c.id = a.viz_id
+      LEFT JOIN annotations_body ab ON a.id = ab.annotation_id
+      LEFT JOIN annotations_notes an ON a.id = an.annotation_id
+      WHERE a.deleted_at IS NULL
+      ${whereClause};
+    `;
+    const countResult = await connection.runAndReadAll(countQuery, params);
+    const totalCount = Number(countResult.getRowObjects()[0]?.["count"] ?? 0);
+
+    const dataQuery = `
+      SELECT DISTINCT
+        a.id AS annotation_id,
+        a.created_by,
+        a.created_at,
+        ab.title AS bodyTitle,
+        ab.description AS bodyDescription,
+        am.scope_value AS scopeValue,
+        c.chart_name,
+        c.report_name,
+        c.domain_name
+      FROM charts c
+      JOIN annotations a ON c.id = a.viz_id
+      LEFT JOIN annotations_body ab ON a.id = ab.annotation_id
+      LEFT JOIN annotations_notes an ON a.id = an.annotation_id
+      LEFT JOIN annotations_metadata am ON a.id = am.annotation_id
+      WHERE a.deleted_at IS NULL
+      ${whereClause}
+      ORDER BY a.created_at DESC
+      LIMIT ?;
+    `;
+    const dataResult = await connection.runAndReadAll(dataQuery, [
+      ...params,
+      limit,
+    ]);
+    const rows = dataResult.getRowObjects() as AiAnnotationRow[];
+
+    return {
+      annotations: rows.map((row) => ({
+        title: row.bodyTitle ?? "",
+        description: row.bodyDescription ?? "",
+        reportName: row.report_name ?? null,
+        domainName: row.domain_name ?? null,
+        chartName: row.chart_name,
+        createdBy: row.created_by,
+        createdAt: toMs(row.created_at),
+        scope: row.scopeValue
+          ? normalizeAiAnnotationScope(safeParse(row.scopeValue))
+          : null,
+      })) as AiAnnotationMatch[],
+      totalCount,
+    };
+  } catch (error) {
+    logger.error(
+      `searchAnnotationsForAi: ${error instanceof Error ? error.message : String(error)}`,
+    );
+    throw new Error("Unable to search annotations", { cause: error });
+  }
+};
+
 const getAnnotation = async (
   connection: DuckDBConnection,
   annotationId: string,
@@ -461,8 +601,7 @@ const getAnnotation = async (
       [annotationId],
     );
     const annotation = annotationResult.getRowObjects()?.[0] as
-      | Record<string, unknown>
-      | undefined;
+      Record<string, unknown> | undefined;
 
     if (!annotation) {
       logger.warn(`getAnnotation: annotation ${annotationId} not found`);
@@ -473,24 +612,21 @@ const getAnnotation = async (
       [annotationId],
     );
     const coordinates = coordResult.getRowObjects()?.[0] as unknown as
-      | AnnotationCoordinates
-      | undefined;
+      AnnotationCoordinates | undefined;
 
     const metaResult = await connection.runAndReadAll(
       `SELECT scope_type AS type, scope_value AS value FROM annotations_metadata WHERE annotation_id = ?`,
       [annotationId],
     );
     const metadata = metaResult.getRowObjects()?.[0] as
-      | { type: string; value: string }
-      | undefined;
+      { type: string; value: string } | undefined;
 
     const bodyResult = await connection.runAndReadAll(
       `SELECT title, description FROM annotations_body WHERE annotation_id = ?`,
       [annotationId],
     );
     const body = bodyResult.getRowObjects()?.[0] as
-      | { title: string; description: string }
-      | undefined;
+      { title: string; description: string } | undefined;
 
     const notesResult = await connection.runAndReadAll(
       `SELECT note_id AS id, title, description, created_at AS createdAt, updated_at AS updatedAt,

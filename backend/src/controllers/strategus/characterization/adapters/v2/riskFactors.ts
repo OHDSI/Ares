@@ -17,6 +17,17 @@ import type {
 } from "#types/index.js";
 import type { NamedParams } from "#types/index.js";
 
+/**
+ * standardized_mean_difference is stored as a raw Postgres float and can be
+ * NaN (0/0 in the underlying pooled-SD calculation, not just null/undefined),
+ * which `?? 0` does not catch. Normalize the same way v1's adapter already
+ * guards its own SMD division (denom === 0 -> 0).
+ */
+function normalizeSmd(value: unknown): number {
+  const num = value as number | null | undefined;
+  return num == null || Number.isNaN(num) ? 0 : num;
+}
+
 export async function getCaseCounts({
   schema,
   cTablePrefix = "c_",
@@ -358,8 +369,8 @@ export async function getBinaryRiskFactors({
     caseAverage: r["caseAverageValue"] as number,
     nonCaseCount: r["nonCaseSumValue"] as number,
     nonCaseAverage: r["nonCaseAverageValue"] as number,
-    SMD: r["standardizedMeanDifference"] as number,
-    absSMD: Math.abs((r["standardizedMeanDifference"] as number) ?? 0),
+    SMD: normalizeSmd(r["standardizedMeanDifference"]),
+    absSMD: Math.abs(normalizeSmd(r["standardizedMeanDifference"])),
   }));
 }
 
@@ -522,7 +533,7 @@ export async function getContinuousRiskFactors({
     targetP25Value: r["nonCaseP25Value"] as number,
     targetP75Value: r["nonCaseP75Value"] as number,
     targetP90Value: r["nonCaseP90Value"] as number,
-    SMD: r["standardizedMeanDifference"] as number,
-    absSMD: Math.abs((r["standardizedMeanDifference"] as number) ?? 0),
+    SMD: normalizeSmd(r["standardizedMeanDifference"]),
+    absSMD: Math.abs(normalizeSmd(r["standardizedMeanDifference"])),
   }));
 }

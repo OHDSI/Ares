@@ -27,6 +27,7 @@ import LocationReport from "@/pages/reports/release/Location";
 import NetworkAnnotationsReport from "@/pages/reports/network/networkAnnotationsReport";
 import CostTable from "@/pages/reports/release/CostTable";
 import WebApiInfo from "@/pages/info/webApiInfo";
+import GotoReport from "@/pages/info/goto";
 import Strategus from "@/pages/strategus/strategus";
 
 import { RouteRecordRaw } from "vue-router";
@@ -57,6 +58,12 @@ export const routes: RouteRecordRaw[] = [
       },
       // { path: "/home", name: "home", components: { reportsView: Home } },
     ],
+  },
+
+  {
+    path: "/goto/:reportRouteName",
+    name: "goto",
+    components: { main: GotoReport },
   },
 
   {

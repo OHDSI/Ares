@@ -103,7 +103,11 @@
       Select a comparator and database, then click Generate.
     </div>
 
-    <ResultsLoader :loader-state="loaderState" />
+    <ResultsLoader
+      :loader-state="loaderState"
+      :steps="jobSteps"
+      :progress="jobProgress"
+    />
   </div>
 </template>
 
@@ -134,6 +138,7 @@ import CcContinuousTable from "./ccContinuousTable";
 
 import { StrategusService } from "@/shared/api/aresApi/services/strategusService";
 import { useCharacterizationUrl } from "@/shared/lib/composables/useCharacterizationUrl";
+import { useCharacterizationJob } from "../shared/useCharacterizationJob";
 
 const props = defineProps({
   targetRow: { type: Object },
@@ -144,6 +149,11 @@ const props = defineProps({
 const emit = defineEmits(["state-change"]);
 
 const { updateUrl } = useCharacterizationUrl();
+const {
+  steps: jobSteps,
+  progress: jobProgress,
+  run: runScreenJob,
+} = useCharacterizationJob();
 
 const loading = ref(false);
 const showResults = ref(false);
@@ -193,18 +203,18 @@ const availableDatabases = useAvailableDatabases(toRef(props, "targetRow"));
 
 const comparatorOptions = computed(() =>
   (props.targetTable ?? []).filter(
-    (r) => r.cohortComparator === 1 && r.cohortId !== props.targetRow?.cohortId
-  )
+    (r) => r.cohortComparator === 1 && r.cohortId !== props.targetRow?.cohortId,
+  ),
 );
 
 const targetName = computed(() => props.targetRow?.cohortName ?? "");
 const comparatorName = computed(
-  () => selectedComparator.value?.cohortName ?? ""
+  () => selectedComparator.value?.cohortName ?? "",
 );
 const selectedDatabaseName = computed(
   () =>
     availableDatabases.value.find((d) => d.id === selectedDatabase.value)
-      ?.name ?? ""
+      ?.name ?? "",
 );
 
 watch(
@@ -215,24 +225,8 @@ watch(
     continuousRows.value = [];
     covRef.value = [];
     selectedComparator.value = null;
-  }
+  },
 );
-
-async function fetchBinaryData(targetIds, databaseId) {
-  const res = await StrategusService.characterization.getCohortBinary(
-    targetIds,
-    [databaseId]
-  );
-  return res.data;
-}
-
-async function fetchContinuousData(targetIds, databaseId) {
-  const res = await StrategusService.characterization.getCohortContinuous(
-    targetIds,
-    [databaseId]
-  );
-  return res.data;
-}
 
 async function generate() {
   if (
@@ -255,7 +249,12 @@ async function generate() {
     ];
     const dbId = selectedDatabase.value;
 
-    const binaryResult = await fetchBinaryData(targetIds, dbId);
+    const { binary: binaryResult, continuous: continuousResult } =
+      await runScreenJob(() =>
+        StrategusService.characterization.getCohortComparisonScreen(targetIds, [
+          dbId,
+        ]),
+      );
 
     if (!binaryResult.covRef?.length || binaryResult.covRef.length < 2) {
       showResults.value = false;
@@ -269,9 +268,8 @@ async function generate() {
       ...(r.covariateNameParsed ?? {}),
     }));
 
-    const continuousResult = await fetchContinuousData(targetIds, dbId);
-    continuousRows.value = (continuousResult.covariates ?? []).map(
-      (r: any) => ({ ...r, ...(r.covariateNameParsed ?? {}) })
+    continuousRows.value = (continuousResult?.covariates ?? []).map(
+      (r: any) => ({ ...r, ...(r.covariateNameParsed ?? {}) }),
     );
 
     if (Date.now() - loadStart >= 600) {
@@ -325,7 +323,7 @@ onMounted(async () => {
 
   if (url?.comparatorId && comparatorOptions.value.length) {
     const match = comparatorOptions.value.find(
-      (c) => c.cohortId === url.comparatorId
+      (c) => c.cohortId === url.comparatorId,
     );
     if (match) selectedComparator.value = match;
   }

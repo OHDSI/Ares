@@ -118,7 +118,11 @@
       Generate.
     </div>
 
-    <ResultsLoader :loader-state="loaderState" />
+    <ResultsLoader
+      :loader-state="loaderState"
+      :steps="jobSteps"
+      :progress="jobProgress"
+    />
   </div>
 </template>
 
@@ -146,6 +150,7 @@ import MultiSelect from "primevue/multiselect";
 import GenerateButton from "@/pages/strategus/characterization/shared/generateButton";
 import { StrategusService } from "@/shared/api/aresApi/services/strategusService";
 import { useCharacterizationUrl } from "@/shared/lib/composables/useCharacterizationUrl";
+import { useCharacterizationJob } from "../shared/useCharacterizationJob";
 import RfBinaryTable from "./rfBinaryTable";
 import RfContinuousTable from "./rfContinuousTable";
 
@@ -159,6 +164,11 @@ const props = defineProps({
 const emit = defineEmits(["state-change"]);
 
 const { updateUrl } = useCharacterizationUrl();
+const {
+  steps: jobSteps,
+  progress: jobProgress,
+  run: runScreenJob,
+} = useCharacterizationJob();
 
 const loading = ref(false);
 const showResults = ref(false);
@@ -195,7 +205,7 @@ const outcomeName = computed(() => selectedOutcome.value?.cohortName ?? "");
 const selectedDatabaseNames = computed(() =>
   availableDatabases.value
     .filter((d) => selectedDatabases.value.includes(d.id))
-    .map((d) => d.name)
+    .map((d) => d.name),
 );
 
 const { tarOptions, tarValues, washoutOptions } =
@@ -213,7 +223,7 @@ watch(
   () => props.targetRow,
   () => {
     showResults.value = false;
-  }
+  },
 );
 
 function pivotBinary(rows: any[]) {
@@ -310,59 +320,6 @@ function pivotContinuous(rows: any[]) {
   return { rfRef, pivoted: [...covMap.values()] };
 }
 
-async function fetchCaseCounts(targetId, outcomeId, databaseIds, tar) {
-  const res = await StrategusService.characterization.getCaseCounts({
-    targetIds: [targetId],
-    outcomeIds: [outcomeId],
-    databaseIds: databaseIds?.length ? databaseIds : undefined,
-    riskWindowStart: tar?.riskWindowStart,
-    riskWindowEnd: tar?.riskWindowEnd,
-    startAnchor: tar?.startAnchor,
-    endAnchor: tar?.endAnchor,
-  });
-  return res.data;
-}
-
-async function fetchCaseTargetCounts(targetId, outcomeId, databaseIds) {
-  const res = await StrategusService.characterization.getCaseTargetCounts({
-    targetIds: [targetId],
-    outcomeIds: [outcomeId],
-    databaseIds: databaseIds?.length ? databaseIds : undefined,
-  });
-  return res.data;
-}
-
-async function fetchBinaryRiskFactors(targetId, outcomeId, databaseIds, tar) {
-  const res = await StrategusService.characterization.getBinaryRiskFactors({
-    targetId,
-    outcomeId,
-    databaseIds: databaseIds?.length ? databaseIds : undefined,
-    riskWindowStart: tar?.riskWindowStart,
-    riskWindowEnd: tar?.riskWindowEnd,
-    startAnchor: tar?.startAnchor,
-    endAnchor: tar?.endAnchor,
-  });
-  return res.data;
-}
-
-async function fetchContinuousRiskFactors(
-  targetId,
-  outcomeId,
-  databaseIds,
-  tar
-) {
-  const res = await StrategusService.characterization.getContinuousRiskFactors({
-    targetId,
-    outcomeId,
-    databaseIds: databaseIds?.length ? databaseIds : undefined,
-    riskWindowStart: tar?.riskWindowStart,
-    riskWindowEnd: tar?.riskWindowEnd,
-    startAnchor: tar?.startAnchor,
-    endAnchor: tar?.endAnchor,
-  });
-  return res.data;
-}
-
 async function generate() {
   if (
     !selectedOutcome.value ||
@@ -391,16 +348,26 @@ async function generate() {
       return;
     }
 
-    const [caseCounts, targetCounts, binary, continuous] = await Promise.all([
-      fetchCaseCounts(targetId, outcomeId, databaseIds, tar),
-      fetchCaseTargetCounts(targetId, outcomeId, databaseIds),
-      fetchBinaryRiskFactors(targetId, outcomeId, databaseIds, tar),
-      fetchContinuousRiskFactors(targetId, outcomeId, databaseIds, tar),
-    ]);
+    const {
+      caseCounts,
+      targetCounts,
+      binaryRiskFactors: binary,
+      continuousRiskFactors: continuous,
+    } = await runScreenJob(() =>
+      StrategusService.characterization.getRiskFactorsScreen({
+        targetId,
+        outcomeId,
+        databaseIds: databaseIds?.length ? databaseIds : undefined,
+        riskWindowStart: tar?.riskWindowStart,
+        riskWindowEnd: tar?.riskWindowEnd,
+        startAnchor: tar?.startAnchor,
+        endAnchor: tar?.endAnchor,
+      }),
+    );
 
     const washout = selectedWashout.value;
     const firstCaseRow = caseCounts.find(
-      (r) => String(r.outcomeWashoutDays) === String(washout)
+      (r) => String(r.outcomeWashoutDays) === String(washout),
     );
     helpTextObs.value = firstCaseRow?.minPriorObservation ?? 365;
 
@@ -415,13 +382,13 @@ async function generate() {
       if (String(r.outcomeWashoutDays) === String(washout)) {
         targetCountByDb.set(
           r.databaseId,
-          r.withoutExcludedPersonCount ?? r.personCount ?? 0
+          r.withoutExcludedPersonCount ?? r.personCount ?? 0,
         );
       }
     }
 
     const filteredBinary = (binary ?? []).filter(
-      (r) => String(r.outcomeWashoutDays) === String(washout)
+      (r) => String(r.outcomeWashoutDays) === String(washout),
     );
     const filteredContinuous = (continuous ?? [])
       .filter((r) => String(r.outcomeWashoutDays) === String(washout))
@@ -486,7 +453,7 @@ const generateDisabled = computed(() => {
     selectedDatabases.value.length ===
       lastGeneratedConfig.value.selectedDatabaseIds?.length &&
     selectedDatabases.value.every((id) =>
-      lastGeneratedConfig.value.selectedDatabaseIds.includes(id)
+      lastGeneratedConfig.value.selectedDatabaseIds.includes(id),
     );
   return (
     sameIds &&
@@ -520,14 +487,14 @@ onMounted(async () => {
 
   if (url?.outcomeId && outcomeOptions.value.length) {
     const match = outcomeOptions.value.find(
-      (o) => o.cohortId === url.outcomeId
+      (o) => o.cohortId === url.outcomeId,
     );
     if (match) selectedOutcome.value = match;
   }
 
   if (url?.databaseIds?.length) {
     const valid = url.databaseIds.filter((id) =>
-      availableDatabases.value.some((d) => d.id === id)
+      availableDatabases.value.some((d) => d.id === id),
     );
     if (valid.length) selectedDatabases.value = valid;
   } else if (
@@ -600,7 +567,9 @@ onMounted(async () => {
   color: var(--color-text-subtle);
   padding: 4px;
   border-radius: 4px;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .fullscreen-btn:hover {

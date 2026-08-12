@@ -8,6 +8,8 @@ import {
 } from "#shared/queryHelpers.js";
 import schemaResolver from "#middleware/schemaResolver.js";
 import { ok, err } from "#shared/response.js";
+import { createJob, getJob } from "#services/jobs/jobStore.js";
+import { runJob } from "#services/jobs/runJob.js";
 import {
   getTargetTable,
   getOutcomeTable,
@@ -15,21 +17,25 @@ import {
 import {
   getCharacterizationCohortBinary,
   getCharacterizationCohortContinuous,
+  getCohortComparisonScreen,
 } from "#controllers/strategus/characterization/cohortComparison.js";
 import {
   getDechallengeRechallenge,
   getDechallengeRechallengeFails,
+  getDechallengeRechallengeScreen,
 } from "#controllers/strategus/characterization/dechallengeRechallenge.js";
 import {
   getCaseCounts,
   getCaseTargetCounts,
   getBinaryRiskFactors,
   getContinuousRiskFactors,
+  getRiskFactorsScreen,
 } from "#controllers/strategus/characterization/riskFactors.js";
 import { getTimeToEvent } from "#controllers/strategus/characterization/timeToEvent.js";
 import {
   getBinaryCaseSeries,
   getContinuousCaseSeries,
+  getCaseSeriesScreen,
 } from "#controllers/strategus/characterization/caseSeries.js";
 import { getIncidenceRates } from "#controllers/strategus/characterization/incidence.js";
 import { getOutcomeDataAvailability } from "#controllers/strategus/characterization/outcomeAvailable.js";
@@ -37,18 +43,59 @@ import { getCohortUniquePeople } from "#controllers/strategus/cohorts.js";
 
 const router = express.Router();
 
+const TARGET_OUTCOME_JOB_STEPS = [
+  "Fetching cohort definitions",
+  "Fetching cohort counts",
+  "Fetching incidence data",
+  "Fetching characterization data",
+];
+
+const RISK_FACTORS_JOB_STEPS = [
+  "Fetching case counts",
+  "Fetching target counts",
+  "Fetching binary risk factors",
+  "Fetching continuous risk factors",
+];
+
+const CASE_SERIES_JOB_STEPS = [
+  "Fetching binary case series",
+  "Fetching continuous case series",
+  "Fetching case counts",
+];
+
+const DECHALLENGE_RECHALLENGE_JOB_STEPS = [
+  "Fetching dechallenge/rechallenge data",
+  "Fetching target uniqueness",
+  "Fetching outcome uniqueness",
+];
+
+const COHORT_COMPARISON_JOB_STEPS = [
+  "Fetching binary data",
+  "Fetching continuous data",
+];
+
+const DATABASE_COMPARISON_JOB_STEPS = [
+  "Fetching binary data",
+  "Fetching continuous data",
+];
+
 const PATH_LABELS: Record<string, string> = {
   "binary-risk-factors": "Risk Factors",
   "continuous-risk-factors": "Risk Factors",
   "case-counts": "Risk Factors",
   "case-target-counts": "Risk Factors",
+  "risk-factors-screen": "Risk Factors",
   "binary-case-series": "Case Series",
   "continuous-case-series": "Case Series",
+  "case-series-screen": "Case Series",
   "dechallenge-rechallenge": "Dechallenge / Rechallenge",
   "dechallenge-rechallenge-fails": "Dechallenge / Rechallenge",
+  "dechallenge-rechallenge-screen": "Dechallenge / Rechallenge",
   "incidence-rates": "Cohort Incidence",
   "cohort-binary": "Cohort Comparison",
   "cohort-continuous": "Cohort Comparison",
+  "cohort-comparison-screen": "Cohort Comparison",
+  "database-comparison-screen": "Database Comparison",
   "time-to-event": "Time to Event",
   "target-table": "Summaries",
   "outcome-table": "Summaries",
@@ -121,27 +168,71 @@ router.get(
 );
 
 router.get(
+  "/api/characterization/cohort-comparison-screen",
+  (req: Request, res: Response) => {
+    const { targetIds, databaseIds } = req.query as Record<
+      string,
+      string | undefined
+    >;
+    if (!targetIds) {
+      return res.status(400).json(err("targetIds query parameter is required"));
+    }
+    const job = createJob(COHORT_COMPARISON_JOB_STEPS);
+    runJob(job.id, () =>
+      getCohortComparisonScreen({
+        schema: req.resolvedSchema,
+        targetIds: parseIntList(targetIds),
+        databaseIds: databaseIds ? databaseIds.split(",") : null,
+        minCovRefLength: 2,
+      }),
+    );
+    res.status(202).json(ok({ jobId: job.id }));
+  },
+);
+
+router.get(
+  "/api/characterization/database-comparison-screen",
+  (req: Request, res: Response) => {
+    const { targetIds, databaseIds, minThreshold } = req.query as Record<
+      string,
+      string | undefined
+    >;
+    if (!targetIds) {
+      return res.status(400).json(err("targetIds query parameter is required"));
+    }
+    const job = createJob(DATABASE_COMPARISON_JOB_STEPS);
+    runJob(job.id, () =>
+      getCohortComparisonScreen({
+        schema: req.resolvedSchema,
+        targetIds: parseIntList(targetIds),
+        databaseIds: databaseIds ? databaseIds.split(",") : null,
+        minThreshold: parseFloatParam(minThreshold) ?? 0,
+        minCovRefLength: 1,
+      }),
+    );
+    res.status(202).json(ok({ jobId: job.id }));
+  },
+);
+
+router.get(
   "/api/characterization/target-table",
-  async (req: Request, res: Response) => {
-    try {
-      const rows = await getTargetTable({
+  (req: Request, res: Response) => {
+    const job = createJob(TARGET_OUTCOME_JOB_STEPS);
+    runJob(job.id, () =>
+      getTargetTable({
         schema: req.resolvedSchema,
         getPredictionInclusion: false,
         getCohortMethodInclusion: false,
         getSccsInclusion: false,
-      });
-      res.json(ok(rows));
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      logger.error(`target-table: ${message}`);
-      res.status(500).json(err(message));
-    }
+      }),
+    );
+    res.status(202).json(ok({ jobId: job.id }));
   },
 );
 
 router.get(
   "/api/characterization/outcome-table",
-  async (req: Request, res: Response) => {
+  (req: Request, res: Response) => {
     const { targetId } = req.query as Record<string, string | undefined>;
     if (!targetId) {
       return res.status(400).json(err("targetId query parameter is required"));
@@ -149,20 +240,39 @@ router.get(
     const targetIdInt = parseIntParam(targetId);
     if (targetIdInt === null)
       return res.status(400).json(err("targetId must be a number"));
-    try {
-      const rows = await getOutcomeTable({
+
+    const job = createJob(TARGET_OUTCOME_JOB_STEPS);
+    runJob(job.id, () =>
+      getOutcomeTable({
         schema: req.resolvedSchema,
         targetId: targetIdInt,
         getPredictionInclusion: false,
         getCohortMethodInclusion: false,
         getSccsInclusion: false,
-      });
-      res.json(ok(rows));
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      logger.error(`outcome-table: ${message}`);
-      res.status(500).json(err(message));
+      }),
+    );
+    res.status(202).json(ok({ jobId: job.id }));
+  },
+);
+
+router.get(
+  "/api/characterization/jobs/:jobId",
+  (req: Request, res: Response) => {
+    const job = getJob(req.params["jobId"] as string);
+    if (!job) {
+      return res.status(404).json(err("job not found"));
     }
+    const done = job.steps.filter((s) => s.status === "done").length;
+    const progress = job.steps.length ? done / job.steps.length : 0;
+    res.json(
+      ok({
+        status: job.status,
+        steps: job.steps,
+        progress,
+        result: job.status === "done" ? job.result : undefined,
+        error: job.status === "error" ? job.error : undefined,
+      }),
+    );
   },
 );
 
@@ -185,6 +295,35 @@ router.get(
       logger.error(`dechallenge-rechallenge: ${message}`);
       res.status(500).json(err(message));
     }
+  },
+);
+
+router.get(
+  "/api/characterization/dechallenge-rechallenge-screen",
+  (req: Request, res: Response) => {
+    const { targetId, outcomeId } = req.query as Record<
+      string,
+      string | undefined
+    >;
+    if (!targetId || !outcomeId) {
+      return res.status(400).json(err("targetId and outcomeId are required"));
+    }
+    const targetIdInt = parseIntParam(targetId);
+    const outcomeIdInt = parseIntParam(outcomeId);
+    if (targetIdInt === null || outcomeIdInt === null)
+      return res
+        .status(400)
+        .json(err("targetId and outcomeId must be numbers"));
+
+    const job = createJob(DECHALLENGE_RECHALLENGE_JOB_STEPS);
+    runJob(job.id, () =>
+      getDechallengeRechallengeScreen({
+        schema: req.resolvedSchema,
+        targetId: targetIdInt,
+        outcomeId: outcomeIdInt,
+      }),
+    );
+    res.status(202).json(ok({ jobId: job.id }));
   },
 );
 
@@ -400,6 +539,48 @@ router.get(
 );
 
 router.get(
+  "/api/characterization/risk-factors-screen",
+  (req: Request, res: Response) => {
+    const {
+      targetId,
+      outcomeId,
+      databaseId,
+      riskWindowStart,
+      riskWindowEnd,
+      startAnchor,
+      endAnchor,
+    } = req.query as Record<string, string | undefined>;
+    if (!targetId || !outcomeId) {
+      return res.status(400).json(err("targetId and outcomeId are required"));
+    }
+    const targetIdInt = parseIntParam(targetId);
+    const outcomeIdInt = parseIntParam(outcomeId);
+    if (targetIdInt === null || outcomeIdInt === null)
+      return res
+        .status(400)
+        .json(err("targetId and outcomeId must be numbers"));
+
+    const databaseIds = databaseId
+      ? databaseId.split(",").filter(Boolean)
+      : null;
+    const job = createJob(RISK_FACTORS_JOB_STEPS);
+    runJob(job.id, () =>
+      getRiskFactorsScreen({
+        schema: req.resolvedSchema,
+        targetId: targetIdInt,
+        outcomeId: outcomeIdInt,
+        databaseIds,
+        riskWindowStart: parseIntParam(riskWindowStart),
+        riskWindowEnd: parseIntParam(riskWindowEnd),
+        startAnchor: startAnchor ?? null,
+        endAnchor: endAnchor ?? null,
+      }),
+    );
+    res.status(202).json(ok({ jobId: job.id }));
+  },
+);
+
+router.get(
   "/api/characterization/time-to-event",
   async (req: Request, res: Response) => {
     const { targetIds, outcomeIds } = req.query as Record<
@@ -500,6 +681,45 @@ router.get(
       logger.error(`continuous-case-series: ${message}`);
       res.status(500).json(err(message));
     }
+  },
+);
+
+router.get(
+  "/api/characterization/case-series-screen",
+  (req: Request, res: Response) => {
+    const {
+      targetId,
+      outcomeId,
+      databaseId,
+      riskWindowStart,
+      riskWindowEnd,
+      startAnchor,
+      endAnchor,
+    } = req.query as Record<string, string | undefined>;
+    if (!targetId || !outcomeId) {
+      return res.status(400).json(err("targetId and outcomeId are required"));
+    }
+    const targetIdInt = parseIntParam(targetId);
+    const outcomeIdInt = parseIntParam(outcomeId);
+    if (targetIdInt === null || outcomeIdInt === null)
+      return res
+        .status(400)
+        .json(err("targetId and outcomeId must be numbers"));
+
+    const job = createJob(CASE_SERIES_JOB_STEPS);
+    runJob(job.id, () =>
+      getCaseSeriesScreen({
+        schema: req.resolvedSchema,
+        targetId: targetIdInt,
+        outcomeId: outcomeIdInt,
+        databaseId: databaseId ?? null,
+        riskWindowStart: parseIntParam(riskWindowStart),
+        riskWindowEnd: parseIntParam(riskWindowEnd),
+        startAnchor: startAnchor ?? null,
+        endAnchor: endAnchor ?? null,
+      }),
+    );
+    res.status(202).json(ok({ jobId: job.id }));
   },
 );
 

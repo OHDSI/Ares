@@ -20,6 +20,11 @@ export async function getIncidenceRates({
   databaseTable = "database_meta_data",
   targetIds = null,
   outcomeIds = null,
+  databaseIds = null,
+  subgroupName = null,
+  ageGroupName = null,
+  genderName = null,
+  startYear = null,
 }: IncidenceOptions): Promise<IncidenceRateResult[]> {
   const params: NamedParams = {};
 
@@ -40,6 +45,35 @@ export async function getIncidenceRates({
     outcomeIds.forEach((id, i) => {
       params[`outcomeId${i}`] = id;
     });
+
+  const databaseClause = addOptionalClause(
+    databaseIds !== null && databaseIds !== undefined,
+    `AND d.database_id IN (${buildInClause("databaseId", toArray(databaseIds ?? []) as (string | number)[], params)})`,
+  );
+  const subgroupClause = addOptionalClause(
+    subgroupName !== null && subgroupName !== undefined,
+    `AND i.subgroup_name = @subgroupName`,
+  );
+  if (subgroupName !== null && subgroupName !== undefined)
+    params["subgroupName"] = subgroupName;
+  const ageGroupClause = addOptionalClause(
+    ageGroupName !== null && ageGroupName !== undefined,
+    `AND i.age_group_name = @ageGroupName`,
+  );
+  if (ageGroupName !== null && ageGroupName !== undefined)
+    params["ageGroupName"] = ageGroupName;
+  const genderClause = addOptionalClause(
+    genderName !== null && genderName !== undefined,
+    `AND i.gender_name = @genderName`,
+  );
+  if (genderName !== null && genderName !== undefined)
+    params["genderName"] = genderName;
+  const startYearClause = addOptionalClause(
+    startYear !== null && startYear !== undefined,
+    `AND i.start_year = @startYear`,
+  );
+  if (startYear !== null && startYear !== undefined)
+    params["startYear"] = startYear;
 
   const sql = `
     SELECT
@@ -102,6 +136,11 @@ export async function getIncidenceRates({
     WHERE 1 = 1
       ${targetClause}
       ${outcomeClause}
+      ${databaseClause}
+      ${subgroupClause}
+      ${ageGroupClause}
+      ${genderClause}
+      ${startYearClause}
   `;
 
   const rows = (await queryDb(sql, params)) as unknown as IncidenceRateResult[];

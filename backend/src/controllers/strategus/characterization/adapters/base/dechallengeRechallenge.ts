@@ -1,5 +1,9 @@
 import { queryDb } from "#config/db.js";
-import { addOptionalClause } from "#shared/queryHelpers.js";
+import {
+  addOptionalClause,
+  toArray,
+  buildInClause,
+} from "#shared/queryHelpers.js";
 import type {
   DechallengeOptions,
   DechallengeFailOptions,
@@ -15,6 +19,7 @@ export async function getDechallengeRechallenge({
   databaseTable = "database_meta_data",
   targetIds = null,
   outcomeIds = null,
+  databaseIds = null,
 }: DechallengeOptions): Promise<DeChallengeRechallengeResult[]> {
   const params: NamedParams = {};
 
@@ -35,6 +40,11 @@ export async function getDechallengeRechallenge({
     outcomeIds.forEach((id, i) => {
       params[`outcomeId${i}`] = id;
     });
+
+  const databaseClause = addOptionalClause(
+    databaseIds !== null && databaseIds !== undefined,
+    `AND d.database_id IN (${buildInClause("databaseId", toArray(databaseIds ?? []) as (string | number)[], params)})`,
+  );
 
   const sql = `
     SELECT
@@ -71,6 +81,7 @@ export async function getDechallengeRechallenge({
     WHERE 1 = 1
       ${targetClause}
       ${outcomeClause}
+      ${databaseClause}
   `;
 
   return queryDb(sql, params) as unknown as Promise<

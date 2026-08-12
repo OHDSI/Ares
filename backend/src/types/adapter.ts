@@ -9,6 +9,7 @@ import type {
   DeChallengeRechallengeResult,
   DeChallengeFailRow,
   TimeToEventResult,
+  TimeToEventSourceRow,
   IncidenceRateResult,
   OutcomeAvailabilityResult,
 } from "./characterization.js";
@@ -82,6 +83,7 @@ export interface OutcomeAvailabilityOptions extends CharacterizationBaseOptions 
 export interface DechallengeOptions extends CharacterizationBaseOptions {
   targetIds?: number[] | null;
   outcomeIds?: number[] | null;
+  databaseIds?: string[] | null;
 }
 
 export interface DechallengeFailOptions extends CharacterizationBaseOptions {
@@ -95,11 +97,17 @@ export interface DechallengeFailOptions extends CharacterizationBaseOptions {
 export interface TimeToEventOptions extends CharacterizationBaseOptions {
   targetIds?: number[] | null;
   outcomeIds?: number[] | null;
+  databaseIds?: string[] | null;
 }
 
 export interface IncidenceOptions extends IncidenceBaseOptions {
   targetIds?: number[] | null;
   outcomeIds?: number[] | null;
+  databaseIds?: string[] | null;
+  subgroupName?: string | null;
+  ageGroupName?: string | null;
+  genderName?: string | null;
+  startYear?: number | null;
 }
 
 export interface IncidenceTargetOptions extends IncidenceBaseOptions {
@@ -169,6 +177,9 @@ export interface Adapter {
     options: DechallengeFailOptions,
   ): Promise<DeChallengeFailRow[]>;
   getTimeToEvent(options: TimeToEventOptions): Promise<TimeToEventResult[]>;
+  getTimeToEventSources(
+    options: TimeToEventOptions,
+  ): Promise<TimeToEventSourceRow[]>;
   getIncidenceRates(options: IncidenceOptions): Promise<IncidenceRateResult[]>;
   getIncidenceTargets(
     options: IncidenceTargetOptions,

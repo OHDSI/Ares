@@ -91,7 +91,11 @@
     <div v-else-if="!loading" class="section empty-state">
       Select at least 2 databases, then click Generate.
     </div>
-    <ResultsLoader :loader-state="loaderState" />
+    <ResultsLoader
+      :loader-state="loaderState"
+      :steps="jobSteps"
+      :progress="jobProgress"
+    />
   </div>
 </template>
 
@@ -119,6 +123,7 @@ import ContextBar from "../shared/contextBar";
 import { useAvailableDatabases } from "../shared/useAvailableDatabases";
 import { StrategusService } from "@/shared/api/aresApi/services/strategusService";
 import { useCharacterizationUrl } from "@/shared/lib/composables/useCharacterizationUrl";
+import { useCharacterizationJob } from "../shared/useCharacterizationJob";
 
 import DbBinaryTable from "./dbBinaryTable";
 import DbBinaryPlot from "./dbBinaryPlot";
@@ -132,6 +137,11 @@ const props = defineProps({
 const emit = defineEmits(["state-change"]);
 
 const { updateUrl, patchUrl } = useCharacterizationUrl();
+const {
+  steps: jobSteps,
+  progress: jobProgress,
+  run: runScreenJob,
+} = useCharacterizationJob();
 
 const activeResultTab = ref(0);
 watch(activeResultTab, (val) => updateUrl({ dbView: val }));
@@ -183,7 +193,7 @@ watch(
     binaryRows.value = [];
     continuousRows.value = [];
     covRef.value = [];
-  }
+  },
 );
 
 fetchMinThreshold();
@@ -194,24 +204,6 @@ async function fetchMinThreshold() {
   } catch {
     minCharVal.value = 0;
   }
-}
-
-async function fetchBinaryData(targetIds, databaseIds, threshold) {
-  const res = await StrategusService.characterization.getCohortBinary(
-    targetIds,
-    databaseIds,
-    threshold
-  );
-  return res.data;
-}
-
-async function fetchContinuousData(targetIds, databaseIds, threshold) {
-  const res = await StrategusService.characterization.getCohortContinuous(
-    targetIds,
-    databaseIds,
-    threshold
-  );
-  return res.data;
 }
 
 async function generate() {
@@ -228,11 +220,14 @@ async function generate() {
     const targetIds = [props.targetRow.cohortId];
     const dbIds = selectedDatabases.value;
 
-    const binaryResult = await fetchBinaryData(
-      targetIds,
-      dbIds,
-      minThreshold.value
-    );
+    const { binary: binaryResult, continuous: continuousResult } =
+      await runScreenJob(() =>
+        StrategusService.characterization.getDatabaseComparisonScreen(
+          targetIds,
+          dbIds,
+          minThreshold.value,
+        ),
+      );
 
     if (!binaryResult.covRef?.length) {
       showResults.value = false;
@@ -246,12 +241,7 @@ async function generate() {
       ...(r.covariateNameParsed ?? {}),
     }));
 
-    const continuousResult = await fetchContinuousData(
-      targetIds,
-      dbIds,
-      minThreshold.value
-    );
-    continuousRows.value = (continuousResult.covariates ?? []).map((r) => ({
+    continuousRows.value = (continuousResult?.covariates ?? []).map((r) => ({
       ...r,
       ...(r.covariateNameParsed ?? {}),
     }));
@@ -293,7 +283,7 @@ const generateDisabled = computed(() => {
     selectedDatabases.value.length ===
       lastGeneratedConfig.value.databaseIds.length &&
     selectedDatabases.value.every((id) =>
-      lastGeneratedConfig.value.databaseIds.includes(id)
+      lastGeneratedConfig.value.databaseIds.includes(id),
     )
   );
 });

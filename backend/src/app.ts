@@ -14,6 +14,7 @@ import characterizationRoutes from "#routes/characterization.js";
 import cohortRoutes from "#routes/cohorts.js";
 import dataSourceRoutes from "#routes/dataSources.js";
 import debugRoutes from "#routes/debug.js";
+import mcpRoutes from "#routes/mcp.js";
 import initAnnotationTables from "./config/initAnnotationTables.js";
 import { validateEnv } from "./utils/validateEnv.js";
 
@@ -82,6 +83,7 @@ app.use(characterizationRoutes);
 app.use(cohortRoutes);
 app.use(dataSourceRoutes);
 app.use(debugRoutes);
+app.use(mcpRoutes);
 
 app.use(function (_req: Request, _res: Response, next: NextFunction) {
   next(createError(404));

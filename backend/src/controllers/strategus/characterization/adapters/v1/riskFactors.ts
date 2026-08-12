@@ -641,20 +641,30 @@ function processBinaryRiskFactorFeatures({
       const nca = nonCaseCount === 0 ? 0 : nc / nonCaseCount;
       const meanDiff = ca - nca;
 
+      // Math.max(0, ...) guards against negative variance from anomalous
+      // source data (e.g. a case/target person count inconsistent with the
+      // covariate sum, as can happen with duplicate or malformed cohort
+      // rows) - without it, Math.sqrt of a negative number is NaN.
       const std1 =
         casePersonCount === 0
           ? 0
           : Math.sqrt(
-              ((1 - ca) ** 2 * cc_val +
-                (-ca) ** 2 * (casePersonCount - cc_val)) /
-                casePersonCount,
+              Math.max(
+                0,
+                ((1 - ca) ** 2 * cc_val +
+                  (-ca) ** 2 * (casePersonCount - cc_val)) /
+                  casePersonCount,
+              ),
             );
       const std2 =
         nonCaseCount === 0
           ? 0
           : Math.sqrt(
-              ((1 - nca) ** 2 * nc + (-nca) ** 2 * (nonCaseCount - nc)) /
-                nonCaseCount,
+              Math.max(
+                0,
+                ((1 - nca) ** 2 * nc + (-nca) ** 2 * (nonCaseCount - nc)) /
+                  nonCaseCount,
+              ),
             );
 
       const denom = Math.sqrt((std1 ** 2 + std2 ** 2) / 2);

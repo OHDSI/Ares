@@ -8,7 +8,14 @@ import type {
 } from "#types/index.js";
 import type { RunningQuery } from "#types/index.js";
 
-const { Pool } = pg;
+const { Pool, types } = pg;
+
+// pg leaves NUMERIC/DECIMAL as strings by default to avoid float precision
+// loss. Our results are always cast through zod number schemas, and the
+// camelCaseRow round-trip heuristic below silently fails to convert values
+// with formatting quirks (e.g. "0.00", "100.00" don't round-trip through
+// Number()/String()), so parse NUMERIC at the driver level instead.
+types.setTypeParser(types.builtins.NUMERIC, (val: string) => parseFloat(val));
 
 const queryContext = new AsyncLocalStorage<string>();
 

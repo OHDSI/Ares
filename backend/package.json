@@ -21,7 +21,9 @@
     "#types/*": "./dist/src/types/*",
     "#routes/*": "./dist/src/routes/*",
     "#middleware/*": "./dist/src/middleware/*",
-    "#controllers/*": "./dist/src/controllers/*"
+    "#controllers/*": "./dist/src/controllers/*",
+    "#services/*": "./dist/src/services/*",
+    "#mcp/*": "./dist/src/mcp/*"
   },
   "lint-staged": {
     "*.{js,ts}": "prettier --write"
@@ -48,6 +50,7 @@
   "dependencies": {
     "@databricks/sql": "^1.16.0",
     "@duckdb/node-api": "1.5.2-r.2",
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "debug": "^4.4.3",
@@ -56,6 +59,7 @@
     "http-errors": "^2.0.1",
     "pg": "^8.22.0",
     "winston": "^3.19.0",
-    "winston-transport": "^4.9.0"
+    "winston-transport": "^4.9.0",
+    "zod": "^4.4.3"
   }
 }
