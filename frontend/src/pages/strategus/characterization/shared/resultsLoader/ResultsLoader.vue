@@ -1,27 +1,25 @@
 <template>
   <Transition name="bh-fade">
     <div v-if="loaderState !== 'idle'" class="section">
-      <BlackHoleLoader :state="loaderState" :text="text" />
-      <div v-if="steps.length" class="job-progress">
+      <BlackHoleLoader :state="loaderState" :text="statusText" />
+      <div
+        v-if="steps.length"
+        class="job-progress"
+        :class="{ 'job-progress-done': loaderState === 'success' }"
+      >
         <div class="job-progress-bar">
-          <div
-            class="job-progress-fill"
-            :style="{ width: Math.round(progress * 100) + '%' }"
+          <span
+            v-for="step in orderedSteps"
+            :key="step.label"
+            :class="[
+              'job-progress-segment',
+              'job-progress-segment-' + step.status,
+            ]"
           />
         </div>
-        <div class="job-progress-status">
-          <span class="job-progress-step">
-            <i
-              v-if="currentStep?.status === 'error'"
-              class="pi pi-times job-progress-icon job-progress-icon-error"
-            />
-            <i v-else class="pi pi-spin pi-spinner job-progress-icon" />
-            {{ currentStep?.label }}
-          </span>
-          <span class="job-progress-count"
-            >{{ doneCount }}/{{ steps.length }}</span
-          >
-        </div>
+        <span class="job-progress-count"
+          >{{ doneCount }} / {{ steps.length }}</span
+        >
       </div>
     </div>
   </Transition>
@@ -62,6 +60,19 @@ const currentStep = computed(() => {
   );
 });
 
+const statusText = computed(() => currentStep.value?.label ?? props.text);
+
+// Parallel steps can finish out of order (e.g. step 3 before step 2),
+// which would otherwise leave a "hole" mid-bar instead of a contiguous
+// fill. Render by status rather than declaration order so done segments
+// always cluster left and pending ones stay right.
+const STATUS_ORDER = { done: 0, running: 1, error: 1, pending: 2 };
+const orderedSteps = computed(() =>
+  [...props.steps].sort(
+    (a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status],
+  ),
+);
+
 const doneCount = computed(
   () => props.steps.filter((s) => s.status === "done").length,
 );
@@ -90,55 +101,65 @@ const doneCount = computed(
 }
 
 .job-progress {
-  max-width: 280px;
-  margin: 0.625rem auto 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 200px;
+  margin: -1.5rem auto 0;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.job-progress-done {
+  opacity: 0;
 }
 
 .job-progress-bar {
-  height: 3px;
-  border-radius: 2px;
+  flex: 1;
+  display: flex;
+  gap: 3px;
+}
+
+.job-progress-segment {
+  position: relative;
+  flex: 1;
+  height: 6px;
   background: var(--color-border);
-  overflow: hidden;
+  clip-path: polygon(3px 0%, 100% 0%, calc(100% - 3px) 100%, 0% 100%);
+  transition: background 0.2s ease;
 }
 
-.job-progress-fill {
-  height: 100%;
+.job-progress-segment-done {
   background: var(--color-interactive-hover);
-  transition: width 0.25s ease;
 }
 
-.job-progress-status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.375rem;
-  font-size: 0.6875rem;
-  color: var(--color-text-subtle);
+.job-progress-segment-running::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-interactive-hover);
+  animation: job-progress-pulse 1.1s ease-in-out infinite;
 }
 
-.job-progress-step {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.job-progress-segment-error {
+  background: #ef4444;
 }
 
-.job-progress-icon {
-  flex-shrink: 0;
-  font-size: 0.625rem;
-  color: var(--color-interactive-hover);
-}
-
-.job-progress-icon-error {
-  color: #ef4444;
+@keyframes job-progress-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .job-progress-count {
   flex-shrink: 0;
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 </style>
