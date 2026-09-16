@@ -5,6 +5,7 @@ import NetworkPerformance from "@/pages/reports/network/NetworkPerformance";
 import NetworkUnmappedSourceCodes from "@/pages/reports/network/NetworkUnmappedSourceCodes";
 import NetworkDataFeasibilityReport from "@/pages/reports/network/NetworkDataFeasibilityReport";
 import NetworkDatastrandReport from "@/pages/reports/network/NetworkDatastrandReport";
+import NetworkDomainDensityReport from "@/pages/reports/network/NetworkDomainDensityReport";
 import NetworkPopulationReport from "@/pages/reports/network/NetworkPopulationReport";
 import NetworkOverview from "@/pages/reports/network/NetworkOverview";
 import ObservationPeriodReport from "@/pages/reports/release/ObservationPeriodReport";
@@ -121,6 +122,11 @@ export const routes: RouteRecordRaw[] = [
         path: "data_strand_report",
         name: "dataStrandReport",
         components: { reportsView: NetworkDatastrandReport },
+      },
+      {
+        path: "domain_density_report",
+        name: "networkDomainDensityReport",
+        components: { reportsView: NetworkDomainDensityReport },
       },
       {
         path: "population",

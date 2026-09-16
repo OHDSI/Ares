@@ -178,6 +178,22 @@ export const reportRegistry: ReportEntry[] = [
     ],
   },
   {
+    id: "networkDomainDensityReport",
+    routeName: "networkDomainDensityReport",
+    source: "classic",
+    level: "network",
+    description:
+      "Domain Density Report: one full-width chart per CDM domain table, each with one record-volume-over-time line series per data source (using each source's latest release), so record density trends can be compared across the network per domain. The network-level counterpart of the per-release Data Density report.",
+    keywords: [
+      "domain density",
+      "network domain density",
+      "records per domain across sources",
+      "compare record density across sources",
+      "data volume by domain across network",
+      "record volume trend by domain",
+    ],
+  },
+  {
     id: "population",
     routeName: "population",
     source: "classic",

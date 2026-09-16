@@ -270,7 +270,7 @@ export function getEthnicityConceptColor(
   return getConceptColor(name, pool);
 }
 
-const CDM_TABLE_ORDER = [
+export const CDM_TABLE_ORDER = [
   "condition occurrence",
   "drug exposure",
   "measurement",

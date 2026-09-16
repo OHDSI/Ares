@@ -25,6 +25,7 @@ import {
   mdiTestTube,
   mdiTransitConnectionVariant,
   mdiVirusOutline,
+  mdiViewGridOutline,
 } from "@mdi/js";
 
 import {
@@ -82,6 +83,7 @@ import sourceConceptOverlay from "../model/store/postprocessing/sourceConceptRep
 import dataQuality from "../model/store/postprocessing/dataQualityResults";
 import unmappedSourceCodes from "../model/store/postprocessing/unmappedSourceCodes";
 import dataDensity from "../model/store/postprocessing/dataDensity";
+import networkDataDensityReport from "../model/store/postprocessing/networkDataDensityReport";
 import metadata from "../model/store/postprocessing/metadata";
 import observationPeriod from "../model/store/postprocessing/observationPeriod";
 import performance from "../model/store/postprocessing/performance";
@@ -1078,6 +1080,22 @@ export const viewRegistry: ViewDescriptor[] = [
       folder: "Data Network",
       icon: mdiDna,
       label: "Data Strand Report",
+    },
+  },
+  {
+    name: "networkDomainDensityReport",
+    loadConfig: {
+      loadMethod: FETCH_MULTIPLE_FILES_BY_SOURCE,
+      payload: {
+        files: [{ name: DENSITY_TOTAL, instanceParams: [{}] }],
+      },
+    },
+    postprocessor: networkDataDensityReport,
+    errorMessage: "Requested files not found",
+    explorer: {
+      folder: "Data Network",
+      icon: mdiViewGridOutline,
+      label: "Domain Density Report",
     },
   },
   {
