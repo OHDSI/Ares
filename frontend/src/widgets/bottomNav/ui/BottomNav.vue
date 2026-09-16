@@ -13,17 +13,6 @@
     </Tooltip>
 
     <div class="flex flex-row gap-3 items-center pr-2">
-      <Tooltip v-if="webApiEnabled" text="WebAPI">
-        <Button
-          severity="secondary"
-          text
-          :class="['nav-btn', { active: route.path.includes('web_api') }]"
-          @click="router.push('/network/web_api')"
-        >
-          <svg-icon type="mdi" :path="mdiServer" />
-        </Button>
-      </Tooltip>
-
       <Tooltip text="Documentation">
         <Button
           severity="secondary"
@@ -67,6 +56,17 @@
           @click="router.push('/network/overview')"
         >
           <svg-icon type="mdi" :path="mdiDatabase" />
+        </Button>
+      </Tooltip>
+
+      <Tooltip v-if="webApiEnabled" text="WebAPI">
+        <Button
+          severity="secondary"
+          text
+          :class="['nav-btn', { active: route.path.includes('web_api') }]"
+          @click="router.push('/network/web_api')"
+        >
+          <svg-icon type="mdi" :path="mdiServer" />
         </Button>
       </Tooltip>
 
