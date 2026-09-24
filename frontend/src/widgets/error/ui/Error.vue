@@ -78,7 +78,7 @@
           }"
         >
           <AccordionTab header="See technical details">
-            <div v-if="errorDetails.technicalMessage.errorDetails[0].url">
+            <div v-if="errorDetails.technicalMessage?.errorDetails?.[0]?.url">
               <div
                 v-for="detail in errorDetails.technicalMessage.errorDetails"
                 :key="detail.url"
@@ -87,7 +87,7 @@
                 >, <span>Error code: </span> <span>{{ detail.errorCode }}</span>
               </div>
             </div>
-            <div v-if="errorDetails.technicalMessage.message">
+            <div v-if="errorDetails.technicalMessage?.message">
               <span>Message: </span>
               <span>{{ errorDetails.technicalMessage.message }}</span>
             </div>
@@ -131,7 +131,7 @@ const errorDetails = computed(() => {
 });
 
 const callStackRows = computed(() => {
-  return errorDetails.value.stack.split("\n");
+  return errorDetails.value.stack?.split("\n") ?? [];
 });
 
 function redirectToGithub() {
@@ -150,7 +150,7 @@ function redirectToGithub() {
   window
     .open(
       links.getNewIssueLink(titleText, encodeURIComponent(bodyText)),
-      "_blank"
+      "_blank",
     )
     .focus();
 }

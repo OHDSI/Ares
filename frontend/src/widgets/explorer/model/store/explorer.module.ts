@@ -113,7 +113,7 @@ const actions = {
 
         dispatch(errorActions.NEW_ERROR, {
           userMessage: errorMessage,
-          technicalMessage: { errorCode, url },
+          technicalMessage: { errorCode, errorDetails: [{ url, errorCode }] },
           details: url,
         });
       });

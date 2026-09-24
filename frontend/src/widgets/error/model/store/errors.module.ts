@@ -30,6 +30,12 @@ const actions = {
 
 const mutations = {
   [ADD_ERROR](state, error) {
+    const isDuplicate = state.errors.some(
+      (existing) =>
+        existing.userMessage === error.userMessage &&
+        existing.details === error.details,
+    );
+    if (isDuplicate) return;
     state.errors = [...state.errors, error];
   },
   [CLEAR_ERRORS](state) {
