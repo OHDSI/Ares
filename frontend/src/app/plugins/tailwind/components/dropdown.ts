@@ -1,6 +1,13 @@
 export default {
-  root: ({ props, state, parent }) => ({
+  root: ({ props, state, parent, instance }) => ({
     class: [
+      // Filled State *for FloatLabel
+      {
+        filled:
+          parent.instance?.$name === "FloatLabel" &&
+          instance?.hasSelectedOption,
+      },
+
       // Display and Position
       "inline-flex",
       "relative",
