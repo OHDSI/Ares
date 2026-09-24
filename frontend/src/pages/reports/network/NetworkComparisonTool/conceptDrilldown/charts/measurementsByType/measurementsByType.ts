@@ -22,7 +22,7 @@ export default function getEChartsMeasurementsByTypeFaceted({ data = [] }) {
   yCategories.forEach((source) => {
     totalsBySource[source] = Object.values(grouped[source]).reduce(
       (sum, v) => sum + v,
-      0
+      0,
     );
   });
 
@@ -84,6 +84,7 @@ export default function getEChartsMeasurementsByTypeFaceted({ data = [] }) {
     yAxis: {
       type: "category",
       data: yCategories,
+      axisLabel: { width: 160, overflow: "truncate" },
     },
     series,
   };

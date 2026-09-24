@@ -1,3 +1,8 @@
+const TITLE_HEIGHT = 22;
+const GRID_HEIGHT = 100;
+const FACET_HEIGHT = 130;
+const TITLE_MAX_WIDTH = 600;
+
 export default function getEChartsOptionAgeAtFirstDiagnosisFaceted({
   zeroBaseline = false,
   data = [],
@@ -34,9 +39,11 @@ export default function getEChartsOptionAgeAtFirstDiagnosisFaceted({
     );
     const categories = groupData.map((d) => d.CATEGORY);
 
+    const facetTop = gridIndex * FACET_HEIGHT;
+
     grids.push({
-      top: gridIndex * (100 + 30),
-      height: 100,
+      top: facetTop + TITLE_HEIGHT,
+      height: GRID_HEIGHT,
       left: 80,
       right: 20,
       containLabel: true,
@@ -44,10 +51,13 @@ export default function getEChartsOptionAgeAtFirstDiagnosisFaceted({
 
     titles.push({
       text: src,
-      top: `${gridIndex * (100 + 30)}`,
+      top: facetTop,
+      left: 10,
       textStyle: {
         fontWeight: "bold",
         fontSize: 14,
+        width: TITLE_MAX_WIDTH,
+        overflow: "truncate",
       },
     });
 
@@ -83,7 +93,8 @@ export default function getEChartsOptionAgeAtFirstDiagnosisFaceted({
         formatter: (param) => {
           const d = groupData[param.dataIndex];
           return [
-            `<strong>${d.CATEGORY}</strong>`,
+            `<strong>${d.SOURCE}</strong>`,
+            `${d.CATEGORY}`,
             `Min: ${d.MIN_VALUE}`,
             `P10: ${d.P10_VALUE}`,
             `P25: ${d.P25_VALUE}`,

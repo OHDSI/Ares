@@ -39,6 +39,7 @@ export default function getEChartsOptionLengthOfEraFaceted({
       formatter: (params) => {
         const d = tooltipMap[params.dataIndex];
         return [
+          `<strong>${yCategories[params.dataIndex]}</strong>`,
           `Min: ${d.MIN_VALUE}`,
           `P10: ${d.P10_VALUE}`,
           `P25: ${d.P25_VALUE}`,
@@ -70,6 +71,7 @@ export default function getEChartsOptionLengthOfEraFaceted({
       type: "category",
       data: yCategories,
       axisLine: { show: true },
+      axisLabel: { width: 160, overflow: "truncate" },
     },
     series: [
       {

@@ -69,6 +69,7 @@ export function getEChartsConditionsByTypeFacet({ data = [] }) {
       type: "category",
       data: [source],
       gridIndex: idx,
+      axisLabel: { width: 160, overflow: "truncate" },
     });
   });
 
