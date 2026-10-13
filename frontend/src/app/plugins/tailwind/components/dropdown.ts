@@ -1,5 +1,5 @@
 export default {
-  root: ({ props, state, parent, instance }) => ({
+  root: ({ props, parent, instance }) => ({
     class: [
       // Filled State *for FloatLabel
       {
@@ -47,10 +47,8 @@ export default {
         "hover:border-primary-500 dark:hover:border-primary-300":
           !props.invalid,
       },
-      {
-        "outline-none outline-offset-0 ring ring-primary-400/50 dark:ring-primary-300/50":
-          state.focused,
-      },
+      "outline-none outline-offset-0",
+      "has-[:focus-visible]:ring has-[:focus-visible]:ring-primary-400/50 dark:has-[:focus-visible]:ring-primary-300/50",
 
       // Misc
       "cursor-pointer",
@@ -187,22 +185,16 @@ export default {
           context.focused && !context.selected,
       },
       {
-        "bg-surface-100 dark:bg-surface-700 text-surface-900 dark:text-white/90 font-medium":
-          context.focused && context.selected,
-      },
-      {
-        "bg-surface-100 dark:bg-surface-700 text-surface-900 dark:text-white/90 font-medium":
-          !context.focused && context.selected,
+        "bg-primary-50 dark:bg-primary-400/15 text-primary-700 dark:text-primary-300 font-medium":
+          context.selected,
       },
 
       //States
       {
-        "hover:bg-surface-100 dark:hover:bg-surface-700":
-          !context.focused && !context.selected,
+        "hover:bg-surface-100 dark:hover:bg-surface-700": !context.selected,
       },
       {
-        "hover:text-surface-700 hover:bg-surface-100 dark:hover:text-white dark:hover:bg-surface-700":
-          context.focused && !context.selected,
+        "hover:bg-primary-100 dark:hover:bg-primary-400/25": context.selected,
       },
       "focus-visible:outline-none focus-visible:outline-offset-0 focus-visible:ring focus-visible:ring-inset focus-visible:ring-primary-400/50 dark:focus-visible:ring-primary-300/50",
 

@@ -167,6 +167,50 @@ function createAnnotation(annotation, metadata) {
 
 const initialOption = ref({});
 
+const TOOLTIP_MARGIN = 8;
+const TOOLTIP_CURSOR_OFFSET = 12;
+
+function keepTooltipInViewport(point, _params, _dom, _rect, size) {
+  const [width, height] = size.contentSize;
+  const chartRect = chartContainer.value.getBoundingClientRect();
+  const cursorX = chartRect.left + point[0];
+  const cursorY = chartRect.top + point[1];
+
+  let left = cursorX + TOOLTIP_CURSOR_OFFSET;
+  let top = cursorY + TOOLTIP_CURSOR_OFFSET;
+  if (left + width > window.innerWidth - TOOLTIP_MARGIN) {
+    left = cursorX - width - TOOLTIP_CURSOR_OFFSET;
+  }
+  if (top + height > window.innerHeight - TOOLTIP_MARGIN) {
+    top = cursorY - height - TOOLTIP_CURSOR_OFFSET;
+  }
+  left = Math.max(
+    TOOLTIP_MARGIN,
+    Math.min(left, window.innerWidth - width - TOOLTIP_MARGIN),
+  );
+  top = Math.max(
+    TOOLTIP_MARGIN,
+    Math.min(top, window.innerHeight - height - TOOLTIP_MARGIN),
+  );
+
+  return [left - chartRect.left, top - chartRect.top];
+}
+
+function withTooltipDefaults(option) {
+  if (!option?.tooltip) return option;
+  const applyDefaults = (tooltip) => ({
+    appendTo: "body",
+    position: keepTooltipInViewport,
+    ...tooltip,
+  });
+  return {
+    ...option,
+    tooltip: Array.isArray(option.tooltip)
+      ? option.tooltip.map(applyDefaults)
+      : applyDefaults(option.tooltip),
+  };
+}
+
 let isSelecting = false;
 let activeAnnotationKey = null;
 let activeAnnotationMode = null;
@@ -626,11 +670,13 @@ const data = computed(() => props.data || []);
 
 const initChart = function () {
   if (!data.value.length) return;
-  initialOption.value = props.chartSpec({
-    data: data.value,
-    minMax: minMax.value,
-    zeroBaseline: zeroBaseline.value,
-  });
+  initialOption.value = withTooltipDefaults(
+    props.chartSpec({
+      data: data.value,
+      minMax: minMax.value,
+      zeroBaseline: zeroBaseline.value,
+    }),
+  );
   myChart = echarts.init(chartContainer.value, getTheme());
   tooltipElement = document.createElement("div");
   tooltipElement.style.position = "absolute";
@@ -694,11 +740,13 @@ watch(
   () => props.chartSpec,
   () => {
     if (!myChart || !data.value.length) return;
-    const option = props.chartSpec({
-      data: data.value,
-      minMax: minMax.value,
-      zeroBaseline: zeroBaseline.value,
-    });
+    const option = withTooltipDefaults(
+      props.chartSpec({
+        data: data.value,
+        minMax: minMax.value,
+        zeroBaseline: zeroBaseline.value,
+      }),
+    );
     myChart.setOption(option, { notMerge: true });
   },
 );

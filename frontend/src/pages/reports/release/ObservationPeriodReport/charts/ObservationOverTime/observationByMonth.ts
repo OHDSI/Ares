@@ -38,10 +38,9 @@ export default function getEChartsOptionObservationByMonth({
     xAxis: {
       type: "time",
       splitLine: { show: true },
-      splitNumber: 20,
       axisLabel: {
         formatter: (v) => new Date(v).toISOString().slice(0, 7),
-        interval: 0,
+        hideOverlap: true,
       },
     },
     yAxis: {

@@ -1,5 +1,5 @@
 export default {
-  root: ({ props, state, parent }) => ({
+  root: ({ props, parent }) => ({
     class: [
       // Filled State *for FloatLabel
       { filled: parent.instance?.$name === "FloatLabel" && !!props.modelValue },
@@ -43,10 +43,7 @@ export default {
         "hover:border-primary-500 dark:hover:border-primary-300":
           !props.invalid,
       },
-      {
-        "outline-none outline-offset-0 ring ring-primary-400/50 dark:ring-primary-300/50":
-          state.focused,
-      },
+      "outline-none outline-offset-0",
 
       // Misc
       "cursor-pointer",
@@ -153,26 +150,23 @@ export default {
       "rounded",
 
       // Spacing
-      "my-2 mx-1",
+      "my-0.5 mx-1",
       "py-1 px-2",
 
       //  Colors
       {
         "text-surface-700 dark:text-white/80":
           !context.focused && !context.active,
-        "bg-primary-100 dark:bg-surface-600/60 text-surface-700 dark:text-white/80":
+        "bg-surface-100 dark:bg-surface-700 text-surface-700 dark:text-white/80":
           context.focused && !context.active,
-        "bg-surface-100 dark:bg-surface-700 text-primary-700 dark:text-white/80":
-          (context.focused && context.active) ||
-          context.active ||
-          (!context.focused && context.active),
+        "bg-primary-50 dark:bg-primary-400/15 text-primary-700 dark:text-primary-300 font-medium":
+          context.active,
       },
 
       // Hover States
       {
-        "hover:bg-primary-200 dark:hover:bg-surface-600/80": !context.active,
-        "hover:text-surface-700 hover:bg-primary-200 dark:hover:text-white dark:hover:bg-surface-600/80":
-          context.active,
+        "hover:bg-surface-100 dark:hover:bg-surface-700": !context.active,
+        "hover:bg-primary-100 dark:hover:bg-primary-400/25": context.active,
       },
 
       // Transitions

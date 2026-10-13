@@ -22,7 +22,7 @@ export default function getEChartsMeasurementsByType({ data = [] }) {
       trigger: "item",
       formatter: ({ seriesName, data }) =>
         `Domain: ${seriesName}<br/>Percent: ${(data.value * 100).toFixed(
-          2
+          2,
         )}%<br/>Cost: ${data.TOTAL_COST.toLocaleString()}`,
     },
     legend: {
@@ -45,8 +45,8 @@ export default function getEChartsMeasurementsByType({ data = [] }) {
       name: "% of Records",
       nameLocation: "middle",
       nameGap: 30,
-      interval: 0.04,
       axisLabel: {
+        hideOverlap: true,
         formatter: (v) => `${(v * 100).toFixed(0)}%`,
       },
       min: 0,

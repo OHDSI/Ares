@@ -55,7 +55,8 @@ export default function getEChartsOptionCumulativeObservation({
       nameLocation: "middle",
       nameGap: 30,
       nameTextStyle: { fontSize: 14 },
-      interval: 2,
+      minInterval: 1,
+      axisLabel: { hideOverlap: true },
     },
     yAxis: {
       type: "value",

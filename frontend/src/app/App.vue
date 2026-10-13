@@ -54,7 +54,7 @@ const needsExplorer = computed(
     path.value.includes("network") ||
     path.value.includes("cdm") ||
     path.value.includes("datasource") ||
-    path.value.includes("characterization")
+    path.value.includes("characterization"),
 );
 
 const explorerVisible = ref(needsExplorer.value);
@@ -103,11 +103,15 @@ LocalStorageService.watch("bearerToken", (newToken) => {
 
 <style lang="scss">
 .page-enter-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .page-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .page-enter-from {
@@ -155,7 +159,8 @@ html {
 
 ::-webkit-scrollbar-thumb:vertical {
   border-radius: 0;
-  background: linear-gradient(
+  background:
+    linear-gradient(
         to bottom right,
         transparent 49%,
         var(--doc-scrollbar-color) 51%
@@ -172,7 +177,8 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:vertical:hover {
-  background: linear-gradient(
+  background:
+    linear-gradient(
         to bottom right,
         transparent 49%,
         var(--doc-scrollbar-hover) 51%
@@ -190,7 +196,8 @@ html {
 
 ::-webkit-scrollbar-thumb:horizontal {
   border-radius: 0;
-  background: linear-gradient(
+  background:
+    linear-gradient(
         to bottom right,
         transparent 49%,
         var(--doc-scrollbar-color) 51%
@@ -207,7 +214,8 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:horizontal:hover {
-  background: linear-gradient(
+  background:
+    linear-gradient(
         to bottom right,
         transparent 49%,
         var(--doc-scrollbar-hover) 51%
@@ -318,7 +326,7 @@ other-user path {
 }
 
 .tooltip {
-  background: rgba(var(--surface-900), 1) !important;
+  background: rgb(var(--surface-900) / 1) !important;
   color: rgb(var(--surface-200));
   z-index: 1000;
 }

@@ -186,7 +186,7 @@ const filteredSuggestions = computed(() => {
       lower === ""
         ? props.searchSuggestions
         : props.searchSuggestions.filter((s) =>
-            s.toLowerCase().startsWith(lower)
+            s.toLowerCase().startsWith(lower),
           );
     return list.slice(0, 10);
   }
@@ -213,14 +213,14 @@ const filteredSuggestions = computed(() => {
 });
 
 const showSuggestions = computed(
-  () => inputFocused.value && filteredSuggestions.value.length > 0
+  () => inputFocused.value && filteredSuggestions.value.length > 0,
 );
 
 watch(
   () => props.search,
   () => {
     hoveredIdx.value = -1;
-  }
+  },
 );
 
 function applySuggestion(s: string) {
@@ -246,7 +246,7 @@ function handleKeyDown(e: KeyboardEvent) {
     e.preventDefault();
     hoveredIdx.value = Math.min(
       hoveredIdx.value + 1,
-      filteredSuggestions.value.length - 1
+      filteredSuggestions.value.length - 1,
     );
   } else if (e.key === "ArrowUp") {
     e.preventDefault();
@@ -329,7 +329,7 @@ function handleKeyDown(e: KeyboardEvent) {
 
 .search-suggestions li:hover,
 .search-suggestions li.is-active {
-  background: rgba(var(--primary-400), 0.12);
+  background: rgb(var(--primary-400) / 0.12);
   color: var(--color-interactive-hover);
 }
 
@@ -358,12 +358,16 @@ function handleKeyDown(e: KeyboardEvent) {
 }
 
 .clear-btn-enter-active {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 0.2s ease, max-width 0.22s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease,
+    max-width 0.22s ease;
 }
 
 .clear-btn-leave-active {
-  transition: transform 0.18s cubic-bezier(0.4, 0, 1, 1), opacity 0.15s ease-in,
+  transition:
+    transform 0.18s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.15s ease-in,
     max-width 0.2s ease-in;
 }
 
@@ -386,7 +390,9 @@ function handleKeyDown(e: KeyboardEvent) {
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .toolbar-icon-btn:hover {

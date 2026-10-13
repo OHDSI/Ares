@@ -22,7 +22,7 @@ export default function getEChartsRecordsByUnit({ data = [] }) {
       trigger: "item",
       formatter: ({ seriesName, data }) =>
         `Domain: ${seriesName}<br/>Percent: ${(data.value * 100).toFixed(
-          2
+          2,
         )}%<br/>Cost: ${data.TOTAL_COST.toLocaleString()}`,
     },
     legend: {
@@ -43,10 +43,10 @@ export default function getEChartsRecordsByUnit({ data = [] }) {
     xAxis: {
       type: "value",
       name: "% of Records",
-      interval: 0.04,
       nameGap: 30,
       nameLocation: "middle",
       axisLabel: {
+        hideOverlap: true,
         formatter: (v) => `${(v * 100).toFixed(0)}%`,
       },
       min: 0,

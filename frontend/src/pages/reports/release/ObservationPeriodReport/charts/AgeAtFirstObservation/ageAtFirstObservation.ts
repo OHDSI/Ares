@@ -55,9 +55,10 @@ export default function getEChartsOptionAgeAtFirstObservation({
       nameLocation: "middle",
       nameGap: 30,
       nameTextStyle: { fontSize: 14 },
-      interval: 2,
+      minInterval: 1,
       axisLabel: {
         formatter: (v) => `${v}`,
+        hideOverlap: true,
       },
     },
     yAxis: {

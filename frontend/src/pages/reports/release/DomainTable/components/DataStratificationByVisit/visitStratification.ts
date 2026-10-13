@@ -43,8 +43,12 @@ export default function getEChartsOptionSpecVisitStratification({
       name: "Number of Records",
       nameLocation: "middle",
       nameGap: 30,
-      interval: 10000,
       nameTextStyle: { fontSize: 14 },
+      axisLabel: {
+        hideOverlap: true,
+        formatter: (v) =>
+          Intl.NumberFormat("en-US", { notation: "compact" }).format(v),
+      },
       min: zeroBaseline ? 0 : "dataMin",
     },
     yAxis: {
