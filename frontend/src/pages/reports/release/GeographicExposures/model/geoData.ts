@@ -100,7 +100,7 @@ function bbox(geometry: any): [number, number, number, number] {
 /**
  * Boundary packs bundled with ARES (frontend/public/geo), by region id scheme. `key` is the
  * feature property that holds the region id. Add new schemes here (e.g. nuts, iso3166_2) together
- * with a pack built by sample/geo/build_*_boundaries.py.
+ * with a pack that has an `id` property per feature.
  */
 const BUNDLED_BOUNDARIES: Partial<
   Record<RegionIdScheme, { file: string; key: "id" | "abbr" }>
