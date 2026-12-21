@@ -1,5 +1,9 @@
 <template>
-  <Panel toggleable header="Desired Domains" fluid>
+  <Panel
+    toggleable
+    :header="$t('reports.network.feasibility.desiredDomains.title')"
+    fluid
+  >
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       removable-sort
@@ -16,85 +20,114 @@
           display="chip"
           option-value="value"
           option-label="text"
-          placeholder="Select domains"
+          :placeholder="$t('reports.network.feasibility.selectDomains')"
         ></MultiSelect
       ></template>
-      <Column header="Data Source" field="cdm_name"></Column>
+      <Column :header="$t('common.dataSource')" field="cdm_name"></Column>
       <Column
         :hiden="!getDomainsData[0]?.condition_occurrence.show"
         sortable
-        header="Condition Occurrence"
+        :header="
+          $t('reports.network.feasibility.desiredDomains.conditionOccurrence')
+        "
         field="condition_occurrence.data"
       >
         <template #body="slotProps">
-          {{ slotProps.data.condition_occurrence.data ? "Yes" : "No" }}
+          {{
+            slotProps.data.condition_occurrence.data
+              ? $t("common.yes")
+              : $t("common.no")
+          }}
         </template>
       </Column>
       <Column
         :hidden="!getDomainsData[0]?.drug_exposure.show"
         sortable
-        header="Drug Exposure"
+        :header="$t('reports.network.feasibility.desiredDomains.drugExposure')"
         field="drug_exposure.data"
       >
         <template #body="slotProps">
-          {{ slotProps.data.drug_exposure.data ? "Yes" : "No" }}
+          {{
+            slotProps.data.drug_exposure.data
+              ? $t("common.yes")
+              : $t("common.no")
+          }}
         </template>
       </Column>
       <Column
         :hidden="!getDomainsData[0]?.device_exposure.show"
-        header="Device Exposure"
+        :header="
+          $t('reports.network.feasibility.desiredDomains.deviceExposure')
+        "
         field="device_exposure.data"
       >
         <template #body="slotProps">
-          {{ slotProps.data.device_exposure.data ? "Yes" : "No" }}
+          {{
+            slotProps.data.device_exposure.data
+              ? $t("common.yes")
+              : $t("common.no")
+          }}
         </template>
       </Column>
       <Column
         :hidden="!getDomainsData[0]?.measurement.show"
-        header="Measurement"
+        :header="$t('reports.network.feasibility.domains.measurement')"
         field="measurement.data"
       >
         <template #body="slotProps">
-          {{ slotProps.data.measurement.data ? "Yes" : "No" }}
+          {{
+            slotProps.data.measurement.data ? $t("common.yes") : $t("common.no")
+          }}
         </template>
       </Column>
       <Column
         :hidden="!getDomainsData[0]?.death.show"
-        header="Death"
+        :header="$t('reports.network.feasibility.domains.death')"
         field="death.data"
       >
         <template #body="slotProps">
-          {{ slotProps.data.death.data ? "Yes" : "No" }}
+          {{ slotProps.data.death.data ? $t("common.yes") : $t("common.no") }}
         </template>
       </Column>
       <Column
         :hidden="!getDomainsData[0]?.procedure_occurrence.show"
-        header="Procedure Occurrence"
+        :header="
+          $t('reports.network.feasibility.desiredDomains.procedureOccurrence')
+        "
         field="procedure_occurrence.data"
       >
         <template #body="slotProps">
-          {{ slotProps.data.procedure_occurrence.data ? "Yes" : "No" }}
+          {{
+            slotProps.data.procedure_occurrence.data
+              ? $t("common.yes")
+              : $t("common.no")
+          }}
         </template>
       </Column>
       <Column
         :hidden="!getDomainsData[0]?.observation_period.show"
-        header="Observation"
+        :header="$t('reports.network.feasibility.domains.observation')"
         field="observation_period.data"
       >
         <template #body="slotProps">
-          {{ slotProps.data.observation_period.data ? "Yes" : "No" }}
+          {{
+            slotProps.data.observation_period.data
+              ? $t("common.yes")
+              : $t("common.no")
+          }}
         </template>
       </Column>
     </DataTable>
 
     <Divider></Divider>
     <Message :closable="false" severity="info">
-      This section shows data availability for chosen domains.
+      {{ $t("reports.network.feasibility.desiredDomains.info") }}
     </Message>
   </Panel>
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { computed, ref, watch } from "vue";
 import Message from "primevue/message";
 import Panel from "primevue/panel";
@@ -109,16 +142,35 @@ interface Props {
 }
 
 const store = useStore();
+const { t } = useI18n();
 const props = defineProps<Props>();
 
 const items = ref([
-  { value: "condition_occurrence", text: "Condition occurrence" },
-  { value: "drug_exposure", text: "Drug exposure" },
-  { value: "device_exposure", text: "Device exposure" },
-  { value: "measurement", text: "Measurement" },
-  { value: "death", text: "Death" },
-  { value: "procedure_occurrence", text: "Procedure occurrence" },
-  { value: "observation_period", text: "Observation" },
+  {
+    value: "condition_occurrence",
+    text: t("reports.network.feasibility.domains.conditionOccurrence"),
+  },
+  {
+    value: "drug_exposure",
+    text: t("reports.network.feasibility.domains.drugExposure"),
+  },
+  {
+    value: "device_exposure",
+    text: t("reports.network.feasibility.domains.deviceExposure"),
+  },
+  {
+    value: "measurement",
+    text: t("reports.network.feasibility.domains.measurement"),
+  },
+  { value: "death", text: t("reports.network.feasibility.domains.death") },
+  {
+    value: "procedure_occurrence",
+    text: t("reports.network.feasibility.domains.procedureOccurrence"),
+  },
+  {
+    value: "observation_period",
+    text: t("reports.network.feasibility.domains.observation"),
+  },
 ]);
 
 const domainMap = ref({
@@ -138,49 +190,49 @@ const getDomainsData = computed(function () {
       cdm_name: value.source,
       condition_occurrence: {
         data: value.data.filter(
-          (bits) => domainMap.value.condition_occurrence === bits.DOMAIN_BITS
+          (bits) => domainMap.value.condition_occurrence === bits.DOMAIN_BITS,
         )[0]?.COUNT_VALUE,
 
         show: switchDomains.value.includes("condition_occurrence"),
       },
       drug_exposure: {
         data: value.data.filter(
-          (bits) => domainMap.value.drug_exposure === bits.DOMAIN_BITS
+          (bits) => domainMap.value.drug_exposure === bits.DOMAIN_BITS,
         )[0]?.COUNT_VALUE,
 
         show: switchDomains.value.includes("drug_exposure"),
       },
       device_exposure: {
         data: value.data.filter(
-          (bits) => domainMap.value.device_exposure === bits.DOMAIN_BITS
+          (bits) => domainMap.value.device_exposure === bits.DOMAIN_BITS,
         )[0]?.COUNT_VALUE,
 
         show: switchDomains.value.includes("device_exposure"),
       },
       measurement: {
         data: value.data.filter(
-          (bits) => domainMap.value.measurement === bits.DOMAIN_BITS
+          (bits) => domainMap.value.measurement === bits.DOMAIN_BITS,
         )[0]?.COUNT_VALUE,
 
         show: switchDomains.value.includes("measurement"),
       },
       death: {
         data: value.data.filter(
-          (bits) => domainMap.value.death === bits.DOMAIN_BITS
+          (bits) => domainMap.value.death === bits.DOMAIN_BITS,
         )[0]?.COUNT_VALUE,
 
         show: switchDomains.value.includes("death"),
       },
       procedure_occurrence: {
         data: value.data.filter(
-          (bits) => domainMap.value.procedure_occurrence === bits.DOMAIN_BITS
+          (bits) => domainMap.value.procedure_occurrence === bits.DOMAIN_BITS,
         )[0]?.COUNT_VALUE,
 
         show: switchDomains.value.includes("procedure_occurrence"),
       },
       observation_period: {
         data: value.data.filter(
-          (bits) => domainMap.value.observation_period === bits.DOMAIN_BITS
+          (bits) => domainMap.value.observation_period === bits.DOMAIN_BITS,
         )[0]?.COUNT_VALUE,
 
         show: switchDomains.value.includes("observation_period"),

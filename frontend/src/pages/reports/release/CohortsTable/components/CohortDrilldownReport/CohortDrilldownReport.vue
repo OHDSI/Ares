@@ -1,6 +1,9 @@
 <template>
   <div class="flex flex-col gap-10">
-    <PageHeader :title="cohortName || 'Report name unknown'"> </PageHeader>
+    <PageHeader
+      :title="cohortName || $t('reports.release.cohorts.reportNameUnknown')"
+    >
+    </PageHeader>
     <CohortCharacterizationReport :data="characterizationTable" />
     <IndexEventBreakdownTable :data="indexEventBreakdownTable" />
     <TimeDistributionChart :data="timeDistributionChart" />
@@ -34,7 +37,7 @@ const data = computed(() => {
 const characterizationTable = computed(() => {
   return (
     data.value.characterizationTable.filter(
-      (val) => val.cohort_id.toString() === cohort_id.value
+      (val) => val.cohort_id.toString() === cohort_id.value,
     ) || []
   );
 });
@@ -42,7 +45,7 @@ const characterizationTable = computed(() => {
 const indexEventBreakdownTable = computed(() => {
   return (
     data.value.indexEventBreakdownTable.filter(
-      (val) => val.cohort_id.toString() === cohort_id.value
+      (val) => val.cohort_id.toString() === cohort_id.value,
     ) || []
   );
 });
@@ -50,7 +53,7 @@ const indexEventBreakdownTable = computed(() => {
 const timeDistributionChart = computed(() => {
   return (
     data.value.timeDistribution.filter(
-      (val) => val.cohort_id.toString() === cohort_id.value
+      (val) => val.cohort_id.toString() === cohort_id.value,
     ) || []
   );
 });

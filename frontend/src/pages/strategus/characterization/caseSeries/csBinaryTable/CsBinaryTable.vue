@@ -38,11 +38,13 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Covariate</span>
+                <span>{{
+                  $t("strategus.characterization.columns.covariate")
+                }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.covariateName"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -56,12 +58,12 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Domain</span>
+                <span>{{ $t("common.domain") }}</span>
                 <Dropdown
                   v-if="showFilters"
                   v-model="dropdownFilters.domain"
                   :options="domainOptions"
-                  placeholder="All"
+                  :placeholder="$t('common.all')"
                   showClear
                   class="filter-dropdown"
                   @click.stop
@@ -78,11 +80,11 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Concept</span>
+                <span>{{ $t("common.concept") }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.concept"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -96,12 +98,14 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Time Window</span>
+                <span>{{
+                  $t("strategus.characterization.columns.timeWindow")
+                }}</span>
                 <Dropdown
                   v-if="showFilters"
                   v-model="dropdownFilters.timeWindow"
                   :options="timeWindowOptions"
-                  placeholder="All"
+                  :placeholder="$t('common.all')"
                   showClear
                   class="filter-dropdown"
                   @click.stop
@@ -118,11 +122,15 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Window Days</span>
+                <span>{{
+                  $t("strategus.characterization.columns.windowDays")
+                }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.windowDays"
-                  placeholder="e.g. -365 to -1"
+                  :placeholder="
+                    $t('strategus.characterization.windowDaysPlaceholder')
+                  "
                   type="numeric"
                 />
               </div>
@@ -137,12 +145,14 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Sub-type</span>
+                <span>{{
+                  $t("strategus.characterization.columns.subType")
+                }}</span>
                 <Dropdown
                   v-if="showFilters"
                   v-model="dropdownFilters.subType"
                   :options="subTypeOptions"
-                  placeholder="All"
+                  :placeholder="$t('common.all')"
                   showClear
                   class="filter-dropdown"
                   @click.stop
@@ -159,11 +169,13 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Detail</span>
+                <span>{{
+                  $t("strategus.characterization.columns.detail")
+                }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.detail"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -171,21 +183,23 @@
           <Column
             v-if="hasBinaryPhase('Before')"
             :hidden="groupHidden"
-            header="Pre-exposure"
+            :header="$t('strategus.characterization.caseSeries.preExposure')"
             :colspan="groupColspan"
             :pt="headerPt(phaseIndex.Before)"
           />
           <Column
             v-if="hasBinaryPhase('During')"
             :hidden="groupHidden"
-            header="Between exposure &amp; outcome"
+            :header="
+              $t('strategus.characterization.caseSeries.betweenExposureOutcome')
+            "
             :colspan="groupColspan"
             :pt="headerPt(phaseIndex.During)"
           />
           <Column
             v-if="hasBinaryPhase('After')"
             :hidden="groupHidden"
-            header="Post-outcome"
+            :header="$t('strategus.characterization.caseSeries.postOutcome')"
             :colspan="groupColspan"
             :pt="headerPt(phaseIndex.After)"
           />
@@ -198,7 +212,7 @@
                 ...subPt(phaseIndex.Before),
                 headerContent: 'justify-end',
               }"
-              header="No."
+              :header="$t('strategus.characterization.caseSeries.no')"
               sortField="sumValue_Before"
               sortable /><Column
               :hidden="!selectedColumns.includes('pct')"
@@ -217,7 +231,7 @@
                 ...subPt(phaseIndex.During),
                 headerContent: 'justify-end',
               }"
-              header="No."
+              :header="$t('strategus.characterization.caseSeries.no')"
               sortField="sumValue_During"
               sortable /><Column
               :hidden="!selectedColumns.includes('pct')"
@@ -236,7 +250,7 @@
                 ...subPt(phaseIndex.After),
                 headerContent: 'justify-end',
               }"
-              header="No."
+              :header="$t('strategus.characterization.caseSeries.no')"
               sortField="sumValue_After"
               sortable /><Column
               :hidden="!selectedColumns.includes('pct')"
@@ -455,6 +469,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ref, computed, watch, onMounted, nextTick } from "vue";
 import { useStore } from "vuex";
 import DataTable from "primevue/datatable";
@@ -475,6 +490,8 @@ import {
   useDynamicColumnKeys,
   COVARIATE_FILTER_KEYS,
 } from "../../shared/useDynamicColumnKeys";
+
+const { t } = useI18n();
 
 const props = defineProps<{
   data: any[];
@@ -499,15 +516,24 @@ const CS_DEFAULT_COLUMNS = [
 ];
 
 const csColumnOptions = [
-  { label: "Covariate", key: "covariateName" },
-  { label: "Domain", key: "domain" },
-  { label: "Concept", key: "concept" },
-  { label: "Time Window", key: "timeWindow" },
-  { label: "Window Days", key: "windowDays" },
-  { label: "Sub-type", key: "subType" },
-  { label: "Detail", key: "detail" },
-  { label: "No.", key: "counts" },
-  { label: "%", key: "pct" },
+  {
+    label: t("strategus.characterization.columns.covariate"),
+    key: "covariateName",
+  },
+  { label: t("common.domain"), key: "domain" },
+  { label: t("common.concept"), key: "concept" },
+  {
+    label: t("strategus.characterization.columns.timeWindow"),
+    key: "timeWindow",
+  },
+  {
+    label: t("strategus.characterization.columns.windowDays"),
+    key: "windowDays",
+  },
+  { label: t("strategus.characterization.columns.subType"), key: "subType" },
+  { label: t("strategus.characterization.columns.detail"), key: "detail" },
+  { label: t("strategus.characterization.caseSeries.no"), key: "counts" },
+  { label: t("strategus.characterization.columns.percent"), key: "pct" },
 ];
 
 const _urlCols = urlState.readState().cols;
@@ -515,8 +541,8 @@ const selectedColumns = ref<string[]>(
   _urlCols?.length
     ? _urlCols
     : store.getters.getSettings.columnSelection?.[STORAGE_KEY]?.length
-    ? store.getters.getSettings.columnSelection[STORAGE_KEY]
-    : CS_DEFAULT_COLUMNS
+      ? store.getters.getSettings.columnSelection[STORAGE_KEY]
+      : CS_DEFAULT_COLUMNS,
 );
 
 let _tableReady = false;
@@ -537,7 +563,7 @@ const groupColspan = computed(() => {
 const groupHidden = computed(
   () =>
     !selectedColumns.value.includes("counts") &&
-    !selectedColumns.value.includes("pct")
+    !selectedColumns.value.includes("pct"),
 );
 
 const search = ref("");
@@ -563,14 +589,14 @@ const domainOptions = computed(
   () =>
     [
       ...new Set(props.data.map((r: any) => r.domain).filter(Boolean)),
-    ].sort() as string[]
+    ].sort() as string[],
 );
 
 const subTypeOptions = computed(
   () =>
     [
       ...new Set(props.data.map((r: any) => r.subType).filter(Boolean)),
-    ].sort() as string[]
+    ].sort() as string[],
 );
 
 const tableFilters = ref({
@@ -612,13 +638,13 @@ const { filteredRows, applyNow, searchError, hasActiveFilters, clearFilters } =
     tableFilters,
     search,
     keyMap,
-    tableRef
+    tableRef,
   );
 
 watch(
   () => props.data,
   () => applyNow(),
-  { immediate: true }
+  { immediate: true },
 );
 
 function writeFiltersToUrl() {

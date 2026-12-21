@@ -1,8 +1,10 @@
 <template>
   <div class="flex flex-row items-center justify-between">
     <div>
-      <p class="text-base font-medium leading-none">Dev tools</p>
-      <p class="setting-desc">Show the developer tools widget</p>
+      <p class="text-base font-medium leading-none">
+        {{ $t("settings.devWidget.title") }}
+      </p>
+      <p class="setting-desc">{{ $t("settings.devWidget.description") }}</p>
     </div>
     <InputSwitch v-model="devWidget" />
   </div>

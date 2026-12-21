@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Records By Unit" v-if="data">
+  <Panel :header="$t('reports.release.domainTable.recordsByUnit')" v-if="data">
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -15,20 +15,35 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Unit Type" field="CONCEPT_NAME"> </Column>
-          <Column sortable header="Unit Concept ID" field="UNIT_CONCEPT_ID">
+          <Column
+            sortable
+            :header="$t('reports.release.domainTable.unitType')"
+            field="CONCEPT_NAME"
+          >
+          </Column>
+          <Column
+            sortable
+            :header="$t('reports.release.domainTable.unitConceptId')"
+            field="UNIT_CONCEPT_ID"
+          >
           </Column>
 
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Number of Records"
+            :header="$t('common.numberOfRecords')"
             field="COUNT_VALUE"
           >
             <template #body="slotProps">
@@ -50,7 +65,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

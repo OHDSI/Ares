@@ -5,7 +5,7 @@
         v-if="props.tableToggle"
         :icon="mdiTable"
         show-state
-        tooltip="Toggle table view"
+        :tooltip="$t('widgets.chartHeader.toggleTable')"
         :default-state="false"
         @iconClicked="toggleTable"
       />
@@ -15,7 +15,7 @@
       <ToggleIcon
         v-if="props.notesCount !== undefined"
         :icon="mdiNoteText"
-        tooltip="Toggle Notes"
+        :tooltip="$t('widgets.chartHeader.toggleNotes')"
         :count="props.notesCount"
         show-state
         :default-state="store.getters.getSettings.notesMode"
@@ -24,7 +24,7 @@
       <ToggleIcon
         v-if="props.annotationsCount !== undefined"
         :icon="mdiSelectionMarker"
-        tooltip="Toggle Annotations"
+        :tooltip="$t('widgets.chartHeader.toggleAnnotations')"
         :count="props.annotationsCount"
         show-state
         :default-state="store.getters.getSettings.annotationsMode"

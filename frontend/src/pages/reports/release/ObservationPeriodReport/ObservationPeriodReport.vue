@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-10">
-    <PageHeader title="Observation Period Report" />
+    <PageHeader :title="$t('reports.release.observationPeriod.title')" />
     <div class="flex flex-col gap-5">
       <CumulativeObservation />
       <ObservationPeriodsPerPerson />

@@ -1,4 +1,5 @@
 import { formatComma } from "@/shared/lib/formatters";
+import { t } from "@/shared/i18n";
 
 export interface AttritionRow {
   ruleName: string;
@@ -37,9 +38,16 @@ export function attritionChartSpec({
         const row = data[p.dataIndex];
         return [
           `<b>${row.ruleName}</b>`,
-          `N: ${formatComma(row.personCount)}`,
-          `Number Lost: ${formatComma(row.dropCount)} (${row.dropPercent})`,
-          `Retained: ${row.retainPercent}`,
+          t("strategus.cohortGenerator.attrition.tooltipN", {
+            n: formatComma(row.personCount),
+          }),
+          t("strategus.cohortGenerator.attrition.tooltipNumberLost", {
+            lost: formatComma(row.dropCount),
+            percent: row.dropPercent,
+          }),
+          t("strategus.cohortGenerator.attrition.tooltipRetained", {
+            percent: row.retainPercent,
+          }),
         ].join("<br/>");
       },
     },
@@ -80,9 +88,11 @@ export function attritionChartSpec({
           fontSize: 11,
           formatter: (p: { dataIndex: number }) => {
             const row = data[p.dataIndex];
-            return `N: ${formatComma(row.personCount)}   Lost: ${formatComma(
-              row.dropCount
-            )} (${row.dropPercent})`;
+            return t("strategus.cohortGenerator.attrition.barLabel", {
+              n: formatComma(row.personCount),
+              lost: formatComma(row.dropCount),
+              percent: row.dropPercent,
+            });
           },
         },
         itemStyle: {

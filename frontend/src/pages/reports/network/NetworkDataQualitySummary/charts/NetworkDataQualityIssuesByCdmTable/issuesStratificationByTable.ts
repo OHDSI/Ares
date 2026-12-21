@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsIssueStratificationByTable({
   zeroBaseline = false,
   data = [],
@@ -18,7 +19,7 @@ export default function getEChartsIssueStratificationByTable({
 
   const tables = Object.keys(grouped);
   const sources = Array.from(
-    new Set(data.map((d) => d.CDM_SOURCE_ABBREVIATION))
+    new Set(data.map((d) => d.CDM_SOURCE_ABBREVIATION)),
   );
 
   const series = sources.map((source) => ({
@@ -43,9 +44,11 @@ export default function getEChartsIssueStratificationByTable({
     tooltip: {
       trigger: "item",
       formatter: ({ seriesName, data }) =>
-        `Table: ${data.cdmTableName}<br/>Source: ${seriesName}<br/>` +
-        `Number of Issues: ${data.CHECK_COUNT}<br/>` +
-        `Percent: ${(data.PERCENT * 100).toFixed(2)}%`,
+        `${t("reports.network.tooltip.tableValue", { value: data.cdmTableName })}<br/>${t("reports.network.tooltip.sourceValue", { value: seriesName })}<br/>` +
+        `${t("reports.network.dataQuality.numberOfIssuesValue", { value: data.CHECK_COUNT })}<br/>` +
+        t("reports.network.tooltip.percentValue", {
+          value: (data.PERCENT * 100).toFixed(2),
+        }),
     },
     legend: {
       orient: "horizontal",
@@ -61,7 +64,7 @@ export default function getEChartsIssueStratificationByTable({
     },
     xAxis: {
       type: "value",
-      name: "Number of Issues",
+      name: t("reports.network.dataQuality.numberOfIssues"),
       nameLocation: "middle",
       min: zeroBaseline ? 0 : undefined,
       nameGap: 30,

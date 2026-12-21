@@ -1,6 +1,6 @@
 <template>
   <Panel
-    header="Domain metadata"
+    :header="$t('reports.release.domainTable.domainMetadata')"
     v-if="items.length"
     elevation="10"
     class="ma-4"
@@ -9,19 +9,42 @@
       :striped-rows="store.getters.getSettings.strippedRows"
       size="small"
       paginator
-      currentPageReportTemplate="{first} to {last} of {totalRecords}"
+      :currentPageReportTemplate="
+        $t('common.pageReport', {
+          first: '{first}',
+          last: '{last}',
+          totalRecords: '{totalRecords}',
+        })
+      "
       paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
       :value="items"
       :rows="10"
       :rowsPerPageOptions="[5, 10, 20, 50]"
     >
-      <Column header="METADATA_CONCEPT_ID" field="METADATA_CONCEPT_ID"></Column>
-      <Column header="NAME" field="NAME"></Column>
-      <Column header="VALUE_AS_STRING" field="VALUE_AS_STRING"></Column>
-      <Column header="VALUE_AS_CONCEPT_ID" field="VALUE_AS_CONCEPT_ID">
+      <Column
+        :header="$t('common.columnNames.METADATA_CONCEPT_ID')"
+        field="METADATA_CONCEPT_ID"
+      ></Column>
+      <Column :header="$t('common.columnNames.NAME')" field="NAME"></Column>
+      <Column
+        :header="$t('common.columnNames.VALUE_AS_STRING')"
+        field="VALUE_AS_STRING"
+      ></Column>
+      <Column
+        :header="$t('common.columnNames.VALUE_AS_CONCEPT_ID')"
+        field="VALUE_AS_CONCEPT_ID"
+      >
       </Column>
-      <Column header="METADATA_DATE" field="METADATA_DATE"> </Column>
-      <Column header="METADATA_DATETIME" field="METADATA_DATETIME"> </Column>
+      <Column
+        :header="$t('common.columnNames.METADATA_DATE')"
+        field="METADATA_DATE"
+      >
+      </Column>
+      <Column
+        :header="$t('common.columnNames.METADATA_DATETIME')"
+        field="METADATA_DATETIME"
+      >
+      </Column>
     </DataTable>
   </Panel>
 </template>

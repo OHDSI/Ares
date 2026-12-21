@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Data Strands">
+  <Panel :header="$t('reports.network.dataStrand.title')">
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -16,18 +16,27 @@
           size="small"
           :value="data"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column field="cdm_source_abbreviation" header="Data Source">
+          <Column
+            field="cdm_source_abbreviation"
+            :header="$t('common.dataSource')"
+          >
           </Column>
-          <Column field="domain" header="Domain"> </Column>
+          <Column field="domain" :header="$t('common.domain')"> </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Number of Records"
+            :header="$t('common.numberOfRecords')"
             field="count_records"
           >
             <template #body="slotProps">
@@ -35,7 +44,7 @@
                 {{
                   slotProps.data.count_records
                     ? formatComma(slotProps.data.count_records)
-                    : "No data"
+                    : $t("reports.network.common.noData")
                 }}
               </div>
             </template>
@@ -48,16 +57,12 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Data strands are simple visualizations that describe the composition of
-            a data source across the various CDM domain tables. Each individual
-            strand shows the percentage of the data source comprised of data from a
-            particular domain table. Across the network, the strands can be visually
-            compared and contrasted."
+          :tooltip="$t('reports.network.dataStrand.help')"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

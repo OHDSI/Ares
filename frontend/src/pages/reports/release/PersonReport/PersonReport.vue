@@ -1,7 +1,7 @@
 <template>
   <div fluid>
     <div class="flex flex-col gap-10">
-      <PageHeader title="Person Report" />
+      <PageHeader :title="$t('reports.release.person.title')" />
       <InfoPanel
         :population="store.getters.getData.numPersons"
         :proportion-sex="{

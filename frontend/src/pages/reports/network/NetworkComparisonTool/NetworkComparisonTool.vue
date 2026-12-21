@@ -1,10 +1,12 @@
 <template>
   <div class="flex flex-col gap-5">
-    <Panel header="Network Comparison Tool">
+    <Panel :header="$t('reports.network.comparison.title')">
       <div class="flex flex-col gap-5 py-4 px-4 min-h-[630px]">
         <div class="flex flex-row gap-5">
           <div class="flex flex-col gap-1">
-            <label class="text-sm font-medium">Sources</label>
+            <label class="text-sm font-medium">{{
+              $t("reports.network.comparison.sources")
+            }}</label>
             <TreeSelect
               unstyled
               style="max-width: 200px"
@@ -12,24 +14,24 @@
               :options="getSourceOptions"
               :meta-key-selection="false"
               selectionMode="checkbox"
-              placeholder="Select Sources"
+              :placeholder="$t('reports.network.comparison.selectSources')"
             />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-sm font-medium">Report</label>
+            <label class="text-sm font-medium">{{ $t("common.report") }}</label>
             <Dropdown
               option-label="name"
               option-value="value"
               @update:modelValue="changeSelectedReport"
               :model-value="selectedReport"
               :options="reports"
-              placeholder="Select report"
+              :placeholder="$t('reports.network.comparison.selectReport')"
             ></Dropdown>
           </div>
           <div v-if="availableOptions" class="flex flex-col gap-1">
-            <label class="text-sm font-medium">Domain</label>
+            <label class="text-sm font-medium">{{ $t("common.domain") }}</label>
             <Dropdown
-              placeholder="Select domain"
+              :placeholder="$t('reports.network.comparison.selectDomain')"
               option-label="name"
               option-value="value"
               @update:modelValue="changeSelectedDomain"
@@ -38,14 +40,16 @@
             ></Dropdown>
           </div>
           <div v-if="sources.length" class="flex flex-col gap-1">
-            <label class="text-sm font-medium">Reference</label>
+            <label class="text-sm font-medium">{{
+              $t("reports.network.comparison.reference")
+            }}</label>
             <Dropdown
               v-model="referenceKey"
               showClear
               option-label="name"
               option-value="value"
               :options="referenceOptions"
-              placeholder="None"
+              :placeholder="$t('reports.network.comparison.none')"
             ></Dropdown>
           </div>
         </div>
@@ -55,7 +59,7 @@
         >
           <BlackHoleLoader
             :escalate="true"
-            text="Loading comparison data..."
+            :text="$t('reports.network.comparison.loadingData')"
             size="lg"
             :state="dataLoaderState"
           />
@@ -65,11 +69,15 @@
           class="flex flex-col gap-8"
         >
           <div v-if="activeDescriptor.kpis?.length" class="flex flex-col gap-2">
-            <h3 class="text-lg font-medium">Summary</h3>
+            <h3 class="text-lg font-medium">
+              {{ $t("reports.network.comparison.summary") }}
+            </h3>
             <table>
               <thead>
                 <tr>
-                  <th class="rowNameCol">Metric</th>
+                  <th class="rowNameCol">
+                    {{ $t("reports.network.comparison.metric") }}
+                  </th>
                   <th
                     class="text-right sourceGroup"
                     :class="{
@@ -83,7 +91,7 @@
                     <span
                       v-if="source === referenceKey"
                       class="ml-1 text-xs font-medium text-blue-500 dark:text-blue-400"
-                      >(reference)</span
+                      >{{ $t("reports.network.comparison.referenceTag") }}</span
                     >
                   </th>
                 </tr>
@@ -113,7 +121,7 @@
               v-if="activeDescriptor.panels.length > 1"
               class="text-lg font-medium"
             >
-              {{ panel.name }}
+              {{ panel.label ?? panel.name }}
             </h3>
             <ComparisonPanelTable
               v-if="panel.kind === 'table'"
@@ -143,8 +151,8 @@
         <div v-else class="flex justify-center h-[500px] items-center text-2xl">
           {{
             hasSelectedSources && Object.keys(sourceErrors).length
-              ? "All selected sources failed to load for this report"
-              : "Add at least one data source to display the results"
+              ? $t("reports.network.comparison.allSourcesFailed")
+              : $t("reports.network.comparison.addDataSource")
           }}
         </div>
         <Message
@@ -159,7 +167,7 @@
 
     <div class="card flex justify-content-center">
       <Sidebar
-        header="Network Concept Report"
+        :header="$t('reports.network.comparison.conceptReportTitle')"
         :pt="{
           header: [
             'flex',
@@ -181,7 +189,7 @@
             <!--            <AnimatedLogo />-->
             <BlackHoleLoader
               :escalate="true"
-              text="Fetching..."
+              :text="$t('common.fetching')"
               size="lg"
               :state="drilldownLoaderState"
             />
@@ -193,6 +201,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import Panel from "primevue/panel";
 import Dropdown from "primevue/dropdown";
 import Sidebar from "primevue/sidebar";
@@ -236,6 +245,7 @@ import {
 } from "./lib/delta";
 const route = useRoute();
 const store = useStore();
+const { t } = useI18n();
 const router = useRouter();
 
 const conceptData = ref(null);
@@ -341,7 +351,12 @@ const sourceErrorSummary = computed(() => {
   });
 
   return Array.from(byReason.entries())
-    .map(([message, keys]) => `${message}: ${keys.join(", ")}`)
+    .map(([message, keys]) =>
+      t("reports.network.comparison.errorSummaryItem", {
+        message,
+        sources: keys.join(", "),
+      }),
+    )
     .join("; ");
 });
 
@@ -447,7 +462,7 @@ function formatKpiCell(source: string, kpi) {
       ? kpi.processingFunction
         ? kpi.processingFunction(raw)
         : raw
-      : "N/A";
+      : t("common.notAvailable");
 
   if (!referenceKey.value || source === referenceKey.value) {
     return { display, className: "" };
@@ -463,7 +478,10 @@ function formatKpiCell(source: string, kpi) {
       : formatDeltaPercent(delta.deltaPercent);
 
   return {
-    display: deltaText === "N/A" ? display : `${display} (${deltaText})`,
+    display:
+      deltaText === t("common.notAvailable")
+        ? display
+        : `${display} (${deltaText})`,
     className: deltaColor(deltaValue),
   };
 }
@@ -559,9 +577,11 @@ const loadData = async function (
 function describeLoadError(error: unknown): string {
   const status = (error as any)?.response?.status;
   if (status === 404) {
-    return "Not available for this report";
+    return t("reports.network.comparison.notAvailableForReport");
   }
-  return (error as any)?.message || "Failed to load";
+  return (
+    (error as any)?.message || t("reports.network.comparison.failedToLoad")
+  );
 }
 
 async function loadSourcesSafely(

@@ -9,7 +9,7 @@
           class="rounded-r-lg"
           unstyled
           v-model="search"
-          placeholder="Search in Table"
+          :placeholder="$t('common.searchInTable')"
         />
       </InputGroup>
     </div>
@@ -62,7 +62,7 @@
               <span
                 v-if="source === referenceKey"
                 class="ml-1 text-xs font-medium text-blue-500 dark:text-blue-400"
-                >(reference)</span
+                >{{ $t("reports.network.comparison.referenceTag") }}</span
               >
             </th>
           </tr>
@@ -194,6 +194,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import Paginator from "primevue/paginator";
 import InputText from "primevue/inputtext";
 import InputGroup from "primevue/inputgroup";
@@ -229,6 +230,7 @@ const props = defineProps<{
 defineEmits<{ drilldown: [rowName: any] }>();
 
 const store = useStore();
+const { t } = useI18n();
 const stripedRows = computed(() => store.getters.getSettings.strippedRows);
 
 const search = ref(null);
@@ -289,7 +291,7 @@ function getDisplayColumns(source: string) {
         valueCol,
         {
           key: `${metric.value}__deltaPoints`,
-          label: "Δ (pp)",
+          label: t("reports.network.comparison.deltaPointsHeader"),
           sortable: metric.sortable,
           kind: "deltaPoints",
           metric,
@@ -301,7 +303,7 @@ function getDisplayColumns(source: string) {
       valueCol,
       {
         key: `${metric.value}__delta`,
-        label: "Δ (Δ%)",
+        label: t("reports.network.comparison.deltaCombinedHeader"),
         sortable: metric.sortable,
         kind: "deltaCombined",
         metric,
@@ -324,7 +326,7 @@ function getRowCells(source: string, rowName: any) {
         ? col.metric.processingFunction
           ? col.metric.processingFunction(rawValue)
           : rawValue
-        : "N/A";
+        : t("common.notAvailable");
 
       let className = "";
       if (col.metric.type === "categorical" && referenceRow && !isReference) {
@@ -361,7 +363,8 @@ function getRowCells(source: string, rowName: any) {
     return {
       key: col.key,
       display:
-        deltaDisplay === "N/A" || deltaPercentDisplay === "N/A"
+        deltaDisplay === t("common.notAvailable") ||
+        deltaPercentDisplay === t("common.notAvailable")
           ? deltaDisplay
           : `${deltaDisplay} (${deltaPercentDisplay})`,
       className: deltaColor(delta.deltaPercent),

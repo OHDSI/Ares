@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 export default function getEChartsOptionObservationByMonth({
   zeroBaseline = false,
   data = [],
@@ -25,12 +26,23 @@ export default function getEChartsOptionObservationByMonth({
         },
       },
       formatter: (pts) => {
-        const p = pts.find((p) => p.seriesName === "% of People") || pts[0];
+        const p =
+          pts.find(
+            (p) =>
+              p.seriesName ===
+              t("reports.release.observationPeriod.pctOfPeople"),
+          ) || pts[0];
         const d = parsed[p.dataIndex];
         return [
-          `Date: ${d.date.toISOString().slice(0, 7)}`,
-          `# of People: ${d.count.toLocaleString()}`,
-          `% of People: ${(d.pct * 100).toFixed(2)}%`,
+          t("reports.release.observationPeriod.dateValue", {
+            value: d.date.toISOString().slice(0, 7),
+          }),
+          t("reports.release.observationPeriod.numOfPeopleValue", {
+            value: d.count.toLocaleString(formatLocale),
+          }),
+          t("reports.release.observationPeriod.pctOfPeopleValue", {
+            value: (d.pct * 100).toFixed(2),
+          }),
         ].join("<br/>");
       },
     },
@@ -46,7 +58,7 @@ export default function getEChartsOptionObservationByMonth({
     },
     yAxis: {
       type: "value",
-      name: "% of People",
+      name: t("reports.release.observationPeriod.pctOfPeople"),
       splitLine: { show: true },
       nameLocation: "middle",
       nameRotate: 90,
@@ -72,7 +84,7 @@ export default function getEChartsOptionObservationByMonth({
     ],
     series: [
       {
-        name: "% of People",
+        name: t("reports.release.observationPeriod.pctOfPeople"),
         type: "line",
         data: parsed.map((d) => [d.date, d.pct]),
         showSymbol: true,

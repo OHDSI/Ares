@@ -1,7 +1,7 @@
 <template>
   <div v-if="!store.getters.getErrors" fluid>
     <div class="flex flex-col gap-10">
-      <PageHeader title="Death Report" />
+      <PageHeader :title="$t('reports.release.death.title')" />
       <div class="flex flex-col gap-5">
         <AgeAtDeath />
         <DeathByType />

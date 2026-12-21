@@ -1,11 +1,11 @@
 <template>
   <div class="table-filters">
     <div>
-      <label class="field-label">Database</label>
+      <label class="field-label">{{ $t("common.database") }}</label>
       <MultiSelect
         v-model="tableDatabases"
         :options="uniqueDatabases"
-        placeholder="All"
+        :placeholder="$t('common.all')"
         filter
         :pt="colSelectorPt"
         display="chip"
@@ -33,21 +33,27 @@
           v-model="includeAge"
           :binary="true"
           inputId="ageStrat"
-        /><label for="ageStrat">Age stratified</label>
+        /><label for="ageStrat">{{
+          $t("strategus.characterization.incidence.ageStratified")
+        }}</label>
       </div>
       <div>
         <Checkbox
           v-model="includeSex"
           :binary="true"
           inputId="sexStrat"
-        /><label for="sexStrat">Sex stratified</label>
+        /><label for="sexStrat">{{
+          $t("strategus.characterization.incidence.sexStratified")
+        }}</label>
       </div>
       <div>
         <Checkbox
           v-model="includeYear"
           :binary="true"
           inputId="yearStrat"
-        /><label for="yearStrat">Year stratified</label>
+        /><label for="yearStrat">{{
+          $t("strategus.characterization.incidence.yearStratified")
+        }}</label>
       </div>
     </div>
   </TableToolbar>
@@ -75,11 +81,11 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Database</span>
+          <span>{{ $t("common.database") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.databaseName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -94,12 +100,12 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Outcome</span>
+          <span>{{ $t("strategus.characterization.columns.outcome") }}</span>
           <Dropdown
             v-if="showFilters"
             v-model="tableFilters.outcomeName.value"
             :options="uniqueOutcomeNames"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             :showClear="true"
             class="filter-dropdown"
             @click.stop
@@ -117,12 +123,12 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>TAR</span>
+          <span>{{ $t("strategus.characterization.columns.tar") }}</span>
           <Dropdown
             v-if="showFilters"
             v-model="tableFilters.tar.value"
             :options="uniqueTars"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             :showClear="true"
             class="filter-dropdown"
             @click.stop
@@ -140,11 +146,11 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Age</span>
+          <span>{{ $t("common.age") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.ageGroupName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -159,11 +165,11 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Sex</span>
+          <span>{{ $t("common.sex") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.genderName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -178,11 +184,11 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Year</span>
+          <span>{{ $t("common.year") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.startYear"
-            placeholder="Filter..."
+            :placeholder="$t('common.filter')"
           />
         </div>
       </template>
@@ -197,12 +203,12 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Clean Win.</span>
+          <span>{{ $t("strategus.characterization.incidence.cleanWin") }}</span>
           <Dropdown
             v-if="showFilters"
             v-model="tableFilters.cleanWindow.value"
             :options="uniqueCleanWindows"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             :showClear="true"
             class="filter-dropdown"
             @click.stop
@@ -220,7 +226,7 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Persons</span>
+          <span>{{ $t("strategus.characterization.incidence.persons") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.personsAtRisk"
@@ -239,7 +245,9 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Person Days</span>
+          <span>{{
+            $t("strategus.characterization.incidence.personDays")
+          }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.personDays"
@@ -258,7 +266,7 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Outcomes</span>
+          <span>{{ $t("strategus.characterization.columns.outcomes") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.outcomes"
@@ -277,7 +285,9 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Prop. /100p</span>
+          <span>{{
+            $t("strategus.characterization.incidence.propP100p")
+          }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.incidenceProportionP100p"
@@ -299,7 +309,9 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Rate /100py</span>
+          <span>{{
+            $t("strategus.characterization.incidence.rateP100py")
+          }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.incidenceRateP100py"
@@ -315,6 +327,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ref, computed, watch, onMounted, nextTick } from "vue";
 import TableToolbar from "@/widgets/tableToolbar";
 import DataTable from "primevue/datatable";
@@ -330,6 +343,8 @@ import { useTableFilter } from "../../shared/useTableFilter";
 import { useStore } from "vuex";
 import { UPDATE_COLUMN_SELECTION } from "@/widgets/settings/model/store/actions.type";
 import { useTableUrlState } from "@/shared/lib/composables/useTableUrlState";
+
+const { t } = useI18n();
 
 const props = defineProps<{
   data: any[];
@@ -351,18 +366,36 @@ const STORAGE_KEY = "char:cohortIncidence";
 const urlState = useTableUrlState(STORAGE_KEY);
 
 const columnOptions = [
-  { label: "Database", key: "databaseName" },
-  { label: "Outcome", key: "outcomeName" },
-  { label: "TAR", key: "tar" },
-  { label: "Age", key: "ageGroupName" },
-  { label: "Sex", key: "genderName" },
-  { label: "Year", key: "startYear" },
-  { label: "Clean Win.", key: "cleanWindow" },
-  { label: "Persons at Risk", key: "personsAtRisk" },
-  { label: "Person Days", key: "personDays" },
-  { label: "Outcomes", key: "outcomes" },
-  { label: "Prop. /100p", key: "incidenceProportionP100p" },
-  { label: "Rate /100py", key: "incidenceRateP100py" },
+  { label: t("common.database"), key: "databaseName" },
+  {
+    label: t("strategus.characterization.columns.outcome"),
+    key: "outcomeName",
+  },
+  { label: t("strategus.characterization.columns.tar"), key: "tar" },
+  { label: t("common.age"), key: "ageGroupName" },
+  { label: t("common.sex"), key: "genderName" },
+  { label: t("common.year"), key: "startYear" },
+  {
+    label: t("strategus.characterization.incidence.cleanWin"),
+    key: "cleanWindow",
+  },
+  {
+    label: t("strategus.characterization.incidence.personsAtRisk"),
+    key: "personsAtRisk",
+  },
+  {
+    label: t("strategus.characterization.incidence.personDays"),
+    key: "personDays",
+  },
+  { label: t("strategus.characterization.columns.outcomes"), key: "outcomes" },
+  {
+    label: t("strategus.characterization.incidence.propP100p"),
+    key: "incidenceProportionP100p",
+  },
+  {
+    label: t("strategus.characterization.incidence.rateP100py"),
+    key: "incidenceRateP100py",
+  },
 ];
 
 const CI_DEFAULT_COLUMNS = [
@@ -380,8 +413,8 @@ const selectedColumns = ref(
   _urlCols?.length
     ? _urlCols
     : store.getters.getSettings.columnSelection?.[STORAGE_KEY]?.length
-    ? store.getters.getSettings.columnSelection[STORAGE_KEY]
-    : CI_DEFAULT_COLUMNS
+      ? store.getters.getSettings.columnSelection[STORAGE_KEY]
+      : CI_DEFAULT_COLUMNS,
 );
 
 let _tableReady = false;
@@ -453,14 +486,14 @@ const { filteredRows, applyNow, searchError, hasActiveFilters, clearFilters } =
     tableFilters,
     search,
     ref({} as Record<string, string>),
-    tableRef
+    tableRef,
   );
 
 const uniqueDatabases = computed(() =>
-  [...new Set(props.data.map((r) => r.databaseName))].sort()
+  [...new Set(props.data.map((r) => r.databaseName))].sort(),
 );
 const uniqueOutcomeNames = computed(() =>
-  [...new Set(props.data.map((r) => r.outcomeName))].sort()
+  [...new Set(props.data.map((r) => r.outcomeName))].sort(),
 );
 const uniqueTars = computed(() => [...new Set(props.data.map((r) => r.tar))]);
 const uniqueCleanWindows = computed(() => [
@@ -489,7 +522,7 @@ watch(
     applyTableFilter();
     applyNow();
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 function writeFiltersToUrl() {

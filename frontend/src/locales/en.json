@@ -1,0 +1,1695 @@
+{
+  "_language": {
+    "name": "English",
+    "formatLocale": "en-US"
+  },
+  "common": {
+    "all": "All",
+    "search": "Search...",
+    "filter": "Filter...",
+    "searchInTable": "Search in Table",
+    "selectOne": "Select One",
+    "domain": "Domain",
+    "source": "Source",
+    "dataSource": "Data Source",
+    "dataSources": "Data Sources",
+    "database": "Database",
+    "concept": "Concept",
+    "conceptId": "Concept ID",
+    "conceptName": "Concept Name",
+    "count": "Count",
+    "records": "Records",
+    "numberOfRecords": "Number of Records",
+    "numberOfPeople": "Number of People",
+    "sex": "Sex",
+    "age": "Age",
+    "race": "Race",
+    "ethnicity": "Ethnicity",
+    "year": "Year",
+    "years": "Years",
+    "date": "Date",
+    "release": "Release",
+    "releaseDate": "Release Date",
+    "population": "Population",
+    "mean": "Mean",
+    "median": "Median",
+    "min": "Min",
+    "max": "Max",
+    "stdev": "StDev",
+    "total": "Total",
+    "category": "Category",
+    "table": "Table",
+    "report": "Report",
+    "description": "Description",
+    "notes": "Notes",
+    "cohortId": "Cohort ID",
+    "cohorts": "Cohorts",
+    "yes": "Yes",
+    "no": "No",
+    "close": "Close",
+    "fetching": "Fetching...",
+    "viewExportQuery": "View Export Query",
+    "notAvailable": "N/A",
+    "belowThreshold": "< MT",
+    "pageReport": "{first} to {last} of {totalRecords}",
+    "columnNames": {
+      "MIN_VALUE": "MIN_VALUE",
+      "P10_VALUE": "P10_VALUE",
+      "P25_VALUE": "P25_VALUE",
+      "MEDIAN_VALUE": "MEDIAN_VALUE",
+      "P75_VALUE": "P75_VALUE",
+      "P90_VALUE": "P90_VALUE",
+      "MAX_VALUE": "MAX_VALUE",
+      "CATEGORY": "CATEGORY",
+      "CONCEPT_NAME": "CONCEPT_NAME",
+      "VALUE_AS_STRING": "VALUE_AS_STRING",
+      "VALUE_AS_CONCEPT_ID": "VALUE_AS_CONCEPT_ID",
+      "NAME": "NAME",
+      "METADATA_DATETIME": "METADATA_DATETIME",
+      "METADATA_DATE": "METADATA_DATE",
+      "METADATA_CONCEPT_ID": "METADATA_CONCEPT_ID",
+      "DATE": "DATE",
+      "AGE": "AGE",
+      "RPP1000": "RPP1000"
+    }
+  },
+  "settings": {
+    "language": {
+      "label": "Language"
+    },
+    "title": "Settings",
+    "sections": {
+      "account": "Account",
+      "dataSettings": "Data settings",
+      "charts": "Charts",
+      "appearance": "Appearance",
+      "annotations": "Annotations",
+      "developer": "Developer"
+    },
+    "devWidget": {
+      "title": "Dev tools",
+      "description": "Show the developer tools widget"
+    },
+    "annotationsMode": {
+      "title": "Default annotations mode",
+      "description": "Open annotation panel by default"
+    },
+    "notesMode": {
+      "title": "Default notes mode",
+      "description": "Open notes panel by default"
+    },
+    "stickyNavBar": {
+      "title": "Sticky navigation bar",
+      "description": "Keep the navigation bar fixed at the top while scrolling"
+    },
+    "stripedRows": {
+      "title": "Striped rows",
+      "description": "Render alternating table rows in different color"
+    },
+    "darkMode": {
+      "dark": "Dark mode",
+      "light": "Light mode",
+      "description": "Select the color mode"
+    },
+    "persistColumnSelection": {
+      "title": "Remember column selections",
+      "description": "Save column visibility choices between sessions"
+    },
+    "baseline": {
+      "zero": "Zero baseline",
+      "nonZero": "Non-zero baseline",
+      "description": "Whether the axis starts from 0 or the lowest value"
+    },
+    "minMax": {
+      "minMax": "MIN/MAX",
+      "p10p90": "P10/P90",
+      "description": "Use Min/Max or P10/P90 range in applicable reports"
+    },
+    "drilldownView": {
+      "title": "Drilldown view size",
+      "placeholder": "DrillDown view options",
+      "fullScreen": "Full Screen"
+    },
+    "exportNotes": "Export Notes",
+    "defaultSources": {
+      "title": "Default data sources",
+      "description": "Pin up to {max} sources that load by default.",
+      "placeholder": "Select sources…",
+      "selected": "Selected: {count}/{max}",
+      "limitReached": "Reached default sources limit"
+    },
+    "account": {
+      "enterName": "Enter your name",
+      "logIn": "Log in to WebAPI",
+      "expires": "Expires: {date}",
+      "logOut": "Log out"
+    },
+    "colorScheme": {
+      "title": "Chart color scheme",
+      "schemes": {
+        "okabeIto": "Okabe-Ito",
+        "tableauClassic": "Tableau Classic",
+        "softEarth": "Soft Earth",
+        "highContrast": "High Contrast"
+      }
+    }
+  },
+  "reports": {
+    "network": {
+      "annotations": {
+        "annotationTitle": "Title",
+        "author": "Author",
+        "chartName": "Chart Name",
+        "createdAt": "Created At",
+        "releases": "Release(s)",
+        "scope": "Scope",
+        "sources": "Source(s)",
+        "title": "Network Annotations",
+        "updatedAt": "Updated At"
+      },
+      "common": {
+        "latestRelease": "Latest Release",
+        "noData": "No data",
+        "noDataLowercase": "no data",
+        "percentOfPeople": "% of People",
+        "percentOfPopulation": "% of Population",
+        "percentOfRecords": "% of Records",
+        "recordProportionPer1000": "Record Proportion per 1000"
+      },
+      "comparison": {
+        "addDataSource": "Add at least one data source to display the results",
+        "allSourcesFailed": "All selected sources failed to load for this report",
+        "conceptReportTitle": "Network Concept Report",
+        "deltaCombinedHeader": "Δ (Δ%)",
+        "deltaPointsHeader": "Δ (pp)",
+        "deltaPointsValue": "{value}pp",
+        "errorSummaryItem": "{message}: {sources}",
+        "failedToLoad": "Failed to load",
+        "loadingData": "Loading comparison data...",
+        "metric": "Metric",
+        "none": "None",
+        "notAvailableForReport": "Not available for this report",
+        "numberOfPeople": "# of People",
+        "percentOfPeopleObserved": "% of People Observed",
+        "reference": "Reference",
+        "referenceTag": "(reference)",
+        "selectDomain": "Select domain",
+        "selectReport": "Select report",
+        "selectSources": "Select Sources",
+        "sources": "Sources",
+        "summary": "Summary",
+        "title": "Network Comparison Tool",
+        "yearOfBirth": "Year of Birth"
+      },
+      "cost": {
+        "title": "Network Cost Index",
+        "totalCharge": "Total Charge",
+        "totalCost": "Total Cost",
+        "totalPaid": "Total Paid"
+      },
+      "dataQuality": {
+        "issuesByCategory": "Network Data Quality Issues By Category",
+        "issuesByCdmTable": "Network Data Quality Issues by CDM Table",
+        "numberOfIssues": "Number of Issues",
+        "numberOfIssuesValue": "Number of Issues: {value}"
+      },
+      "dataStrand": {
+        "help": "Data strands are simple visualizations that describe the composition of a data source across the various CDM domain tables. Each individual strand shows the percentage of the data source comprised of data from a particular domain table. Across the network, the strands can be visually compared and contrasted.",
+        "title": "Data Strands"
+      },
+      "diversity": {
+        "title": "Diversity Report"
+      },
+      "drilldown": {
+        "ageAtDiagnosis": "Age at Diagnosis",
+        "ageAtFirstDiagnosis": "Age at First Diagnosis",
+        "ageAtFirstExposure": "Age At First Exposure",
+        "ageAtFirstOccurrence": "Age at First Occurrence",
+        "conditionType": "Condition Type",
+        "conditionsByType": "Conditions by Type",
+        "countValue": "Count Value",
+        "daysSupply": "Days Supply",
+        "drugType": "Drug Type",
+        "drugsByType": "Drugs by Type",
+        "filterUnits": "Filter units",
+        "learnConditionTypes": "Learn about Condition types.",
+        "learnDrugTypes": "Learn about drug types.",
+        "learnInterpretPlot": "Learn how to interpret this plot.",
+        "learnInterpretPlotNoPeriod": "Learn how to interpret this plot",
+        "learnMeasurementTypes": "Learn about Measurement types.",
+        "lengthOfEra": "Length of Era",
+        "measurementType": "Measurement type",
+        "measurementValueDistributions": "Measurement Value Distributions by Database and Unit",
+        "measurementsByType": "Measurements by Type",
+        "noDataSelectConcept": "No data available. Please select a concept.",
+        "numberOfDays": "Number of Days",
+        "quantity": "Quantity",
+        "recordCountProportionByMonth": "Record Count Proportion by Month",
+        "recordsByUnit": "Records by Unit",
+        "reportNameUnknown": "Report name unknown",
+        "rpp1000Help": "Proportion of people with at least one record per 1000 people.",
+        "unit": "Unit",
+        "unitConceptId": "Unit Concept ID",
+        "unitType": "Unit Type",
+        "unknown": "Unknown",
+        "visitDuration": "Visit Duration",
+        "visitDurationByType": "Visit Duration By Type"
+      },
+      "feasibility": {
+        "desiredDomains": {
+          "conditionOccurrence": "Condition Occurrence",
+          "deviceExposure": "Device Exposure",
+          "drugExposure": "Drug Exposure",
+          "info": "This section shows data availability for chosen domains.",
+          "procedureOccurrence": "Procedure Occurrence",
+          "title": "Desired Domains"
+        },
+        "domainRequirements": {
+          "info": "This section uses pre-calculated data to display % of overlapping values",
+          "title": "Domain Requirements"
+        },
+        "domains": {
+          "conditionOccurrence": "Condition occurrence",
+          "death": "Death",
+          "deviceExposure": "Device exposure",
+          "drugExposure": "Drug exposure",
+          "measurement": "Measurement",
+          "observation": "Observation",
+          "procedureOccurrence": "Procedure occurrence"
+        },
+        "filterDataSources": "Filter Data Sources",
+        "finalEstimation": {
+          "estimatedPopulation": "Estimated population",
+          "info": "This section derives data from the sections above. The contents of the table depend on the sections used in calculations.",
+          "percentConcepts": "% Concepts",
+          "percentCumulativeObservation": "% Cumulative Observation",
+          "percentObserved": "% Observed",
+          "percentPopulationByAge": "% Population by age",
+          "percentRequiredDomains": "% Required Domains",
+          "percentVisitTypes": "% Visit types",
+          "present": "Present",
+          "sourcePopulation": "Source population",
+          "title": "Data Source Feasibility Overview"
+        },
+        "percent": "%",
+        "personCount": "Person Count",
+        "range": {
+          "ageRange": "Age range",
+          "averageObservedPercentPopulation": "Average observed % population per month",
+          "averageObservedPopulation": "Average observed population per month",
+          "cumulativeObservationPercent": "Cumulative observation %",
+          "info": "The continuous duration column shows the lowest % of all values found in the range.",
+          "minimumContinuousObservation": "Minimum continuous observation",
+          "observationYearRange": "Observation year range",
+          "percentInAgeRange": "% in the Age range",
+          "populationInAgeRange": "Population in the Age range",
+          "title": "Range Requirements",
+          "yearsObserved": "Years observed"
+        },
+        "requiredConcepts": {
+          "addConcepts": "Add concepts",
+          "availableConcepts": "Available concepts",
+          "info": "The overview section uses the smallest population count of all added concepts in estimations.",
+          "issues": "Issues",
+          "maxPopulation": "Max population",
+          "minPopulation": "Min population",
+          "nonStationary": "Non-stationary",
+          "percentWithValues": "% with values",
+          "stationary": "Stationary",
+          "timeSeries": "Time series",
+          "timeSeriesIssues": "Time-series issues",
+          "title": "Concept Requirements"
+        },
+        "selectDomains": "Select domains",
+        "visitTypes": {
+          "filterVisitTypes": "Filter Visit Types",
+          "info": "The table on the left lists all visit types found across available data sources. The table on the right lists all matching data sources displaying the lowest % of all chosen visit types.",
+          "title": "Visit Type Requirements"
+        }
+      },
+      "overview": {
+        "averageUpdateFrequency": "Average Update Frequency (days)",
+        "dataQualityIssues": "Data Quality Issues",
+        "dataSourceReleases": "Data Source Releases",
+        "endObserved": "End Observed",
+        "people": "People",
+        "personCount": "Person Count",
+        "startObserved": "Start Observed",
+        "title": "Data Network Overview",
+        "vocabularyVersion": "Vocabulary Version"
+      },
+      "population": {
+        "ageAtFirstObservation": "Age at First Observation",
+        "cumulativeObservation": "Cumulative Observation",
+        "title": "Network Population Overview",
+        "yearsOfObservation": "Years of Observation"
+      },
+      "tooltip": {
+        "ageValue": "Age: {value}",
+        "categoryValue": "Category: {value}",
+        "conditionTypeValue": "Condition Type: {value}",
+        "dataSourceValue": "Data Source: {value}",
+        "dateValue": "Date: {value}",
+        "domainValue": "Domain: {value}",
+        "drugTypeValue": "Drug Type: {value}",
+        "ethnicityValue": "Ethnicity: {value}",
+        "maxValue": "Max: {value}",
+        "medianValue": "Median: {value}",
+        "minValue": "Min: {value}",
+        "numberOfRecordsValue": "Number of Records: {value}",
+        "p10Value": "P10: {value}",
+        "p25Value": "P25: {value}",
+        "p75Value": "P75: {value}",
+        "p90Value": "P90: {value}",
+        "percentOfRecordsValue": "% of Records: {value}%",
+        "percentValue": "Percent: {value}%",
+        "rpp1000Value": "RPP1000: {value}",
+        "sourceValue": "Source: {value}",
+        "tableValue": "Table: {value}",
+        "unitTypeValue": "Unit type: {value}",
+        "yearValue": "Year: {value}"
+      },
+      "unmapped": {
+        "cdmField": "CDM Field",
+        "cdmTable": "CDM Table",
+        "numberOfDataSources": "# Data Sources",
+        "numberOfRecords": "# Records",
+        "pivotTable": "Pivot Table",
+        "selectCdmField": "Select CDM Field",
+        "selectCdmTable": "Select CDM Table",
+        "sourceValue": "Source Value",
+        "title": "Network Unmapped Source Codes"
+      }
+    },
+    "source": {
+      "dataQualityDelta": {
+        "title": "Data Quality Delta",
+        "new": "New",
+        "existing": "Existing",
+        "resolved": "Resolved",
+        "stable": "Stable",
+        "seriesNew": "NEW",
+        "seriesExisting": "EXISTING",
+        "seriesResolved": "RESOLVED",
+        "seriesStable": "STABLE",
+        "releaseName": "Release Name"
+      },
+      "historicalByCategory": {
+        "title": "Historical Data Quality by Category",
+        "checkCategory": "Check Category"
+      },
+      "shared": {
+        "cdmReleaseDate": "CDM Release Date",
+        "checksFailed": "Checks Failed",
+        "dqdExecutionDate": "DQD execution date",
+        "noData": "No data",
+        "tooltipReleaseDate": "Release date: {value}"
+      },
+      "historicalByDomain": {
+        "title": "Historical Data Quality by Domain",
+        "checkDomain": "Check Domain"
+      },
+      "historicalDataQuality": {
+        "title": "Historical Data Quality",
+        "vocabulary": "Vocabulary",
+        "dqExecutionDate": "DQ Execution Date",
+        "passed": "# Passed",
+        "failed": "# Failed",
+        "total": "# Total"
+      },
+      "domainContinuity": {
+        "tooltipRelease": "Release: {value}",
+        "tooltipRecords": "# of Records: {value}",
+        "title": "Domain Continuity",
+        "help": "Domain continuity shows the number of records in each domain table for multiple releases of data from a specific vendor or data source. This is NOT the number of records that occur at specific times within a CDM, but a count of the number of records in a release of a data source, graphed over time. This visualization allows one to see how the data is changing across updates for a single data source."
+      },
+      "sourceConcept": {
+        "tooltipDate": "Date: {value}",
+        "tooltipRpp1000": "RPP1000: {value}",
+        "recordProportionPer1000Axis": "Record Proportion per 1000",
+        "recordProportionByMonth": "Record Proportion by Month",
+        "month": "Month",
+        "recordProportionPer1000": "Record Proportion Per 1000",
+        "title": "Data Source Release Comparison for {name}"
+      },
+      "dataQualityIssues": {
+        "tooltipIssues": "Issues: {value}",
+        "issuesAxis": "# Issues",
+        "title": "Data Quality Issues History",
+        "issues": "Issues"
+      },
+      "populationHistory": {
+        "tooltipPopulation": "Population: {value}",
+        "peopleAxis": "# People",
+        "title": "Population History"
+      },
+      "releaseListing": {
+        "title": "Release listing",
+        "countPerson": "Count person",
+        "dataQualityIssues": "Data quality issues",
+        "averageDaysBetweenReleases": "Average days between releases"
+      },
+      "dataStrands": {
+        "tooltipDataSource": "Data Source: {value}",
+        "tooltipDomain": "Domain: {value}",
+        "tooltipPercent": "Percent: {value}%",
+        "tooltipRecords": "Number of Records: {value}",
+        "percentOfRecords": "% of Records",
+        "title": "Data Strands",
+        "help": "Data strands are simple visualizations that describe the composition of a data source across the various CDM domain tables. Each individual strand shows the percentage of the data source comprised of data from a particular domain table. Across the network, the strands can be visually compared and contrasted."
+      }
+    },
+    "release": {
+      "dataQuality": {
+        "tabs": {
+          "overview": "Overview",
+          "metadata": "Metadata",
+          "results": "Results"
+        },
+        "metadata": {
+          "cdmSourceName": "CDM Source Name",
+          "licensee": "Licensee",
+          "sourceReleased": "Source Released",
+          "cdmVersion": "CDM Version",
+          "dqdVersion": "DQD Version",
+          "vocabularyVersion": "Vocabulary Version",
+          "sourceDocumentation": "Source Documentation",
+          "etlReference": "ETL Reference"
+        },
+        "overview": {
+          "verification": "Verification",
+          "validation": "Validation",
+          "pass": "Pass",
+          "fail": "Fail",
+          "percentPass": "% Pass",
+          "plausibility": "Plausibility",
+          "conformance": "Conformance",
+          "completeness": "Completeness",
+          "notApplicableSummary": "{notApplicable} out of {passed} passed checks are Not Applicable, due to empty tables or fields",
+          "errorSummary": "{errors} out of {failed} failed checks are SQL errors",
+          "correctedPassPercent": "Corrected pass percentage for NA and Errors: {percent} ({ratio})"
+        },
+        "results": {
+          "noMatchingRows": "No matching rows",
+          "status": "Status",
+          "field": "Field",
+          "check": "Check",
+          "subcategory": "Subcategory",
+          "context": "Context",
+          "checkLevel": "Check Level",
+          "error": "Error",
+          "notApplicable": "Not Applicable",
+          "percentRecordsFailed": "% Records Failed",
+          "recordsFailed": "# Records Failed",
+          "totalRecords": "# Total Records",
+          "executionDuration": "Execution Duration",
+          "delta": "Delta",
+          "level": "Level",
+          "none": "None",
+          "checkName": "Check Name",
+          "threshold": "Threshold",
+          "conceptId": "Concept Id",
+          "unitConceptId": "Unit Concept Id",
+          "rowsViolated": "# Rows Violated",
+          "rowsTotal": "# Rows Total",
+          "percentRowsViolated": "% Rows Violated",
+          "executionTime": "Execution Time",
+          "errors": "Errors",
+          "sqlQuery": "SQL Query",
+          "descriptionWithThreshold": "{description} (threshold {value}%)",
+          "descriptionThresholdSentence": "{description} (Threshold={value}%)."
+        }
+      },
+      "shared": {
+        "pivotTable": "Pivot Table",
+        "compareAcrossNetwork": "Compare across the network",
+        "noData": "No data",
+        "numberOfPeople": "# of People"
+      },
+      "cohorts": {
+        "cohortReport": "Cohort Report",
+        "cohortsTable": "Cohorts Table",
+        "cohortName": "Cohort Name",
+        "people": "# People",
+        "reportNameUnknown": "Report name unknown",
+        "characterization": {
+          "title": "Cohort Characterization report",
+          "searchCovariates": "Search covariates",
+          "covariateName": "Covariate Name",
+          "analysisName": "Analysis Name",
+          "temporalChoices": "Temporal Choices",
+          "domainName": "Domain Name"
+        },
+        "searchConcepts": "Search concepts",
+        "filterValues": "Filter values",
+        "sd": "Sd",
+        "indexEvent": {
+          "title": "Index Event Breakdown",
+          "domainField": "Domain Field",
+          "vocabularyId": "Vocabulary Id",
+          "persons": "Persons"
+        },
+        "timeDistribution": {
+          "title": "Time Distribution",
+          "timeMeasure": "Time Measure",
+          "average": "Average",
+          "tooltip": {
+            "min": "Min: {value}",
+            "p10": "P10: {value}",
+            "p25": "P25: {value}",
+            "median": "Median: {value}",
+            "p75": "P75: {value}",
+            "p90": "P90: {value}",
+            "max": "Max: {value}"
+          },
+          "timeInDays": "Time in Days"
+        }
+      },
+      "cost": {
+        "title": "Cost Table",
+        "totalCost": "Total Cost",
+        "totalPaid": "Total Paid",
+        "totalCharge": "Total Charge",
+        "amount": "$ {value}",
+        "timeSeriesTitle": "Cost Time series",
+        "domainsTitle": "Cost Domains",
+        "populationByYearOfBirth": "Population by Year of Birth",
+        "tooltipDate": "Date: {value}",
+        "tooltipDomain": "Domain: {value}",
+        "tooltipPercent": "Percent: {value}%",
+        "tooltipCost": "Cost: {value}",
+        "percentOfCost": "% of Cost"
+      },
+      "performance": {
+        "achillesTitle": "Achilles Performance",
+        "analysisId": "Analysis Id",
+        "analysisName": "Analysis Name",
+        "durationSeconds": "Duration (seconds)",
+        "achillesHelp": "Proportion of people with at least one record per 1000 people.",
+        "achillesDescription": "This report describes how long each analysis executed during Achilles characterization took to run in seconds.",
+        "cohortDiagnosticsTitle": "Cohort Diagnostics Performance",
+        "taskName": "Task Name",
+        "id": "ID",
+        "parent": "Parent"
+      },
+      "metadata": {
+        "title": "Metadata",
+        "help": "Metadata is derived from the METADATA table.",
+        "sourceDetailsTitle": "CDM Source Details",
+        "sourceDetailsHelp": "CDM Source Details are derived from the CDM_SOURCE table."
+      },
+      "unmapped": {
+        "title": "Unmapped Source Codes",
+        "cdmField": "CDM Field",
+        "selectCdmField": "Select CDM Field",
+        "cdmTable": "CDM Table",
+        "selectCdmTable": "Select CDM Table",
+        "sourceValue": "Source Value",
+        "records": "# Records",
+        "help": "This report identifies columns in tables within the CDM where values are mapped to 0 (unknown concept). It provides a listing of all unmapped source values to be reviewed for potential inclusion or remediation."
+      },
+      "temporal": {
+        "title": "Temporal Characterization",
+        "conceptId": "Concept Id",
+        "isStationary": "Is Stationary",
+        "seasonalityScore": "Seasonality Score"
+      },
+      "location": {
+        "title": "Location Report",
+        "locationId": "Location ID",
+        "locationName": "Location Name",
+        "percentPersons": "% Persons"
+      },
+      "domainDensity": {
+        "title": "Domain Density",
+        "recordsPerPersonTitle": "Domain Records per Person"
+      },
+      "domainTable": {
+        "title": "Domain Table",
+        "conceptReport": "Concept Report",
+        "domainMetadata": "Domain metadata",
+        "compareAcrossNetwork": "Compare across the network",
+        "dataQualityIssues": "Data quality issues were identified for this domain",
+        "conceptIdColumn": "Concept Id",
+        "numPeople": "# People",
+        "deltaNumPerson": "Delta # Person",
+        "pctPeople": "% People",
+        "deltaPctPeople": "Delta % People",
+        "recordsPerPerson": "Records per Person",
+        "deltaRecordsPerPerson": "Delta Records per Person",
+        "avgDuration": "Avg Duration",
+        "pctWithValues": "% with Values",
+        "medianEraLengthDays": "Median Era Length (Days)",
+        "p25EraLengthDays": "25th % Era Length (Days)",
+        "p75EraLengthDays": "75th % Era Length (Days)",
+        "noData": "No data",
+        "noDataCapitalized": "No Data",
+        "noDataLowercase": "no data",
+        "summaryHelp": "A summary of concepts in the domain including the percentage of people with at least one occurrence of the concept, the total number of people with at least one occurrence of the concept, and the average records per person.",
+        "fontWeightHelp": "This table uses a preattentive processing visualization technique to highlight values in the top deciles by displaying the values in descending levels of font weight.  Darker values occur in the top 3 deciles of all values appearing in the column.",
+        "stratificationByVisit": "Domain Data Stratification By Visit",
+        "numRecords": "# Records",
+        "stratificationByVisitHelp": "Any domain data categorized as a Visit of 'No matching concept' implies that this data had no associated Visit on the Domain record.",
+        "stratificationByDrugType": "Drug Domain Stratification by Drug Type",
+        "networkReport": "Network Report",
+        "reportNameUnknown": "Report name unknown",
+        "measurementValueDistributions": "Measurement Value Distributions By Unit",
+        "filterUnits": "Filter units",
+        "noConceptsFound": "No concepts found",
+        "unitType": "Unit Type",
+        "unitConceptId": "Unit Concept ID",
+        "countValue": "Count value",
+        "checkMeasurementAcrossNetwork": "Check measurement value distributions across the network",
+        "learnToInterpretPlot": "Learn how to interpret this plot.",
+        "learnToInterpretPlotNoPeriod": "Learn how to interpret this plot",
+        "measurementDistribution": "Measurement Distribution",
+        "ageAtFirstDiagnosis": "Age at First Diagnosis",
+        "ageAtFirstExposure": "Age at first exposure",
+        "ageAtFirstOccurrence": "Age at First Occurrence",
+        "observationByAgeAndSex": "Observation by Age and Sex",
+        "lengthOfEra": "Length of Era",
+        "daysSupply": "Days Supply",
+        "numberOfDays": "Number of Days",
+        "conditionsByType": "Conditions by Type",
+        "conditionType": "Condition Type",
+        "learnConditionTypes": "Learn about Condition types.",
+        "drugsByType": "Drugs by Type",
+        "drugType": "Drug Type",
+        "learnDrugTypes": "Learn about drug types.",
+        "recordsByUnit": "Records By Unit",
+        "measurementsByType": "Measurements by Type",
+        "measurementType": "Measurement type",
+        "learnMeasurementTypes": "Learn about Measurement types.",
+        "pctOfCost": "% of Cost",
+        "pctOfRecords": "% of Records",
+        "domainValue": "Domain: {value}",
+        "percentValue": "Percent: {value}%",
+        "costValue": "Cost: {value}",
+        "recordCountProportionByMonth": "Record Count Proportion by Month",
+        "rpp1000Help": "Proportion of people with at least one record per 1000 people.",
+        "nonStationary": "This time series has been deemed non-stationary by temporal characterization.",
+        "reviewAcrossReleases": "Review this Time-Series across data source releases.",
+        "dateValue": "Date: {value}",
+        "rpp1000Value": "RPP1000: {value}",
+        "recordProportionPer1000": "Record Proportion per 1000",
+        "quantity": "Quantity",
+        "visitDurationByType": "Visit Duration By Type",
+        "recordCountProportionByAgeSexYear": "Record Count Proportion By Age, Sex, Year",
+        "ageDecile": "Age Decile",
+        "seriesValuePer1000": "{series}: {value} per 1000",
+        "yearValue": "Year: {value}",
+        "ageDecileValue": "Age Decile: {value}",
+        "boxplot": {
+          "min": "Min: {value}",
+          "p10": "P10: {value}",
+          "p25": "P25: {value}",
+          "median": "Median: {value}",
+          "p75": "P75: {value}",
+          "p90": "P90: {value}",
+          "max": "Max: {value}"
+        }
+      },
+      "death": {
+        "title": "Death Report",
+        "ageAtDeath": "Age at Death",
+        "ageAtDeathSeries": "Age At Death",
+        "deathByType": "Death by Type",
+        "conditionType": "Condition Type",
+        "recordCountProportionByMonth": "Record Count Proportion by Month",
+        "recordCountProportionByAgeSexYear": "Record Count Proportion by Age, Sex, and Year",
+        "recordProportionPer1000Column": "Record Proportion Per 1000",
+        "recordProportionPer1000": "Record Proportion per 1000",
+        "rpp1000Help": "Proportion of people with at least one record per 1000 people.",
+        "ageDecile": "Age Decile",
+        "month": "Month",
+        "pctOfCost": "% of Cost",
+        "domainValue": "Domain: {value}",
+        "percentValue": "Percent: {value}%",
+        "costValue": "Cost: {value}",
+        "dateValue": "Date: {value}",
+        "rpp1000Value": "RPP1000: {value}",
+        "seriesValuePer1000": "{series}: {value} per 1000",
+        "yearValue": "Year: {value}",
+        "ageDecileValue": "Age Decile: {value}",
+        "boxplot": {
+          "min": "Min: {value}",
+          "p10": "P10: {value}",
+          "p25": "P25: {value}",
+          "median": "Median: {value}",
+          "p75": "P75: {value}",
+          "p90": "P90: {value}",
+          "max": "Max: {value}"
+        }
+      },
+      "observationPeriod": {
+        "title": "Observation Period Report",
+        "cumulativeObservation": "Cumulative Observation",
+        "observationPeriodsPerPerson": "Observation Periods per Person",
+        "numberOfObservationPeriods": "Number of Observation Periods",
+        "observationOverTime": "Observation over Time",
+        "yearsOfObservationByAge": "Years of Observation by Age",
+        "yearsOfObservationBySex": "Years of Observation By Sex",
+        "ageAtFirstObservation": "Age at First Observation",
+        "ageAtFirstObservationBySex": "Age at First Observation by Sex",
+        "numPersons": "# Persons",
+        "numOfPeople": "# of People",
+        "pctOfPeople": "% of People",
+        "pctOfPopulation": "% of Population",
+        "noData": "No data",
+        "noDataLowercase": "no data",
+        "yearsOfObservation": "Years of Observation",
+        "observationByAge": "Observation by Age",
+        "observationByAgeAndSex": "Observation by Age and Sex",
+        "yearsObservationBySexSeries": "Years Observation By Sex",
+        "dateValue": "Date: {value}",
+        "numOfPeopleValue": "# of People: {value}",
+        "pctOfPeopleValue": "% of People: {value}%",
+        "boxplot": {
+          "min": "Min: {value}",
+          "p10": "P10: {value}",
+          "p25": "P25: {value}",
+          "median": "Median: {value}",
+          "p75": "P75: {value}",
+          "p90": "P90: {value}",
+          "max": "Max: {value}"
+        }
+      },
+      "person": {
+        "title": "Person Report",
+        "populationByAgeSex": "Population by Age & Sex",
+        "populationByEthnicity": "Population by Ethnicity",
+        "populationByRace": "Population by Race",
+        "populationByYearOfBirth": "Population by Year of Birth",
+        "yearOfBirth": "Year of Birth",
+        "numOfPeople": "# of People",
+        "noData": "No data",
+        "ageAtFirstObservation": "Age at First Observation",
+        "male": "Male",
+        "female": "Female",
+        "pctOfPeople": "% of People",
+        "numPeopleValue": "# People: {value}",
+        "pctPeopleValue": "% People: {value}%"
+      }
+    }
+  },
+  "errors": {
+    "reportsMissingFiles": {
+      "index": "Index file is missing. Please run AresIndexer then try again"
+    },
+    "technicalError": {
+      "codeError": "Something went wrong. Please submit an issue on Github and describe the steps to reproduce it",
+      "networkError": "It seems that the server is not available at this time. Please make sure you have internet connection and the server is running then reload the page"
+    },
+    "webApi": {
+      "notFound": "Resource is not found",
+      "internalServerError": "Internal server error",
+      "forbidden": "You don't have permission for this action"
+    },
+    "somethingWentWrong": "Something went wrong",
+    "seeErrorDetails": "See error details",
+    "seeTechnicalDetails": "See technical details",
+    "submitIssueOn": "Submit the issue on",
+    "details": {
+      "path": "Path: ",
+      "errorCode": "Error code: ",
+      "message": "Message: "
+    },
+    "duckdbFileUnavailable": "The file is unavailable or the server isn't responding. Please check your internet connection and your data folder then try again",
+    "auth": {
+      "couldNotAuthenticate": "Could not authenticate",
+      "noAdditionalData": "No additional data",
+      "sessionExpired": "The session has expired. Please log in again",
+      "loggedOut": "You have been logged out"
+    }
+  },
+  "explorer": {
+    "errors": {
+      "filesNotFound": "Requested files not found",
+      "costNotAvailable": "Cost information not available for this data source",
+      "costNotAvailableDrilldown": "Cost information not available for this data source.",
+      "locationNotAvailable": "Location data is not available. Please run the latest version of achilles then try again",
+      "networkPerformanceNotFound": "Network performance file is not found. Please make sure it exists within the data directory then try again",
+      "recordsByDomainNotFound": "Records-by-domain.csv file not found",
+      "temporalCharacterizationNotFound": "Temporal characterization file is not found. Please make sure it exists within the current release folder then try again",
+      "networkCostIndexNotAvailable": "Network Cost Index is not available. Please run AresIndexer and try again",
+      "noFilesFound": "No files found across all data sources",
+      "conceptFileMissing": "Seems like the data file for that particular concept is missing."
+    },
+    "reports": {
+      "dataQuality": "Data Quality",
+      "person": "Person",
+      "domainTable": "Domain Table",
+      "domains": "Domains",
+      "conditions": "Conditions",
+      "conditionEras": "Condition Eras",
+      "drugs": "Drugs",
+      "drugEras": "Drug Eras",
+      "visitOccurrence": "Visit Occurrence",
+      "visitDetail": "Visit Detail",
+      "measurements": "Measurements",
+      "observations": "Observations",
+      "procedures": "Procedures",
+      "deviceExposures": "Device Exposures",
+      "cohortTable": "Cohort Table",
+      "cohorts": "Cohorts",
+      "dataDensity": "Data Density",
+      "observationPeriod": "Observation Period",
+      "costTable": "Cost Table",
+      "location": "Location",
+      "networkComparisonTool": "Network Comparison Tool",
+      "networkAnnotationsReport": "Network Annotations Report",
+      "dataSourceFeasibility": "Data Source Feasibility",
+      "webApi": "Web API",
+      "networkPerformance": "Network Performance",
+      "dataQualityHistory": "Data Quality History",
+      "dataSourceOverview": "Data Source Overview",
+      "domainContinuity": "Domain Continuity",
+      "death": "Death",
+      "unmappedSourceCodes": "Unmapped Source Codes",
+      "metadata": "Metadata",
+      "temporalCharacterization": "Temporal Characterization",
+      "performance": "Performance",
+      "overview": "Overview",
+      "qualityAssessment": "Quality Assessment",
+      "networkCostReport": "Network Cost Report",
+      "populationOverview": "Population Overview",
+      "networkDiversityReport": "Network Diversity Report",
+      "dataStrandReport": "Data Strand Report"
+    },
+    "comparison": {
+      "numPersons": "# Persons",
+      "pctMale": "% Male",
+      "pctFemale": "% Female",
+      "populationByRace": "Population by Race",
+      "populationByEthnicity": "Population by Ethnicity",
+      "conditionOccurrence": "Condition Occurrence",
+      "conditionEra": "Condition Era",
+      "drugExposure": "Drug Exposure",
+      "drugEras": "Drug Eras",
+      "visitOccurrence": "Visit Occurrence",
+      "visitDetail": "Visit Detail",
+      "measurements": "Measurements",
+      "observations": "Observations",
+      "procedureOccurrence": "Procedure Occurrence",
+      "deviceExposure": "Device Exposure",
+      "domainTable": "Domain Table",
+      "pctPersons": "% Persons",
+      "cohortTable": "Cohort Table",
+      "cohortName": "Cohort Name",
+      "observationPeriodsPerPerson": "Observation Periods per Person",
+      "numObservationPeriods": "# Observation Periods",
+      "numPeople": "# People",
+      "pctOfPeople": "% of People",
+      "drug": "Drug",
+      "visits": "Visits",
+      "procedures": "Procedures",
+      "costTable": "Cost Table",
+      "totalCost": "Total Cost",
+      "deathByType": "Death by Type",
+      "type": "Type",
+      "numRecords": "# Records",
+      "temporalCharacterization": "Temporal Characterization",
+      "seasonalityScore": "Seasonality Score",
+      "isStationary": "Is Stationary",
+      "performance": "Performance",
+      "analysisName": "Analysis Name",
+      "durationSeconds": "Duration (seconds)",
+      "populationByYearOfBirth": "Population by Year of Birth",
+      "populationByAgeAndSex": "Population by Age & Sex",
+      "cumulativeObservation": "Cumulative Observation",
+      "observedByMonth": "Observed by Month",
+      "ageAtFirstObservationBySex": "Age at First Observation by Sex",
+      "yearsOfObservationByAge": "Years of Observation by Age",
+      "yearsOfObservationBySex": "Years of Observation by Sex",
+      "recordCountProportionByMonth": "Record Count Proportion by Month",
+      "ageAtDeath": "Age at Death"
+    },
+    "folders": {
+      "dataNetwork": "Data Network",
+      "dataSourceRelease": "Data Source Release"
+    },
+    "reportCategory": "Report category",
+    "seasonalityComment": "Seasonality score of {score}."
+  },
+  "app": {
+    "aresLogo": "Ares logo"
+  },
+  "home": {
+    "tagline": "Observational healthcare data: exploration, characterization, quality assessment.",
+    "dataSourcesDescription": "Browse data sources and OMOP reports",
+    "characterization": "Characterization",
+    "characterizationDescription": "Characterization and Cohorts reports"
+  },
+  "info": {
+    "webApi": {
+      "details": "WebAPI details",
+      "unavailable": "WebAPI server is unavailable at the time",
+      "sources": "Sources",
+      "sourceDialect": "Source Dialect",
+      "sourceName": "Source Name",
+      "sourceId": "Source ID",
+      "noData": "No data available",
+      "version": "WebAPI version",
+      "timestamp": "Timestamp",
+      "branch": "Branch",
+      "commitId": "Commit ID"
+    }
+  },
+  "widgets": {
+    "selectionEdit": {
+      "editSelection": "Edit selection",
+      "selection": "Selection",
+      "title": "Title",
+      "enterTitle": "Enter a title",
+      "titleRequired": "Title is required",
+      "describeSelection": "Describe this selection…",
+      "scope": "Scope",
+      "type": "Type",
+      "addNote": "Add note",
+      "noNotesYet": "No notes yet. Add one to annotate this selection.",
+      "save": "Save",
+      "scopes": {
+        "selectedReleases": "Selected Releases",
+        "selectedSources": "Selected Sources",
+        "conceptWide": "Concept-wide"
+      }
+    },
+    "notes": {
+      "untitled": "Untitled",
+      "noNotes": "No notes for this selection.",
+      "delete": "Delete",
+      "deleteConfirm": "Are you sure you want to delete this note?"
+    },
+    "chartHeader": {
+      "toggleTable": "Toggle table view",
+      "toggleNotes": "Toggle Notes",
+      "toggleAnnotations": "Toggle Annotations"
+    },
+    "annotations": {
+      "editSelectionDetails": "Edit selection details",
+      "removeSelection": "Remove selection",
+      "removeSelectionConfirm": "Are you sure you want to remove this selection?",
+      "titleValue": "Title: {value}",
+      "descriptionValue": "Description: {value}"
+    },
+    "confirm": {
+      "cancel": "Cancel",
+      "confirmation": "Confirmation"
+    },
+    "tableToolbar": {
+      "searchPlaceholder": "Search... or : col op value",
+      "columns": "Columns",
+      "selectColumns": "Select columns",
+      "hideFilters": "Hide filters",
+      "showFilters": "Show filters",
+      "clearFilters": "Clear filters",
+      "exitFullscreen": "Exit fullscreen (Esc)",
+      "fullscreen": "Fullscreen"
+    },
+    "pivot": {
+      "rowAttributes": "Row attributes",
+      "addRows": "Add rows…",
+      "noRowsSelected": "No rows selected.",
+      "columnAttributes": "Column attributes",
+      "addColumns": "Add columns…",
+      "noColumnsSelected": "No columns selected.",
+      "filter": "Filter…",
+      "aggregateFunction": "Aggregate function",
+      "selectFunction": "Select function",
+      "aggregateValue": "Aggregate value",
+      "empty": "Select at least one row or column attribute to display results.",
+      "library": {
+        "renderError": "An error occurred rendering the PivotTable results.",
+        "computeError": "An error occurred computing the PivotTable results.",
+        "uiRenderError": "An error occurred rendering the PivotTable UI.",
+        "selectAll": "Select All",
+        "selectNone": "Select None",
+        "tooMany": "(too many to list)",
+        "filterResults": "Filter values",
+        "totals": "Totals",
+        "vs": "vs",
+        "by": "by",
+        "apply": "Apply",
+        "cancel": "Cancel",
+        "only": "only"
+      }
+    },
+    "conceptSearch": {
+      "title": "Vocabulary Search",
+      "searchConcepts": "Search concepts",
+      "yourQuery": "Your query",
+      "vocabularySource": "Vocabulary source",
+      "vocabularies": "Vocabularies",
+      "search": "Search",
+      "class": "Class",
+      "conceptClass": "Concept Class",
+      "standardConcept": "Standard Concept",
+      "standardConceptPlaceholder": "Standard concept",
+      "vocabulary": "Vocabulary",
+      "invalidReason": "Invalid Reason",
+      "reasons": "Reasons",
+      "domains": "Domains",
+      "rc": "RC",
+      "drc": "DRC",
+      "pc": "PC",
+      "dpc": "DPC",
+      "status": "Status",
+      "close": "CLOSE",
+      "newConcept": "New Concept",
+      "cancel": "CANCEL",
+      "load": "LOAD",
+      "columns": {
+        "conceptId": "Concept Id",
+        "recordCount": "Record count",
+        "descendantRecordCount": "Descendant record count",
+        "personCount": "Person count",
+        "descendantPersonCount": "Descendant person count"
+      },
+      "statusHelp": {
+        "add": "Add concept",
+        "loading": "Concept is loading",
+        "notAvailable": "Concept N/A",
+        "loaded": "Concept is loaded"
+      },
+      "domainOptions": {
+        "conditionOccurrence": "Condition occurrence",
+        "measurement": "Measurement",
+        "observation": "Observation"
+      },
+      "webApiStatus": "WebAPI server replied with status code {code}",
+      "alreadyLoaded": "This concept has already been loaded",
+      "notFound": "Requested concept is not found across data sources",
+      "conceptLoaded": "Concept loaded",
+      "requiredField": "Required field",
+      "digitsOnly": "The field is digits only"
+    },
+    "devTools": {
+      "title": "Dev Tools",
+      "sql": {
+        "name": "SQL",
+        "description": "Query monitor",
+        "pid": "pid {pid}",
+        "waiting": "waiting: {event}",
+        "sleepRunning": "pg_sleep running… ({seconds}s)",
+        "runSleep": "Run pg_sleep(30)",
+        "queriesMax": "{count} queries (max {max})",
+        "fetchRunningFailed": "Failed to fetch running queries",
+        "fetchHistoryFailed": "Failed to fetch history"
+      },
+      "duckdb": {
+        "name": "DuckDB",
+        "description": "WASM queries",
+        "running": "running",
+        "noQueries": "No queries yet",
+        "queries": "{count} queries"
+      },
+      "vacant": {
+        "name": "Vacant spot",
+        "description": "tbd"
+      },
+      "logs": {
+        "name": "Logs",
+        "description": "Backend output",
+        "clearBuffer": "Clear log buffer",
+        "noEntries": "No log entries",
+        "entriesMax": "{count} entries (max {max})",
+        "fetchFailed": "Failed to fetch logs"
+      },
+      "backToDevTools": "Back to Dev Tools",
+      "live": "Live",
+      "history": "History",
+      "pausePolling": "Pause polling",
+      "refreshHistory": "Refresh history",
+      "clearHistory": "Clear history",
+      "noActiveQueries": "No active queries",
+      "loading": "Loading…",
+      "noHistory": "No history yet",
+      "error": "error",
+      "pollingEvery": "polling every {seconds}s",
+      "updatedAt": "updated {time}",
+      "paused": "paused",
+      "clear": "Clear"
+    },
+    "chart": {
+      "noData": "No Data Available"
+    },
+    "infoPanel": {
+      "conceptIdentifier": "Concept Identifier",
+      "domainId": "Domain ID",
+      "percentOfPeople": "% of People",
+      "recordsPerPerson": "Records per Person",
+      "percentWithValues": "% with Values",
+      "recordsPerPersonFailed": "Records Per Person",
+      "nonStationary": "Non-Stationary Time Series",
+      "proportionBySex": "Proportion by Sex",
+      "numberOfPeopleInNetwork": "Number of People in Network",
+      "maleCount": "{count} M",
+      "femaleCount": "{count} F"
+    }
+  },
+  "shared": {
+    "loader": {
+      "computing": "Computing...",
+      "captions": {
+        "cmon": "c'mon...",
+        "doSomething": "do something!",
+        "work": "WORK!!",
+        "anything": "...anything?",
+        "ha": "HA!",
+        "uhOh": "uh oh."
+      }
+    },
+    "columnSelector": {
+      "allColumns": "All columns"
+    },
+    "pillNav": {
+      "noDataForTarget": "No data available for this target"
+    },
+    "copy": {
+      "copied": "Copied",
+      "copy": "Copy"
+    },
+    "back": "Back",
+    "toggleIcon": {
+      "search": "Search"
+    },
+    "loading": "Loading...",
+    "export": {
+      "export": "Export",
+      "copyPage": "Copy page",
+      "copyTable": "Copy table",
+      "saveCsv": "Save as CSV"
+    }
+  },
+  "nav": {
+    "releaseNotes": "View release notes",
+    "webApi": "WebAPI",
+    "documentation": "Documentation",
+    "github": "GitHub",
+    "home": "Home",
+    "networkOverview": "Network Overview"
+  },
+  "strategus": {
+    "characterization": {
+      "filterInput": {
+        "matchMode": "Match mode",
+        "contains": "Contains",
+        "notContains": "Not contains",
+        "startsWith": "Starts with",
+        "endsWith": "Ends with",
+        "equals": "Equals",
+        "notEquals": "Not equals",
+        "lessThan": "Less than",
+        "lessOrEqual": "Less or equal",
+        "greaterThan": "Greater than",
+        "greaterOrEqual": "Greater or equal"
+      },
+      "generate": "Generate",
+      "columns": {
+        "name": "Name",
+        "subset": "Subset",
+        "target": "Target",
+        "id": "ID",
+        "outcome": "Outcome",
+        "outcomes": "Outcomes",
+        "comparator": "Comparator",
+        "timeAtRisk": "Time-at-risk",
+        "outcomeWashout": "Outcome washout",
+        "databases": "Databases",
+        "xAxis": "X-Axis",
+        "yAxis": "Y-Axis",
+        "covariate": "Covariate",
+        "timeWindow": "Time Window",
+        "windowDays": "Window Days",
+        "subType": "Sub-type",
+        "detail": "Detail",
+        "timing": "Timing",
+        "smd": "SMD",
+        "absSmd": "{'|'}SMD{'|'}",
+        "tar": "TAR",
+        "percent": "%"
+      },
+      "outcomeSelector": {
+        "noData": "no data"
+      },
+      "computing": "Computing...",
+      "filterQuery": {
+        "cannotParse": "Cannot parse: \"{clause}\""
+      },
+      "main": {
+        "selectTargetCohort": "Select Target Cohort",
+        "chooseTarget": "Choose a target to explore characterization results",
+        "backendUnreachable": "Unable to reach the backend. Check that the server is running.",
+        "loadingTargets": "Loading targets",
+        "change": "Change",
+        "noAnalysisResults": "No analysis results available for this target.",
+        "databasesCount": "{count} databases",
+        "loadingOutcomes": "Loading outcomes"
+      },
+      "analyses": {
+        "databaseComparison": {
+          "label": "Database Comparison",
+          "description": "Compare covariates at index between two databases for the same cohort."
+        },
+        "cohortComparison": {
+          "label": "Cohort Comparison",
+          "description": "Compare covariates at index between two cohorts within the same database."
+        },
+        "dechallengeRechallenge": {
+          "label": "Dechallenge Rechallenge",
+          "description": "View how often the outcome occurs just before the target stops (positive dechallenge) and how often the outcome restarts shortly after the target restarts (positive rechallenge)."
+        },
+        "riskFactors": {
+          "label": "Risk Factors",
+          "description": "View features associated with having or not having the outcome during the time-at-risk."
+        },
+        "timeToEvent": {
+          "label": "Time-to-event",
+          "description": "View the timing of all outcomes relative to the target index date and whether the outcome was first or subsequent."
+        },
+        "caseSeries": {
+          "label": "Case Series",
+          "description": "View features that occur before target index, between target index and outcome, and after outcome for patients with the outcome during the time-at-risk."
+        },
+        "cohortIncidence": {
+          "label": "Cohort Incidence"
+        }
+      },
+      "targetTable": {
+        "dbComp": "DB Comp",
+        "cohortComp": "Cohort Comp",
+        "dechal": "Dechal",
+        "tte": "TTE",
+        "incidence": "Incidence"
+      },
+      "titles": {
+        "timeToEvent": "Time to Event",
+        "dechallengeRechallenge": "Dechallenge / Rechallenge"
+      },
+      "prompts": {
+        "selectOutcome": "Select an outcome, then click Generate.",
+        "selectOutcomes": "Select one or more outcomes, then click Generate.",
+        "selectComparatorDatabase": "Select a comparator and database, then click Generate.",
+        "selectOutcomeDatabasesTarWashout": "Select an outcome, one or more databases, TAR, and washout, then click Generate.",
+        "selectTwoDatabases": "Select at least 2 databases, then click Generate.",
+        "selectOutcomeDatabaseTarWashout": "Select an outcome, database, TAR, and washout, then click Generate."
+      },
+      "exitFullscreen": "Exit fullscreen (Esc)",
+      "selectDatabase": "Select database",
+      "selectDatabases": "Select databases",
+      "plots": {
+        "needTwoDatabases": "Need at least 2 databases to plot.",
+        "needTwoCohorts": "Need exactly 2 cohorts with data to plot.",
+        "databaseTitle": "Database: {name}",
+        "targetValue": "Target: {value}%",
+        "comparatorValue": "Comparator: {value}%",
+        "targetPercent": "Target %",
+        "comparatorPercent": "Comparator %"
+      },
+      "windowDaysPlaceholder": "e.g. -365 to -1",
+      "caseSeries": {
+        "preExposure": "Pre-exposure",
+        "betweenExposureOutcome": "Between exposure & outcome",
+        "postOutcome": "Post-outcome",
+        "no": "No.",
+        "helpText": "Summary of {n} cases: {preDays}d before target index (pre-exposure), between target and outcome (during), and {postDays}d after outcome (post-outcome). Min {minObs}d prior observation required."
+      },
+      "allDatabases": "All databases",
+      "riskFactors": {
+        "absSmdAtLeast": "{'|'}SMD{'|'} ≥",
+        "case": "Case",
+        "caseCount": "Case Count",
+        "casePercent": "Case %",
+        "nonCaseCount": "Non-case Count",
+        "nonCasePercent": "Non-case %",
+        "caseMean": "Case Mean",
+        "caseStdev": "Case StDev",
+        "caseMedian": "Case Median",
+        "caseMin": "Case Min",
+        "caseMax": "Case Max",
+        "targetCount": "Target Count",
+        "targetMean": "Target Mean",
+        "targetStdev": "Target StDev",
+        "targetMedian": "Target Median",
+        "targetMin": "Target Min",
+        "targetMax": "Target Max",
+        "binaryGroupHeader": "{name} (Cases: {cases} · Non-cases: {nonCases})",
+        "continuousGroupHeader": "{name} (Cases: {cases} · Target: {target})"
+      },
+      "views": {
+        "plots": "Plots",
+        "binaryTable": "Binary Table",
+        "binaryPlot": "Binary Plot",
+        "continuousTable": "Continuous Table",
+        "binaryFeatures": "Binary Features",
+        "continuousFeatures": "Continuous Features"
+      },
+      "incidence": {
+        "cleanWin": "Clean Win.",
+        "personsAtRisk": "Persons at Risk",
+        "personDays": "Person Days",
+        "propP100p": "Prop. /100p",
+        "rateP100py": "Rate /100py",
+        "sexStratify": "Sex stratify",
+        "fixedYScale": "Fixed y-scale",
+        "facetLabel": "{outcome} (clean win {cleanWindow}): {tar}",
+        "ratePer100py": "{value} /100py",
+        "ageStratified": "Age stratified",
+        "sexStratified": "Sex stratified",
+        "yearStratified": "Year stratified",
+        "persons": "Persons"
+      },
+      "dechal": {
+        "stopInterval": "Stop Interval",
+        "evalWindow": "Eval Window",
+        "numExpEras": "# Exp Eras",
+        "numExposed": "# Exposed",
+        "numCases": "# Cases",
+        "numDAttempt": "# D.Attempt",
+        "numDFail": "# D.Fail",
+        "numDSuccess": "# D.Success",
+        "pctDAttempt": "% D.Attempt",
+        "pctDSuccess": "% D.Success",
+        "pctDFail": "% D.Fail",
+        "numRAttempt": "# R.Attempt",
+        "numRFail": "# R.Fail",
+        "numRSuccess": "# R.Success",
+        "pctRAttempt": "% R.Attempt",
+        "pctRSuccess": "% R.Success",
+        "pctRFail": "% R.Fail",
+        "targetSingleRecordWarning": "The target cohort does not have multiple records per person - rechallenge attempts cannot be observed.",
+        "outcomeSingleRecordWarning": "The outcome cohort does not have multiple records per person - rechallenge attempts cannot be observed.",
+        "fails": "Fails",
+        "viewFailCases": "View fail cases",
+        "failedCasesTitle": "Failed Dechallenge Cases",
+        "noFails": "No fails to display.",
+        "chart": {
+          "dechallengeExposure": "Dechallenge Exposure",
+          "rechallengeExposure": "Rechallenge Exposure",
+          "dechallengeOutcome": "Dechallenge Outcome",
+          "rechallengeOutcome": "Rechallenge Outcome",
+          "tooltip": "Day: {day}, Person: {person}",
+          "tooltipWithEvent": "Day: {day}, Person: {person}, Event: {event}",
+          "timeFromFirstExposure": "Time from first exposure",
+          "eachLineOnePerson": "Each line is one person"
+        }
+      },
+      "tte": {
+        "outcomeTypeColumn": "Outcome Type",
+        "days": "Days",
+        "numEvents": "# Events",
+        "scale": "Scale",
+        "timespan": "Timespan",
+        "outcomeType": "Outcome type",
+        "tooltip": "Day {day}: {count} events"
+      },
+      "cohortComparison": {
+        "versus": "vs {name}",
+        "groupHeader": "{role} ({days}d prior, N={n})"
+      },
+      "notes": {
+        "binaryFeatures": "Fraction of patients ({days}d prior obs.) with each binary feature.",
+        "continuousAcrossCohorts": "Continuous feature distributions ({days}d prior obs.) across cohorts.",
+        "binaryByOutcome": "Fraction of patients ({days}d prior obs.) stratified by outcome during time-at-risk.",
+        "continuousByOutcome": "Continuous feature distributions ({days}d prior obs.) stratified by outcome during time-at-risk.",
+        "continuousAcrossDatabases": "Continuous feature distributions ({days}d prior obs.) across databases."
+      },
+      "context": {
+        "tar": "TAR: {value}",
+        "washout": "Washout: {days}d"
+      },
+      "pageReport": "{first}–{last} of {totalRecords}",
+      "databaseComparison": {
+        "thresholdLabel": "Threshold: {value}",
+        "threshold": "Threshold {value}",
+        "groupHeader": "{name} (N={n})"
+      }
+    },
+    "shared": {
+      "backendUnreachable": "Unable to reach the backend. Check that the server is running.",
+      "cohort": "Cohort",
+      "subjects": "Subjects",
+      "characterization": "Characterization",
+      "studyProtocol": "Study Protocol"
+    },
+    "home": {
+      "connecting": "Connecting..."
+    },
+    "about": {
+      "studyDescription": "Study description",
+      "studyDescriptionText": "A large-scale proactive analysis containing cohort diagnostics,cohort incidence rates, characterization and patient-level prediction",
+      "aboutThisTool": "About this tool",
+      "cohortDiagnostics": "Cohort Diagnostics",
+      "patientPrediction": "Patient Prediction"
+    },
+    "patientPrediction": {
+      "helpAndInformation": "Help and information",
+      "target": "Target",
+      "outcome": "Outcome"
+    },
+    "dataSources": {
+      "fullDbName": "Full DB Name",
+      "dbName": "DB Name",
+      "dbHolder": "DB Holder",
+      "docs": "Docs",
+      "etl": "ETL",
+      "sourceRelease": "Source Release",
+      "cdmRelease": "CDM Release",
+      "cdmVersion": "CDM Ver.",
+      "vocabVersion": "Vocab Ver.",
+      "dbId": "DB ID",
+      "maxObsEnd": "Max Obs. End",
+      "loadingDataSources": "Loading data sources"
+    },
+    "cohortGenerator": {
+      "attrition": {
+        "beforeAnyInclusionCriteria": "Before any inclusion criteria",
+        "tooltipN": "N: {n}",
+        "tooltipNumberLost": "Number Lost: {lost} ({percent})",
+        "tooltipRetained": "Retained: {percent}",
+        "barLabel": "N: {n}   Lost: {lost} ({percent})"
+      },
+      "tabs": {
+        "counts": "Cohort Counts",
+        "generation": "Cohort Generation",
+        "definition": "Cohort Definition"
+      },
+      "cohortGeneration": {
+        "generated": "Generated?",
+        "start": "Start",
+        "end": "End",
+        "duration": "Duration"
+      },
+      "cohortDefinition": {
+        "selectCohort": "Select a cohort…",
+        "loadingCohorts": "Loading cohorts…",
+        "noCohortsFound": "No cohorts found",
+        "loading": "Loading…",
+        "subsetNotice": "This is a subset cohort - defined by applying additional filters to a parent cohort rather than by its own entry criteria. The parent cohort definition is shown below.",
+        "switchTo": "Switch to {name}",
+        "noParentDefinition": "No parent definition available.",
+        "subsetFilters": "Subset filters",
+        "noDefinition": "No definition available.",
+        "loadingAttrition": "Loading attrition data…",
+        "selectDatabase": "Select database…",
+        "mode": "Mode",
+        "rule": "Rule",
+        "dropped": "Dropped",
+        "retained": "Retained",
+        "selectDatabaseForAttrition": "Select a database to view attrition.",
+        "noInclusionRules": "No inclusion rules defined for this cohort.",
+        "selectCohortThenGenerate": "Select a cohort, then click Generate.",
+        "definition": "Definition",
+        "json": "JSON",
+        "sql": "SQL",
+        "inclusionRulesAttrition": "Inclusion Rules & Attrition"
+      }
+    },
+    "protocol": {
+      "exitFullscreen": "Exit fullscreen (Esc)",
+      "fullscreen": "Fullscreen",
+      "contents": "Contents",
+      "hideToc": "Hide table of contents",
+      "showToc": "Show table of contents"
+    }
+  },
+  "primevue": {
+    "startsWith": "Starts with",
+    "contains": "Contains",
+    "notContains": "Not contains",
+    "endsWith": "Ends with",
+    "equals": "Equals",
+    "notEquals": "Not equals",
+    "noFilter": "No Filter",
+    "lt": "Less than",
+    "lte": "Less than or equal to",
+    "gt": "Greater than",
+    "gte": "Greater than or equal to",
+    "dateIs": "Date is",
+    "dateIsNot": "Date is not",
+    "dateBefore": "Date is before",
+    "dateAfter": "Date is after",
+    "clear": "Clear",
+    "apply": "Apply",
+    "matchAll": "Match All",
+    "matchAny": "Match Any",
+    "addRule": "Add Rule",
+    "removeRule": "Remove Rule",
+    "accept": "Yes",
+    "reject": "No",
+    "choose": "Choose",
+    "upload": "Upload",
+    "cancel": "Cancel",
+    "completed": "Completed",
+    "pending": "Pending",
+    "fileSizeTypes": [
+      "B",
+      "KB",
+      "MB",
+      "GB",
+      "TB",
+      "PB",
+      "EB",
+      "ZB",
+      "YB"
+    ],
+    "dayNames": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "dayNamesShort": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "dayNamesMin": [
+      "Su",
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa"
+    ],
+    "monthNames": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "monthNamesShort": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "chooseYear": "Choose Year",
+    "chooseMonth": "Choose Month",
+    "chooseDate": "Choose Date",
+    "prevDecade": "Previous Decade",
+    "nextDecade": "Next Decade",
+    "prevYear": "Previous Year",
+    "nextYear": "Next Year",
+    "prevMonth": "Previous Month",
+    "nextMonth": "Next Month",
+    "prevHour": "Previous Hour",
+    "nextHour": "Next Hour",
+    "prevMinute": "Previous Minute",
+    "nextMinute": "Next Minute",
+    "prevSecond": "Previous Second",
+    "nextSecond": "Next Second",
+    "am": "am",
+    "pm": "pm",
+    "today": "Today",
+    "weekHeader": "Wk",
+    "firstDayOfWeek": 0,
+    "showMonthAfterYear": false,
+    "dateFormat": "mm/dd/yy",
+    "weak": "Weak",
+    "medium": "Medium",
+    "strong": "Strong",
+    "passwordPrompt": "Enter a password",
+    "emptyFilterMessage": "No results found",
+    "searchMessage": "{0} results are available",
+    "selectionMessage": "{0} items selected",
+    "emptySelectionMessage": "No selected item",
+    "emptySearchMessage": "No results found",
+    "emptyMessage": "No available options",
+    "aria": {
+      "trueLabel": "True",
+      "falseLabel": "False",
+      "nullLabel": "Not Selected",
+      "star": "1 star",
+      "stars": "{star} stars",
+      "selectAll": "All items selected",
+      "unselectAll": "All items unselected",
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "navigation": "Navigation",
+      "scrollTop": "Scroll Top",
+      "moveTop": "Move Top",
+      "moveUp": "Move Up",
+      "moveDown": "Move Down",
+      "moveBottom": "Move Bottom",
+      "moveToTarget": "Move to Target",
+      "moveToSource": "Move to Source",
+      "moveAllToTarget": "Move All to Target",
+      "moveAllToSource": "Move All to Source",
+      "pageLabel": "Page {page}",
+      "firstPageLabel": "First Page",
+      "lastPageLabel": "Last Page",
+      "nextPageLabel": "Next Page",
+      "prevPageLabel": "Previous Page",
+      "rowsPerPageLabel": "Rows per page",
+      "jumpToPageDropdownLabel": "Jump to Page Dropdown",
+      "jumpToPageInputLabel": "Jump to Page Input",
+      "selectRow": "Row Selected",
+      "unselectRow": "Row Unselected",
+      "expandRow": "Row Expanded",
+      "collapseRow": "Row Collapsed",
+      "showFilterMenu": "Show Filter Menu",
+      "hideFilterMenu": "Hide Filter Menu",
+      "filterOperator": "Filter Operator",
+      "filterConstraint": "Filter Constraint",
+      "editRow": "Row Edit",
+      "saveEdit": "Save Edit",
+      "cancelEdit": "Cancel Edit",
+      "listView": "List View",
+      "gridView": "Grid View",
+      "slide": "Slide",
+      "slideNumber": "{slideNumber}",
+      "zoomImage": "Zoom Image",
+      "zoomIn": "Zoom In",
+      "zoomOut": "Zoom Out",
+      "rotateRight": "Rotate Right",
+      "rotateLeft": "Rotate Left",
+      "listLabel": "Option List"
+    }
+  }
+}

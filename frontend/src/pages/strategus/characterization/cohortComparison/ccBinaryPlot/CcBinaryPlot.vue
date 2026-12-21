@@ -8,7 +8,9 @@
         height="500px"
       />
     </div>
-    <p v-else class="table-note">Need exactly 2 cohorts with data to plot.</p>
+    <p v-else class="table-note">
+      {{ $t("strategus.characterization.plots.needTwoCohorts") }}
+    </p>
   </div>
 </template>
 

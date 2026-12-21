@@ -19,7 +19,7 @@
   >
     <BlackHoleLoader
       :escalate="true"
-      text="Fetching..."
+      :text="$t('common.fetching')"
       size="lg"
       :state="loaderState"
     />
@@ -35,7 +35,7 @@
     :show="store.getters.getDialogData.show"
     :action="store.getters.getDialogData.action"
     :data="store.getters.getDialogData.data"
-    :form-title="'Edit selection'"
+    :form-title="$t('widgets.selectionEdit.editSelection')"
   />
 </template>
 

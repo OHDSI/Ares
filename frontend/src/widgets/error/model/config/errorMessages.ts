@@ -1,17 +1,29 @@
+import { t } from "@/shared/i18n";
+
+// Getters, so each message is looked up in the current language when read.
 export default {
   reportsMissingFiles: {
-    index: "Index file is missing. Please run AresIndexer then try again",
+    get index(): string {
+      return t("errors.reportsMissingFiles.index");
+    },
   },
   technicalError: {
-    codeError:
-      "Something went wrong. Please submit an issue on Github and describe the steps to reproduce it",
-    networkError:
-      "It seems that the server is not available at this time. Please make sure you have internet connection" +
-      " and the server is running then reload the page",
+    get codeError(): string {
+      return t("errors.technicalError.codeError");
+    },
+    get networkError(): string {
+      return t("errors.technicalError.networkError");
+    },
   },
   webApiErrors: {
-    404: "Resource is not found",
-    500: "Internal server error",
-    403: "You don't have permission for this action",
+    get 404(): string {
+      return t("errors.webApi.notFound");
+    },
+    get 500(): string {
+      return t("errors.webApi.internalServerError");
+    },
+    get 403(): string {
+      return t("errors.webApi.forbidden");
+    },
   },
 };

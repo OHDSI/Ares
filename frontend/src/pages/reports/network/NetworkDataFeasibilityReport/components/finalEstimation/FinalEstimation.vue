@@ -1,5 +1,8 @@
 <template>
-  <Panel toggleable header="Data Source Feasibility Overview">
+  <Panel
+    toggleable
+    :header="$t('reports.network.feasibility.finalEstimation.title')"
+  >
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       removable-sort
@@ -10,131 +13,165 @@
       :rows="10"
       :rowsPerPageOptions="[5, 10, 20, 50]"
     >
-      <Column header="Data Source" field="cdm_name"></Column>
-      <Column sortable header="Source population" field="population.data">
+      <Column :header="$t('common.dataSource')" field="cdm_name"></Column>
+      <Column
+        sortable
+        :header="
+          $t('reports.network.feasibility.finalEstimation.sourcePopulation')
+        "
+        field="population.data"
+      >
         <template #body="slotProps">
           {{
             slotProps.data.population.data
               ? formatComma(slotProps.data.population.data)
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
       <Column
         :hidden="!getEstimations[0].domain_percent.isIncluded"
         sortable
-        header="% Required Domains"
+        :header="
+          $t(
+            'reports.network.feasibility.finalEstimation.percentRequiredDomains',
+          )
+        "
         field="domain_percent.data"
       >
         <template #body="slotProps">
           {{
             slotProps.data.domain_percent.data
               ? (slotProps.data.domain_percent.data * 100).toFixed(2)
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
       <Column
         :hidden="!getEstimations[0].desired_domain_value.isIncluded"
         sortable
-        header="Desired Domains"
+        :header="$t('reports.network.feasibility.desiredDomains.title')"
         field="desired_domain_value.data"
       >
         <template #body="slotProps">
-          {{ slotProps.data.desired_domain_value.data ? "Present" : "No data" }}
+          {{
+            slotProps.data.desired_domain_value.data
+              ? $t("reports.network.feasibility.finalEstimation.present")
+              : $t("reports.network.common.noData")
+          }}
         </template>
       </Column>
       <Column
         :hidden="!getEstimations[0].cumulative_duration_percent.isIncluded"
         sortable
-        header="% Cumulative Observation"
+        :header="
+          $t(
+            'reports.network.feasibility.finalEstimation.percentCumulativeObservation',
+          )
+        "
         field="cumulative_duration_percent.data"
       >
         <template #body="slotProps">
           {{
             slotProps.data.cumulative_duration_percent.data
               ? (slotProps.data.cumulative_duration_percent.data * 100).toFixed(
-                  2
+                  2,
                 )
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
       <Column
         :hidden="!getEstimations[0].population_age_percent.isIncluded"
         sortable
-        header="% Population by age"
+        :header="
+          $t(
+            'reports.network.feasibility.finalEstimation.percentPopulationByAge',
+          )
+        "
         field="population_age_percent.data"
       >
         <template #body="slotProps">
           {{
             slotProps.data.population_age_percent.data
               ? (slotProps.data.population_age_percent.data * 100).toFixed(2)
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
       <Column
         :hidden="!getEstimations[0].observation_percent.isIncluded"
         sortable
-        header="% Observed"
+        :header="
+          $t('reports.network.feasibility.finalEstimation.percentObserved')
+        "
         field="observation_percent.data"
       >
         <template #body="slotProps">
           {{
             slotProps.data.observation_percent.data
               ? (slotProps.data.observation_percent.data * 100).toFixed(2)
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
       <Column
         :hidden="!getEstimations[0].visit_types_percent.isIncluded"
         sortable
-        header="% Visit types"
+        :header="
+          $t('reports.network.feasibility.finalEstimation.percentVisitTypes')
+        "
         field="visit_types_percent.data"
       >
         <template #body="slotProps">
           {{
             slotProps.data.visit_types_percent.data
               ? (slotProps.data.visit_types_percent.data * 100).toFixed(2)
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
       <Column
         :hidden="!getEstimations[0].concepts_percent.isIncluded"
         sortable
-        header="% Concepts"
+        :header="
+          $t('reports.network.feasibility.finalEstimation.percentConcepts')
+        "
         field="concepts_percent.data"
       >
         <template #body="slotProps">
           {{
             slotProps.data.concepts_percent.data
               ? (slotProps.data.concepts_percent.data * 100).toFixed(2)
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
-      <Column sortable header="Estimated population" field="estimation">
+      <Column
+        sortable
+        :header="
+          $t('reports.network.feasibility.finalEstimation.estimatedPopulation')
+        "
+        field="estimation"
+      >
         <template #body="slotProps">
           {{
             slotProps.data.estimation
               ? formatComma(slotProps.data.estimation.toFixed(2))
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
     </DataTable>
     <Divider />
     <Message :closable="false" severity="info">
-      This section derives data from the sections above. The contents of the
-      table depend on the sections used in calculations.
+      {{ $t("reports.network.feasibility.finalEstimation.info") }}
     </Message>
   </Panel>
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { computed } from "vue";
 import { useStore } from "vuex";
 import { formatComma } from "@/shared/lib/formatters";
@@ -145,6 +182,7 @@ import Column from "primevue/column";
 import Panel from "primevue/panel";
 
 const store = useStore();
+const { t } = useI18n();
 
 interface Props {
   data: object;
@@ -154,62 +192,70 @@ const props = defineProps<Props>();
 const headers = computed(function () {
   return [
     {
-      title: "Data Source",
+      title: t("common.dataSource"),
       align: "start",
       sortable: false,
       key: "cdm_name",
       show: true,
     },
     {
-      title: "Source population",
+      title: t("reports.network.feasibility.finalEstimation.sourcePopulation"),
       align: "end",
       key: "population.data",
       show: true,
     },
     {
-      title: "% Required Domains",
+      title: t(
+        "reports.network.feasibility.finalEstimation.percentRequiredDomains",
+      ),
       align: "end",
       key: "domain_percent.data",
       show: getEstimations.value[0].domain_percent.isIncluded,
     },
     {
-      title: "Desired Domains",
+      title: t("reports.network.feasibility.desiredDomains.title"),
       align: "end",
       key: "desired_domain_value.data",
       show: getEstimations.value[0].desired_domain_value.isIncluded,
     },
     {
-      title: "% Cumulative Observation",
+      title: t(
+        "reports.network.feasibility.finalEstimation.percentCumulativeObservation",
+      ),
       align: "end",
       key: "cumulative_duration_percent.data",
       show: getEstimations.value[0].cumulative_duration_percent.isIncluded,
     },
     {
-      title: "% Population by age",
+      title: t(
+        "reports.network.feasibility.finalEstimation.percentPopulationByAge",
+      ),
       align: "end",
       key: "population_age_percent.data",
       show: getEstimations.value[0].population_age_percent.isIncluded,
     },
     {
-      title: "% Observed",
+      title: t("reports.network.feasibility.finalEstimation.percentObserved"),
       align: "end",
       key: "observation_percent.data",
       show: getEstimations.value[0].observation_percent.isIncluded,
     },
     {
-      title: "% Visit types",
+      title: t("reports.network.feasibility.finalEstimation.percentVisitTypes"),
       align: "end",
       key: "visit_types_percent.data",
       show: getEstimations.value[0].visit_types_percent.isIncluded,
     },
     {
-      title: "% Concepts",
+      title: t("reports.network.feasibility.finalEstimation.percentConcepts"),
       align: "end",
       key: "concepts_percent.data",
       show: getEstimations.value[0].concepts_percent.isIncluded,
     },
     {
-      title: "Estimated population",
+      title: t(
+        "reports.network.feasibility.finalEstimation.estimatedPopulation",
+      ),
       align: "end",
       key: "estimation",
       show: true,
@@ -224,26 +270,26 @@ const getEstimations = computed(function () {
   return estimations
     .map((obj) => {
       const domainData = props.data.domainData.filter(
-        (value) => obj.cdm_name === value.cdm_name
+        (value) => obj.cdm_name === value.cdm_name,
       );
       const rangeData = props.data.rangeData.filter(
-        (value) => value.cdm_name === obj.cdm_name
+        (value) => value.cdm_name === obj.cdm_name,
       );
 
       const visitTypesData = props.data.visitTypes.filter(
-        (value) => obj.cdm_name === value.cdm_name
+        (value) => obj.cdm_name === value.cdm_name,
       );
 
       const sourcePopulation = props.data.sourcePopulation.filter(
-        (value) => obj.cdm_name === value.source.cdm_source_abbreviation
+        (value) => obj.cdm_name === value.source.cdm_source_abbreviation,
       );
 
       const requiredConcepts = props.data.requiredConcepts.filter(
-        (value) => value.cdm_name === obj.cdm_name
+        (value) => value.cdm_name === obj.cdm_name,
       );
 
       const desiredDomains = props.data.desiredDomains.filter(
-        (value) => value.cdm_name === obj.cdm_name
+        (value) => value.cdm_name === obj.cdm_name,
       );
 
       return {
@@ -276,7 +322,7 @@ const getEstimations = computed(function () {
           data: requiredConcepts[0]?.concepts
             .reduce(
               (prevValue, current) => [...prevValue, current.percentage],
-              []
+              [],
             )
             .sort((a, b) => a - b)[0],
           isIncluded: props.data.requiredConcepts.length,
@@ -309,7 +355,7 @@ const getEstimations = computed(function () {
             : 1) *
           (obj.desired_domain_value.isIncluded
             ? obj.desired_domain_value.data || 0
-            : 1)
+            : 1),
       ),
     }));
 });

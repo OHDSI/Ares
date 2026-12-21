@@ -35,11 +35,11 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span>Database</span>
+            <span>{{ $t("common.database") }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.databaseName"
-              placeholder="Search..."
+              :placeholder="$t('common.search')"
             />
           </div>
         </template>
@@ -54,7 +54,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span>Stop Interval</span>
+            <span>{{
+              $t("strategus.characterization.dechal.stopInterval")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.dechallengeStopInterval"
@@ -73,7 +75,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span>Eval Window</span>
+            <span>{{
+              $t("strategus.characterization.dechal.evalWindow")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.dechallengeEvaluationWindow"
@@ -92,7 +96,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span># Exp Eras</span>
+            <span>{{
+              $t("strategus.characterization.dechal.numExpEras")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.numExposureEras"
@@ -114,7 +120,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span># Exposed</span>
+            <span>{{
+              $t("strategus.characterization.dechal.numExposed")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.numPersonsExposed"
@@ -136,7 +144,7 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span># Cases</span>
+            <span>{{ $t("strategus.characterization.dechal.numCases") }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.numCases"
@@ -158,7 +166,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span># D.Attempt</span>
+            <span>{{
+              $t("strategus.characterization.dechal.numDAttempt")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.dechallengeAttempt"
@@ -180,7 +190,7 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span># D.Fail</span>
+            <span>{{ $t("strategus.characterization.dechal.numDFail") }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.dechallengeFail"
@@ -202,7 +212,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span># D.Success</span>
+            <span>{{
+              $t("strategus.characterization.dechal.numDSuccess")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.dechallengeSuccess"
@@ -224,7 +236,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span>% D.Attempt</span>
+            <span>{{
+              $t("strategus.characterization.dechal.pctDAttempt")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.pctDechallengeAttempt"
@@ -246,7 +260,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span>% D.Success</span>
+            <span>{{
+              $t("strategus.characterization.dechal.pctDSuccess")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.pctDechallengeSuccess"
@@ -268,7 +284,7 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span>% D.Fail</span>
+            <span>{{ $t("strategus.characterization.dechal.pctDFail") }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.pctDechallengeFail"
@@ -290,7 +306,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span># R.Attempt</span>
+            <span>{{
+              $t("strategus.characterization.dechal.numRAttempt")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.rechallengeAttempt"
@@ -312,7 +330,7 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span># R.Fail</span>
+            <span>{{ $t("strategus.characterization.dechal.numRFail") }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.rechallengeFail"
@@ -334,7 +352,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span># R.Success</span>
+            <span>{{
+              $t("strategus.characterization.dechal.numRSuccess")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.rechallengeSuccess"
@@ -356,7 +376,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span>% R.Attempt</span>
+            <span>{{
+              $t("strategus.characterization.dechal.pctRAttempt")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.pctRechallengeAttempt"
@@ -378,7 +400,9 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span>% R.Success</span>
+            <span>{{
+              $t("strategus.characterization.dechal.pctRSuccess")
+            }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.pctRechallengeSuccess"
@@ -400,7 +424,7 @@
       >
         <template #header>
           <div class="col-header-with-filter">
-            <span>% R.Fail</span>
+            <span>{{ $t("strategus.characterization.dechal.pctRFail") }}</span>
             <FilterInput
               v-if="showFilters"
               :filterObj="tableFilters.pctRechallengeFail"
@@ -413,12 +437,14 @@
         }}</template>
       </Column>
       <Column
-        header="Fails"
+        :header="$t('strategus.characterization.dechal.fails')"
         style="width: 56px; text-align: center"
         :pt="{ headerContent: 'justify-center' }"
       >
         <template #body="{ data: rowData, index }">
-          <Tooltip text="View fail cases">
+          <Tooltip
+            :text="$t('strategus.characterization.dechal.viewFailCases')"
+          >
             <Button
               icon="pi pi-chart-line"
               size="small"
@@ -441,7 +467,9 @@
         >
           <div class="fails-modal-panel section">
             <div class="fails-modal-header">
-              <span class="fails-modal-title">Failed Dechallenge Cases</span>
+              <span class="fails-modal-title">{{
+                $t("strategus.characterization.dechal.failedCasesTitle")
+              }}</span>
               <Button
                 icon="pi pi-times"
                 severity="secondary"
@@ -459,7 +487,9 @@
                 height="460px"
               />
             </div>
-            <p v-else class="table-note">No fails to display.</p>
+            <p v-else class="table-note">
+              {{ $t("strategus.characterization.dechal.noFails") }}
+            </p>
           </div>
         </div>
       </Transition>
@@ -468,6 +498,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from "vue";
 import Chart from "@/widgets/echarts/echarts";
 import { failsChartSpec } from "../chartSpec";
@@ -487,6 +518,8 @@ import { formatCensored, formatPct } from "@/shared/lib/formatters";
 import { useStore } from "vuex";
 import { UPDATE_COLUMN_SELECTION } from "@/widgets/settings/model/store/actions.type";
 import { useTableUrlState } from "@/shared/lib/composables/useTableUrlState";
+
+const { t } = useI18n();
 
 const props = defineProps<{
   data: any[];
@@ -510,24 +543,72 @@ const STORAGE_KEY = "char:dechalRechal";
 const urlState = useTableUrlState(STORAGE_KEY);
 
 const drColumnOptions = [
-  { label: "Database", key: "databaseName" },
-  { label: "Stop Interval", key: "dechallengeStopInterval" },
-  { label: "Eval Window", key: "dechallengeEvaluationWindow" },
-  { label: "# Exp Eras", key: "numExposureEras" },
-  { label: "# Exposed", key: "numPersonsExposed" },
-  { label: "# Cases", key: "numCases" },
-  { label: "# D.Attempt", key: "dechallengeAttempt" },
-  { label: "# D.Fail", key: "dechallengeFail" },
-  { label: "# D.Success", key: "dechallengeSuccess" },
-  { label: "% D.Attempt", key: "pctDechallengeAttempt" },
-  { label: "% D.Success", key: "pctDechallengeSuccess" },
-  { label: "% D.Fail", key: "pctDechallengeFail" },
-  { label: "# R.Attempt", key: "rechallengeAttempt" },
-  { label: "# R.Fail", key: "rechallengeFail" },
-  { label: "# R.Success", key: "rechallengeSuccess" },
-  { label: "% R.Attempt", key: "pctRechallengeAttempt" },
-  { label: "% R.Success", key: "pctRechallengeSuccess" },
-  { label: "% R.Fail", key: "pctRechallengeFail" },
+  { label: t("common.database"), key: "databaseName" },
+  {
+    label: t("strategus.characterization.dechal.stopInterval"),
+    key: "dechallengeStopInterval",
+  },
+  {
+    label: t("strategus.characterization.dechal.evalWindow"),
+    key: "dechallengeEvaluationWindow",
+  },
+  {
+    label: t("strategus.characterization.dechal.numExpEras"),
+    key: "numExposureEras",
+  },
+  {
+    label: t("strategus.characterization.dechal.numExposed"),
+    key: "numPersonsExposed",
+  },
+  { label: t("strategus.characterization.dechal.numCases"), key: "numCases" },
+  {
+    label: t("strategus.characterization.dechal.numDAttempt"),
+    key: "dechallengeAttempt",
+  },
+  {
+    label: t("strategus.characterization.dechal.numDFail"),
+    key: "dechallengeFail",
+  },
+  {
+    label: t("strategus.characterization.dechal.numDSuccess"),
+    key: "dechallengeSuccess",
+  },
+  {
+    label: t("strategus.characterization.dechal.pctDAttempt"),
+    key: "pctDechallengeAttempt",
+  },
+  {
+    label: t("strategus.characterization.dechal.pctDSuccess"),
+    key: "pctDechallengeSuccess",
+  },
+  {
+    label: t("strategus.characterization.dechal.pctDFail"),
+    key: "pctDechallengeFail",
+  },
+  {
+    label: t("strategus.characterization.dechal.numRAttempt"),
+    key: "rechallengeAttempt",
+  },
+  {
+    label: t("strategus.characterization.dechal.numRFail"),
+    key: "rechallengeFail",
+  },
+  {
+    label: t("strategus.characterization.dechal.numRSuccess"),
+    key: "rechallengeSuccess",
+  },
+  {
+    label: t("strategus.characterization.dechal.pctRAttempt"),
+    key: "pctRechallengeAttempt",
+  },
+  {
+    label: t("strategus.characterization.dechal.pctRSuccess"),
+    key: "pctRechallengeSuccess",
+  },
+  {
+    label: t("strategus.characterization.dechal.pctRFail"),
+    key: "pctRechallengeFail",
+  },
 ];
 
 const DR_DEFAULT_COLUMNS = [
@@ -549,8 +630,8 @@ const selectedColumns = ref(
   _urlCols?.length
     ? _urlCols
     : store.getters.getSettings.columnSelection?.[STORAGE_KEY]?.length
-    ? store.getters.getSettings.columnSelection[STORAGE_KEY]
-    : DR_DEFAULT_COLUMNS
+      ? store.getters.getSettings.columnSelection[STORAGE_KEY]
+      : DR_DEFAULT_COLUMNS,
 );
 
 let _tableReady = false;
@@ -641,13 +722,13 @@ const { filteredRows, applyNow, searchError, hasActiveFilters, clearFilters } =
     tableFilters,
     search,
     ref({} as Record<string, string>),
-    tableRef
+    tableRef,
   );
 
 watch(
   () => props.data,
   () => applyNow(),
-  { immediate: true }
+  { immediate: true },
 );
 
 function writeFiltersToUrl() {
@@ -667,7 +748,7 @@ const failPlotData = ref([]);
 async function fetchFailData(
   databaseId: number,
   stopInterval: number,
-  evalWindow: number
+  evalWindow: number,
 ) {
   const res =
     await StrategusService.characterization.getDechallengeRechallengeFails(
@@ -675,7 +756,7 @@ async function fetchFailData(
       props.outcomeId,
       databaseId,
       stopInterval,
-      evalWindow
+      evalWindow,
     );
   return res.data;
 }
@@ -684,7 +765,7 @@ async function showFails(rowData: any, _index: number) {
   const data = await fetchFailData(
     rowData.databaseId,
     rowData.dechallengeStopInterval,
-    rowData.dechallengeEvaluationWindow
+    rowData.dechallengeEvaluationWindow,
   );
   failPlotData.value = data?.length ? data : [];
   failsDialogVisible.value = true;
@@ -783,7 +864,9 @@ onUnmounted(() => {
 
 .fails-modal-enter-active .fails-modal-panel,
 .fails-modal-leave-active .fails-modal-panel {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .fails-modal-enter-from,

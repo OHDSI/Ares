@@ -1,11 +1,17 @@
 <template>
-  <Panel header="Achilles Performance">
+  <Panel :header="$t('reports.release.performance.achillesTitle')">
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       size="small"
       :globalFilterFields="['analysis_id', 'analysis_name']"
       paginator
-      currentPageReportTemplate="{first} to {last} of {totalRecords}"
+      :currentPageReportTemplate="
+        $t('common.pageReport', {
+          first: '{first}',
+          last: '{last}',
+          totalRecords: '{totalRecords}',
+        })
+      "
       paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
       v-model:filters="newFilters"
       :value="filteredRecords"
@@ -23,19 +29,23 @@
               style="width: 45rem"
               unstyled
               v-model="newFilters['global'].value"
-              placeholder="Search in Table"
+              :placeholder="$t('common.searchInTable')"
             />
           </InputGroup>
         </div>
       </template>
-      <Column sortable header="Analysis Id" field="analysis_id">
+      <Column
+        sortable
+        :header="$t('reports.release.performance.analysisId')"
+        field="analysis_id"
+      >
         <template #body="slotProps">
           <div>
             <a
               target="_new"
               :href="
                 links.getSqlQueryLink(
-                  `analyses/${slotProps.data.analysis_id}.sql`
+                  `analyses/${slotProps.data.analysis_id}.sql`,
                 )
               "
               >{{ slotProps.data.analysis_id }}</a
@@ -43,12 +53,16 @@
           </div>
         </template>
       </Column>
-      <Column sortable header="Analysis Name" field="analysis_name"></Column>
+      <Column
+        sortable
+        :header="$t('reports.release.performance.analysisName')"
+        field="analysis_name"
+      ></Column>
       <Column
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
         sortable
-        header="Duration (seconds)"
+        :header="$t('reports.release.performance.durationSeconds')"
         field="elapsed_seconds"
       ></Column>
     </DataTable>
@@ -56,23 +70,22 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Proportion of people with at least one record per 1000 people."
+          :tooltip="$t('reports.release.performance.achillesHelp')"
         />
         <ChartActionIcon
           :icon="mdiOpenInNew"
-          tooltip="This report
-              describes how long each analysis executed during Achilles characterization took to run in seconds."
+          :tooltip="$t('reports.release.performance.achillesDescription')"
           @iconClicked="openNewTab(links.getAchillesLink())"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(
-                store.getters.getQueryIndex.ACHILLES_PERFORMANCE[0]
-              )
+                store.getters.getQueryIndex.ACHILLES_PERFORMANCE[0],
+              ),
             )
           "
         />

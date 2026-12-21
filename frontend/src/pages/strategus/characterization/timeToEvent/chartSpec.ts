@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { PALETTE } from "@/shared/lib/chartColors";
 
 const COLORS = PALETTE;
@@ -40,14 +41,14 @@ export function tteChartSpec({ data = [] }: { data: any[] }) {
     xAxes.push({
       gridIndex: fi,
       type: "value",
-      name: "Days",
+      name: t("strategus.characterization.tte.days"),
       nameLocation: "center",
       nameGap: 25,
     });
     yAxes.push({
       gridIndex: fi,
       type: "value",
-      name: "# Events",
+      name: t("strategus.characterization.tte.numEvents"),
       nameLocation: "center",
       nameGap: 35,
     });
@@ -88,7 +89,7 @@ export function tteChartSpec({ data = [] }: { data: any[] }) {
       formatter: (p) =>
         !p.data
           ? ""
-          : `${p.seriesName}<br/>Day ${p.data[0]}: ${p.data[1]} events`,
+          : `${p.seriesName}<br/>${t("strategus.characterization.tte.tooltip", { day: p.data[0], count: p.data[1] })}`,
     },
     legend: { bottom: 0, data: fillGroups },
     grid: grids,

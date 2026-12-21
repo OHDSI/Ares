@@ -1,12 +1,12 @@
 <template>
   <Panel
-    header="Historical Data Quality"
+    :header="$t('reports.source.historicalDataQuality.title')"
     v-if="store.getters.explorerLoaded"
     id="network-data-quality-overview"
   >
     <template #icons>
       <ChartHeader
-        title="Historical Data Quality"
+        :title="$t('reports.source.historicalDataQuality.title')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -29,12 +29,18 @@
           size="small"
           :value="data"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column field="cdm_release_date" header="Release Date">
+          <Column field="cdm_release_date" :header="$t('common.releaseDate')">
             <template #body="slotProps">
               <router-link
                 class="text-blue-400 hover:underline"
@@ -54,12 +60,20 @@
               </router-link>
             </template>
           </Column>
-          <Column field="vocabulary_version" header="Vocabulary"> </Column>
-          <Column field="end_timestamp" header="DQ Execution Date"> </Column>
+          <Column
+            field="vocabulary_version"
+            :header="$t('reports.source.historicalDataQuality.vocabulary')"
+          >
+          </Column>
+          <Column
+            field="end_timestamp"
+            :header="$t('reports.source.historicalDataQuality.dqExecutionDate')"
+          >
+          </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             field="count_passed"
-            header="# Passed"
+            :header="$t('reports.source.historicalDataQuality.passed')"
           >
             <template #body="slotProps">
               <div class="flex justify-end">
@@ -70,7 +84,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             field="count_failed"
-            header="# Failed"
+            :header="$t('reports.source.historicalDataQuality.failed')"
           >
             <template #body="slotProps">
               <router-link
@@ -96,7 +110,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             field="count_total"
-            header="# Total"
+            :header="$t('reports.source.historicalDataQuality.total')"
           >
             <template #body="slotProps">
               <div class="flex justify-end">

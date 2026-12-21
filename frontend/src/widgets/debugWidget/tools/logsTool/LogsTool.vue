@@ -4,7 +4,7 @@
       <button
         class="panel-back-btn"
         @click.stop="$emit('back')"
-        title="Back to Dev Tools"
+        :title="$t('widgets.devTools.backToDevTools')"
       >
         <i class="pi pi-angle-left" />
       </button>
@@ -15,7 +15,7 @@
             class="panel-title-dot"
             :class="logsEntries.length ? 'dot-active' : 'dot-idle'"
           />
-          Logs
+          {{ $t("widgets.devTools.logs.name") }}
           <span v-if="logsEntries.length" class="tab-count tab-count--dim">
             {{ logsEntries.length }}
           </span>
@@ -27,21 +27,21 @@
           class="panel-btn"
           :class="{ 'is-paused': logsPaused }"
           @click.stop="logsPaused = !logsPaused"
-          title="Pause polling"
+          :title="$t('widgets.devTools.pausePolling')"
         >
           <i :class="logsPaused ? 'pi pi-play' : 'pi pi-pause'" />
         </button>
         <button
           class="panel-btn"
           @click.stop="clearLogs"
-          title="Clear log buffer"
+          :title="$t('widgets.devTools.logs.clearBuffer')"
         >
           <i class="pi pi-trash" />
         </button>
         <button
           class="panel-btn panel-btn--close"
           @click.stop="$emit('close')"
-          title="Close"
+          :title="$t('common.close')"
         >
           <i class="pi pi-times" />
         </button>
@@ -52,7 +52,7 @@
       <div v-if="logsError" class="panel-error">{{ logsError }}</div>
       <div v-else-if="!logsEntries.length" class="panel-empty">
         <i class="pi pi-align-left panel-empty-icon" />
-        <span>No log entries</span>
+        <span>{{ $t("widgets.devTools.logs.noEntries") }}</span>
       </div>
       <div v-else ref="logsListRef" class="logs-list">
         <div
@@ -73,11 +73,17 @@
     <div class="panel-footer">
       <span class="footer-info">
         {{
-          `polling every ${intervalSec}s · ${
-            logsEntries.length
-          } entries (max 500)${
-            logsLastUpdated ? ` · updated ${logsLastUpdated}` : ""
-          }`
+          [
+            $t("widgets.devTools.pollingEvery", { seconds: intervalSec }),
+            $t("widgets.devTools.logs.entriesMax", {
+              count: logsEntries.length,
+              max: 500,
+            }),
+            logsLastUpdated &&
+              $t("widgets.devTools.updatedAt", { time: logsLastUpdated }),
+          ]
+            .filter(Boolean)
+            .join(" · ")
         }}
       </span>
     </div>

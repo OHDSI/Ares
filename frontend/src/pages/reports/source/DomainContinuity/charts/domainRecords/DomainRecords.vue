@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Domain Continuity">
+  <Panel :header="$t('reports.source.domainContinuity.title')">
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -16,17 +16,23 @@
           size="small"
           :value="data"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column field="release_date" header="Date"> </Column>
-          <Column field="domain" header="Domain"> </Column>
+          <Column field="release_date" :header="$t('common.date')"> </Column>
+          <Column field="domain" :header="$t('common.domain')"> </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Records"
+            :header="$t('common.records')"
             field="count_records"
           >
             <template #body="slotProps">
@@ -34,7 +40,7 @@
                 {{
                   slotProps.data.count_records
                     ? formatComma(slotProps.data.count_records)
-                    : "No data"
+                    : $t("reports.source.shared.noData")
                 }}
               </div>
             </template>
@@ -47,12 +53,12 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Domain continuity shows the number of records in each domain table for multiple releases of data from a specific vendor or data source. This is NOT the number of records that occur at specific times within a CDM, but a count of the number of records in a release of a data source, graphed over time. This visualization allows one to see how the data is changing across updates for a single data source."
+          :tooltip="$t('reports.source.domainContinuity.help')"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

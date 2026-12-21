@@ -3,13 +3,15 @@
     <div class="section">
       <div class="controls">
         <div class="control-databases">
-          <label>Databases</label>
+          <label>{{
+            $t("strategus.characterization.columns.databases")
+          }}</label>
           <MultiSelect
             v-model="selectedDatabases"
             :options="availableDatabases"
             optionLabel="name"
             optionValue="id"
-            placeholder="Select databases"
+            :placeholder="$t('strategus.characterization.selectDatabases')"
             filter
             :pt="colSelectorPt"
             display="chip"
@@ -17,7 +19,11 @@
           />
         </div>
         <div class="control-threshold">
-          <label>Threshold: {{ minThreshold }}</label>
+          <label>{{
+            $t("strategus.characterization.databaseComparison.thresholdLabel", {
+              value: minThreshold,
+            })
+          }}</label>
           <Slider
             v-model="minThreshold"
             :min="minCharVal"
@@ -37,7 +43,9 @@
       :items="[
         targetName,
         lastGeneratedConfig.databases.join(', '),
-        `Threshold ${lastGeneratedConfig.threshold}`,
+        $t('strategus.characterization.databaseComparison.threshold', {
+          value: lastGeneratedConfig.threshold,
+        }),
       ]"
     />
 
@@ -53,10 +61,14 @@
       ]"
     >
       <div v-if="isFullscreen" class="section-header">
-        <h3>Database Comparison</h3>
+        <h3>
+          {{
+            $t("strategus.characterization.analyses.databaseComparison.label")
+          }}
+        </h3>
         <button
           class="fullscreen-btn"
-          title="Exit fullscreen (Esc)"
+          :title="$t('strategus.characterization.exitFullscreen')"
           @click="exitFullscreen"
         >
           <SvgIcon :path="mdiFullscreenExit" :size="18" />
@@ -89,13 +101,14 @@
     </div>
 
     <div v-else-if="!loading" class="section empty-state">
-      Select at least 2 databases, then click Generate.
+      {{ $t("strategus.characterization.prompts.selectTwoDatabases") }}
     </div>
     <ResultsLoader :loader-state="loaderState" />
   </div>
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import {
   ref,
   computed,
@@ -124,6 +137,8 @@ import DbBinaryTable from "./dbBinaryTable";
 import DbBinaryPlot from "./dbBinaryPlot";
 import DbContinuousTable from "./dbContinuousTable";
 
+const { t } = useI18n();
+
 const props = defineProps({
   targetRow: { type: Object },
   initialUrlState: { type: Object, default: null },
@@ -136,9 +151,12 @@ const { updateUrl, patchUrl } = useCharacterizationUrl();
 const activeResultTab = ref(0);
 watch(activeResultTab, (val) => updateUrl({ dbView: val }));
 const resultTabs = [
-  { key: "binary", label: "Binary Table" },
-  { key: "plot", label: "Binary Plot" },
-  { key: "continuous", label: "Continuous Table" },
+  { key: "binary", label: t("strategus.characterization.views.binaryTable") },
+  { key: "plot", label: t("strategus.characterization.views.binaryPlot") },
+  {
+    key: "continuous",
+    label: t("strategus.characterization.views.continuousTable"),
+  },
 ];
 
 const loading = ref(false);
@@ -183,7 +201,7 @@ watch(
     binaryRows.value = [];
     continuousRows.value = [];
     covRef.value = [];
-  }
+  },
 );
 
 fetchMinThreshold();
@@ -200,7 +218,7 @@ async function fetchBinaryData(targetIds, databaseIds, threshold) {
   const res = await StrategusService.characterization.getCohortBinary(
     targetIds,
     databaseIds,
-    threshold
+    threshold,
   );
   return res.data;
 }
@@ -209,7 +227,7 @@ async function fetchContinuousData(targetIds, databaseIds, threshold) {
   const res = await StrategusService.characterization.getCohortContinuous(
     targetIds,
     databaseIds,
-    threshold
+    threshold,
   );
   return res.data;
 }
@@ -231,7 +249,7 @@ async function generate() {
     const binaryResult = await fetchBinaryData(
       targetIds,
       dbIds,
-      minThreshold.value
+      minThreshold.value,
     );
 
     if (!binaryResult.covRef?.length) {
@@ -249,7 +267,7 @@ async function generate() {
     const continuousResult = await fetchContinuousData(
       targetIds,
       dbIds,
-      minThreshold.value
+      minThreshold.value,
     );
     continuousRows.value = (continuousResult.covariates ?? []).map((r) => ({
       ...r,
@@ -274,7 +292,11 @@ async function generate() {
     emit("state-change", {
       databaseIds: selectedDatabases.value,
       databases: lastGeneratedConfig.value.databases,
-      ctxItems: [`Threshold ${minThreshold.value}`],
+      ctxItems: [
+        t("strategus.characterization.databaseComparison.threshold", {
+          value: minThreshold.value,
+        }),
+      ],
     });
   } catch {
     loaderState.value = "error";
@@ -293,7 +315,7 @@ const generateDisabled = computed(() => {
     selectedDatabases.value.length ===
       lastGeneratedConfig.value.databaseIds.length &&
     selectedDatabases.value.every((id) =>
-      lastGeneratedConfig.value.databaseIds.includes(id)
+      lastGeneratedConfig.value.databaseIds.includes(id),
     )
   );
 });

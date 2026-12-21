@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 
 export default function getEChartsOptionRecordProportionByMonthNetwork({
@@ -7,7 +8,7 @@ export default function getEChartsOptionRecordProportionByMonthNetwork({
   const grouped = {};
   for (const d of data) {
     if (d.date && d.Y_PREVALENCE_1000PP !== null) {
-      const key = d.SOURCE || "Unknown";
+      const key = d.SOURCE || t("reports.network.drilldown.unknown");
       if (!grouped[key]) grouped[key] = [];
       grouped[key].push({
         date: new Date(d.date),
@@ -32,9 +33,12 @@ export default function getEChartsOptionRecordProportionByMonthNetwork({
       formatter: (params) => {
         const lines = params.map((p) => {
           const date = new Date(p.data[0]);
-          return `<b>${p.seriesName}</b><br/>Date: ${date
-            .toISOString()
-            .slice(0, 7)}<br/>RPP1000: ${p.data[1]}`;
+          return `<b>${p.seriesName}</b><br/>${t(
+            "reports.network.tooltip.dateValue",
+            {
+              value: date.toISOString().slice(0, 7),
+            },
+          )}<br/>${t("reports.network.tooltip.rpp1000Value", { value: p.data[1] })}`;
         });
         return lines.join("<br/><br/>");
       },
@@ -52,7 +56,7 @@ export default function getEChartsOptionRecordProportionByMonthNetwork({
     },
     yAxis: {
       type: "value",
-      name: "Record Proportion per 1000",
+      name: t("reports.network.common.recordProportionPer1000"),
       nameLocation: "middle",
       nameGap: 50,
       nameTextStyle: {

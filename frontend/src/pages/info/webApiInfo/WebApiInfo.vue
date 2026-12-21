@@ -1,7 +1,7 @@
 <template>
   <div>
     <Panel
-      header="WebAPI details"
+      :header="$t('info.webApi.details')"
       v-if="store.getters.getApiData.serviceDetails"
     >
       <div
@@ -17,49 +17,66 @@
         </div>
       </div>
       <div v-else>
-        <h3 class="text-xl">WebAPI server is unavailable at the time</h3>
+        <h3 class="text-xl">{{ $t("info.webApi.unavailable") }}</h3>
       </div>
     </Panel>
 
-    <Panel header="Sources" v-if="store.getters.getApiData.apiSources">
+    <Panel
+      :header="$t('info.webApi.sources')"
+      v-if="store.getters.getApiData.apiSources"
+    >
       <DataTable
         :striped-rows="store.getters.getSettings.strippedRows"
         size="small"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         :value="store.getters.getApiData.apiSources"
         :rows="10"
         :rowsPerPageOptions="[5, 10, 20, 50]"
       >
-        <Column header="Source" field="sourceKey"> </Column>
-        <Column header="Source Dialect" field="sourceDialect"></Column>
-        <Column header="Source Name" field="sourceName"></Column>
-        <Column field="sourceId" header="Source ID"> </Column>
+        <Column :header="$t('common.source')" field="sourceKey"> </Column>
+        <Column
+          :header="$t('info.webApi.sourceDialect')"
+          field="sourceDialect"
+        ></Column>
+        <Column
+          :header="$t('info.webApi.sourceName')"
+          field="sourceName"
+        ></Column>
+        <Column field="sourceId" :header="$t('info.webApi.sourceId')"> </Column>
       </DataTable>
     </Panel>
     <h1 v-else class="text-center text-black dark:text-white">
-      No data available
+      {{ $t("info.webApi.noData") }}
     </h1>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useStore } from "vuex";
+import { useI18n } from "vue-i18n";
 import Panel from "primevue/panel";
 
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
 
 const store = useStore();
+const { t } = useI18n();
 
 const getApiMetadata = function () {
   const data = store.getters.getApiData.serviceDetails;
   return {
-    "WebAPI version": data.version,
-    Timestamp: data.buildInfo.timestamp,
-    Branch: data.buildInfo.branch,
-    "Commit ID": data.buildInfo.commitId,
+    [t("info.webApi.version")]: data.version,
+    [t("info.webApi.timestamp")]: data.buildInfo.timestamp,
+    [t("info.webApi.branch")]: data.buildInfo.branch,
+    [t("info.webApi.commitId")]: data.buildInfo.commitId,
   };
 };
 </script>

@@ -2,7 +2,7 @@
   <div>
     <div v-if="covRef.length >= 2" class="plot-row">
       <div>
-        <label>X-Axis</label>
+        <label>{{ $t("strategus.characterization.columns.xAxis") }}</label>
         <Dropdown
           v-model="plotXAxis"
           :options="covRef"
@@ -12,7 +12,7 @@
         />
       </div>
       <div>
-        <label>Y-Axis</label>
+        <label>{{ $t("strategus.characterization.columns.yAxis") }}</label>
         <Dropdown
           v-model="plotYAxis"
           :options="covRef"
@@ -30,7 +30,9 @@
         height="500px"
       />
     </div>
-    <p v-else class="table-note">Need at least 2 databases to plot.</p>
+    <p v-else class="table-note">
+      {{ $t("strategus.characterization.plots.needTwoDatabases") }}
+    </p>
   </div>
 </template>
 
@@ -89,7 +91,7 @@ watch(
       plotYAxis.value = null;
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 watch([plotXAxis, plotYAxis], ([x, y]) => {

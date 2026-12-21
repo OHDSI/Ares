@@ -8,7 +8,7 @@
     <ContextMenu v-if="annotationMode" :items="actions" :chart-id="props.id" />
   </div>
   <div class="flex justify-center align-center p-10" v-else>
-    <p class="text-lg">No Data Available</p>
+    <p class="text-lg">{{ $t("widgets.chart.noData") }}</p>
   </div>
 </template>
 
@@ -36,6 +36,7 @@ import {
   SHOW_DIALOG,
 } from "@/widgets/notesPanel/model/store/actions.type";
 import { useStore } from "vuex";
+import { useI18n } from "vue-i18n";
 
 import * as echarts from "echarts";
 import { SET_SELECTED_RECTANGLE } from "@/widgets/notesPanel/model/store/mutations.type";
@@ -98,9 +99,11 @@ const colorMode = computed(() => getTheme());
 
 const annotationsMode = computed(() => props.annotationMode);
 
+const { t } = useI18n();
+
 const actions = [
   {
-    title: "Edit selection details",
+    title: t("widgets.annotations.editSelectionDetails"),
     action: () => {
       const action = function (selection) {
         store.dispatch(EDIT_SELECTION, {
@@ -118,12 +121,12 @@ const actions = [
     },
   },
   {
-    title: "Remove selection",
+    title: t("widgets.annotations.removeSelection"),
     action: () => {
       store.dispatch(DELETE_SELECTION);
     },
     useConfirm: true,
-    message: "Are you sure you want to remove this selection?",
+    message: t("widgets.annotations.removeSelectionConfirm"),
   },
 ];
 
@@ -221,7 +224,11 @@ const updateChart = () => {
     graphicElements.push({
       type: "group",
       onmouseover: (e) => {
-        tooltipElement.innerHTML = `Title: ${title}<br>Description: ${description}`;
+        tooltipElement.innerHTML = `${t("widgets.annotations.titleValue", {
+          value: title,
+        })}<br>${t("widgets.annotations.descriptionValue", {
+          value: description,
+        })}`;
         tooltipElement.style.left = `${e.event.pageX}px`;
         tooltipElement.style.top = `${e.event.pageY}px`;
         tooltipElement.style.opacity = 1;

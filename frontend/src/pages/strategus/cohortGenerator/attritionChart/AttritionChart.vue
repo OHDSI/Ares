@@ -28,6 +28,6 @@ const chartHeight = computed(() => attritionChartHeight(props.rows));
 const chartSpec = computed(
   () =>
     ({ data }: { data: AttritionRow[] }) =>
-      attritionChartSpec({ data, darkMode: darkMode.value })
+      attritionChartSpec({ data, darkMode: darkMode.value }),
 );
 </script>

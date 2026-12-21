@@ -1,6 +1,6 @@
 <template>
   <Button
-    label="Generate"
+    :label="$t('strategus.characterization.generate')"
     :disabled="disabled"
     @click="$emit('click')"
     unstyled

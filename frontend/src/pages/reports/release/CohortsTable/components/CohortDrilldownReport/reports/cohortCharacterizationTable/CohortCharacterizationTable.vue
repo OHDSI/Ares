@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Cohort Characterization report">
+  <Panel :header="$t('reports.release.cohorts.characterization.title')">
     <div class="p-5">
       <DataTable
         :striped-rows="store.getters.getSettings.strippedRows"
@@ -8,7 +8,13 @@
         :value="props.data"
         v-model:filters="filters"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         filterDisplay="row"
         :globalFilterFields="[
@@ -32,7 +38,7 @@
                 unstyled
                 :value="filters.global.value"
                 @update:model-value="debouncedSearch($event, 'global')"
-                placeholder="Search in Table"
+                :placeholder="$t('common.searchInTable')"
               />
             </InputGroup>
             <ColumnSelector
@@ -50,7 +56,7 @@
           :show-filter-menu="false"
           :show-clear-button="false"
           field="concept_id"
-          header="Concept ID"
+          :header="$t('common.conceptId')"
           :hidden="!selectedHeaders.includes('concept_id')"
         >
           <template #filter="{}">
@@ -58,7 +64,7 @@
               class="rounded-r-lg"
               :value="filters.concept_id.value"
               @update:model-value="debouncedSearch($event, 'concept_id')"
-              placeholder="Search concepts"
+              :placeholder="$t('reports.release.cohorts.searchConcepts')"
             />
           </template>
         </Column>
@@ -68,7 +74,7 @@
           :show-filter-menu="false"
           :show-clear-button="false"
           field="covariate_name"
-          header="Covariate Name"
+          :header="$t('reports.release.cohorts.characterization.covariateName')"
           :hidden="!selectedHeaders.includes('covariate_name')"
         >
           <template #filter="{}">
@@ -76,7 +82,9 @@
               class="rounded-r-lg"
               :value="filters.covariate_name.value"
               @update:model-value="debouncedSearch($event, 'covariate_name')"
-              placeholder="Search covariates"
+              :placeholder="
+                $t('reports.release.cohorts.characterization.searchCovariates')
+              "
             />
           </template>
         </Column>
@@ -85,7 +93,7 @@
           :show-filter-menu="false"
           :show-clear-button="false"
           field="analysis_name"
-          header="Analysis Name"
+          :header="$t('reports.release.cohorts.characterization.analysisName')"
           :hidden="!selectedHeaders.includes('analysis_name')"
         >
           <template #filter="{ filterModel, filterCallback }">
@@ -96,7 +104,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="analysis_options"
-              placeholder="Filter values"
+              :placeholder="$t('reports.release.cohorts.filterValues')"
               class="p-column-filter w-full"
               style="min-width: 12rem"
             ></MultiSelect>
@@ -107,7 +115,7 @@
           :show-filter-menu="false"
           :show-clear-button="false"
           field="domain_id"
-          header="Domain Name"
+          :header="$t('reports.release.cohorts.characterization.domainName')"
           :hidden="!selectedHeaders.includes('domain_id')"
         >
           <template #filter="{ filterModel, filterCallback }">
@@ -118,7 +126,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="domain_options"
-              placeholder="Filter values"
+              :placeholder="$t('reports.release.cohorts.filterValues')"
               class="p-column-filter w-full"
               style="min-width: 12rem"
             ></MultiSelect>
@@ -129,7 +137,9 @@
           :show-filter-menu="false"
           :show-clear-button="false"
           field="temporal_choice"
-          header="Temporal Choices"
+          :header="
+            $t('reports.release.cohorts.characterization.temporalChoices')
+          "
           :hidden="!selectedHeaders.includes('temporal_choice')"
         >
           <template #filter="{ filterModel, filterCallback }">
@@ -140,7 +150,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="temporal_choice_options"
-              placeholder="Filter values"
+              :placeholder="$t('reports.release.cohorts.filterValues')"
               class="p-column-filter w-full"
               style="min-width: 12rem"
             ></MultiSelect>
@@ -151,14 +161,14 @@
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           field="mean"
-          header="Mean"
+          :header="$t('common.mean')"
           :hidden="!selectedHeaders.includes('mean')"
         >
           <template #body="slotProps">
             {{
               slotProps.data.mean
                 ? `${(slotProps.data.mean * 100).toFixed(2)} %`
-                : "No data"
+                : $t("reports.release.shared.noData")
             }}
           </template>
         </Column>
@@ -167,7 +177,7 @@
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           field="sd"
-          header="Sd"
+          :header="$t('reports.release.cohorts.sd')"
           :hidden="!selectedHeaders.includes('sd')"
         >
           <template #body="slotProps">
@@ -180,6 +190,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import Panel from "primevue/panel";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
@@ -196,6 +207,7 @@ import ColumnSelector from "@/shared/ui/columnSelector";
 import { UPDATE_COLUMN_SELECTION } from "@/widgets/settings/model/store/actions.type";
 import { getValuesArray } from "@/shared/lib/utils";
 
+const { t } = useI18n();
 const filters = ref({
   global: { value: null, matchMode: FilterMatchMode.CONTAINS },
   domain_id: { value: null, matchMode: FilterMatchMode.IN },
@@ -213,49 +225,49 @@ interface Props {
 
 const headers = ref({
   domain_id: {
-    label: "Domain",
+    label: t("common.domain"),
     sortable: true,
     key: "domain_id",
     align: "start",
     show: true,
   },
   covariate_name: {
-    label: "Covariate Name",
+    label: t("reports.release.cohorts.characterization.covariateName"),
     sortable: true,
     key: "covariate_name",
     align: "start",
     show: true,
   },
   analysis_name: {
-    label: "Analysis Name",
+    label: t("reports.release.cohorts.characterization.analysisName"),
     sortable: true,
     key: "analysis_name",
     align: "end",
     show: false,
   },
   temporal_choice: {
-    label: "Temporal Choices",
+    label: t("reports.release.cohorts.characterization.temporalChoices"),
     sortable: true,
     key: "temporal_choice",
     align: "end",
     show: true,
   },
   concept_id: {
-    label: "Concept ID",
+    label: t("common.conceptId"),
     sortable: true,
     key: "concept_id",
     align: "end",
     show: true,
   },
   mean: {
-    label: "Mean",
+    label: t("common.mean"),
     sortable: true,
     key: "mean",
     align: "end",
     show: true,
   },
   sd: {
-    label: "Sd",
+    label: t("reports.release.cohorts.sd"),
     sortable: true,
     key: "sd",
     align: "end",

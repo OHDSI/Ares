@@ -16,25 +16,27 @@
     <Column field="parentName" sortable :showFilterMenu="false">
       <template #header>
         <div class="col-header-with-filter">
-          <span>Name</span>
+          <span>{{ $t("strategus.characterization.columns.name") }}</span>
           <FilterInput
             :filterObj="tableFilters.parentName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
       <template #body="{ data }">
         <span>{{ data.parentName }}</span>
-        <span v-if="isUnavailable(data)" class="no-data-tag">no data</span>
+        <span v-if="isUnavailable(data)" class="no-data-tag">{{
+          $t("strategus.characterization.outcomeSelector.noData")
+        }}</span>
       </template>
     </Column>
     <Column field="cohortName" sortable :showFilterMenu="false">
       <template #header>
         <div class="col-header-with-filter">
-          <span>Subset</span>
+          <span>{{ $t("strategus.characterization.columns.subset") }}</span>
           <FilterInput
             :filterObj="tableFilters.cohortName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -47,10 +49,10 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Cohort ID</span>
+          <span>{{ $t("common.cohortId") }}</span>
           <FilterInput
             :filterObj="tableFilters.cohortId"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>

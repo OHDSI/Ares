@@ -1,8 +1,8 @@
 <template>
-  <Panel header="Domain Records per Person">
+  <Panel :header="$t('reports.release.domainDensity.recordsPerPersonTitle')">
     <template #icons>
       <ChartHeader
-        title="Domain Records per Person"
+        :title="$t('reports.release.domainDensity.recordsPerPersonTitle')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -25,18 +25,25 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Date" field="date"> </Column>
-          <Column sortable header="Domain" field="domain"> </Column>
+          <Column sortable :header="$t('common.date')" field="date"> </Column>
+          <Column sortable :header="$t('common.domain')" field="domain">
+          </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Records"
+            :header="$t('common.records')"
             field="records"
           >
             <template #body="slotProps">
@@ -44,7 +51,7 @@
                 {{
                   slotProps.data.records
                     ? formatComma(slotProps.data.records)
-                    : "No data"
+                    : $t("reports.release.shared.noData")
                 }}
               </div>
             </template>
@@ -58,7 +65,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

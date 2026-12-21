@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { sortByRange } from "@/shared/lib/utils";
 import { parseYearMonth } from "@/shared/lib/formatters";
 import { CONCEPT, DOMAIN_SUMMARY } from "@/shared/config/files";
@@ -51,7 +52,9 @@ export default function concept(data) {
   }
 
   if (seasonalityScore) {
-    seasonalityComment = "Seasonality score of " + seasonalityScore + ".";
+    seasonalityComment = t("explorer.seasonalityComment", {
+      score: seasonalityScore,
+    });
   }
 
   const domainSummary: DomainSummary = data[DOMAIN_SUMMARY];
@@ -64,7 +67,7 @@ export default function concept(data) {
       conceptData.PREVALENCE_BY_GENDER_AGE_YEAR,
       "ascending",
       "TRELLIS_NAME",
-      "trellisOrder"
+      "trellisOrder",
     );
   }
 
@@ -74,7 +77,7 @@ export default function concept(data) {
   ) {
     conceptData.PREVALENCE_BY_MONTH.forEach((v, i) => {
       conceptData.PREVALENCE_BY_MONTH[i].date = parseYearMonth(
-        v.X_CALENDAR_MONTH.toString()
+        v.X_CALENDAR_MONTH.toString(),
       );
     });
   }
@@ -85,7 +88,7 @@ export default function concept(data) {
       ? conceptData.MEASUREMENT_VALUE_DISTRIBUTION.map((value) => ({
           ...value,
           UNIT_COUNT: conceptData.RECORDS_BY_UNIT.filter(
-            (val) => val.CONCEPT_NAME === value.CATEGORY
+            (val) => val.CONCEPT_NAME === value.CATEGORY,
           )[0].COUNT_VALUE,
         }))
       : null;

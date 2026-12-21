@@ -1,3 +1,5 @@
+// First: chooses the language before any component or report config loads.
+import { i18n, primeVueLocale } from "@/shared/i18n";
 import App from "./app/App.vue";
 import CollapseTransition from "@/shared/ui/collapseTransition/CollapseTransition.vue";
 import { createApp } from "vue";
@@ -51,7 +53,8 @@ environment.load().then(() => {
       .directive("tooltip", Tooltip)
       .use(store)
       .use(router)
-      .use(PrimeVue, { pt: tailwindTheme })
+      .use(i18n)
+      .use(PrimeVue, { pt: tailwindTheme, locale: primeVueLocale() })
       .use(ConfirmationService)
       .use(ToastService)
       .mount("#app");

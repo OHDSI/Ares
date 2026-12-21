@@ -11,17 +11,23 @@
         :rows="20"
         :rowsPerPageOptions="[10, 20, 50]"
         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         scrollable
         scrollHeight="flex"
       >
         <Column sortable field="cohortName" :showFilterMenu="false">
           <template #header>
             <div class="col-header-with-filter">
-              <span>Cohort</span>
+              <span>{{ $t("strategus.shared.cohort") }}</span>
               <FilterInput
                 :filterObj="tableFilters.cohortName"
-                placeholder="Search..."
+                :placeholder="$t('common.search')"
               />
             </div>
           </template>
@@ -29,10 +35,10 @@
         <Column sortable field="databaseName" :showFilterMenu="false">
           <template #header>
             <div class="col-header-with-filter">
-              <span>Database</span>
+              <span>{{ $t("common.database") }}</span>
               <FilterInput
                 :filterObj="tableFilters.databaseName"
-                placeholder="Search..."
+                :placeholder="$t('common.search')"
               />
             </div>
           </template>
@@ -45,10 +51,10 @@
         >
           <template #header>
             <div class="col-header-with-filter">
-              <span>Cohort ID</span>
+              <span>{{ $t("common.cohortId") }}</span>
               <FilterInput
                 :filterObj="tableFilters.cohortId"
-                placeholder="Search..."
+                :placeholder="$t('common.search')"
               />
             </div>
           </template>
@@ -61,13 +67,15 @@
         >
           <template #header>
             <div class="col-header-with-filter">
-              <span>Generated?</span>
+              <span>{{
+                $t("strategus.cohortGenerator.cohortGeneration.generated")
+              }}</span>
               <Dropdown
                 v-model="dropdownFilters.generated"
                 :options="generatedOptions"
                 optionLabel="label"
                 optionValue="value"
-                placeholder="All"
+                :placeholder="$t('common.all')"
                 showClear
                 class="filter-dropdown"
                 @click.stop
@@ -88,10 +96,12 @@
         <Column sortable field="startTime" :showFilterMenu="false">
           <template #header>
             <div class="col-header-with-filter">
-              <span>Start</span>
+              <span>{{
+                $t("strategus.cohortGenerator.cohortGeneration.start")
+              }}</span>
               <FilterInput
                 :filterObj="tableFilters.startTime"
-                placeholder="Search..."
+                :placeholder="$t('common.search')"
               />
             </div>
           </template>
@@ -102,10 +112,12 @@
         <Column sortable field="endTime" :showFilterMenu="false">
           <template #header>
             <div class="col-header-with-filter">
-              <span>End</span>
+              <span>{{
+                $t("strategus.cohortGenerator.cohortGeneration.end")
+              }}</span>
               <FilterInput
                 :filterObj="tableFilters.endTime"
-                placeholder="Search..."
+                :placeholder="$t('common.search')"
               />
             </div>
           </template>
@@ -116,7 +128,9 @@
         <Column sortable field="duration" :showFilterMenu="false">
           <template #header>
             <div class="col-header-with-filter">
-              <span>Duration</span>
+              <span>{{
+                $t("strategus.cohortGenerator.cohortGeneration.duration")
+              }}</span>
               <FilterInput :filterObj="tableFilters.duration" type="numeric" />
             </div>
           </template>
@@ -132,6 +146,7 @@
 
 <script setup lang="ts">
 import { ref, watch, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
 import Dropdown from "primevue/dropdown";
@@ -143,6 +158,7 @@ import { formatDateTime, formatDurationSec } from "@/shared/lib/formatters";
 import { useCohortUrl } from "@/shared/lib/composables/useCohortUrl";
 import ResultsLoader from "@/pages/strategus/characterization/shared/resultsLoader";
 
+const { t } = useI18n();
 const store = useStore();
 const loaderState = ref("idle");
 const showTable = ref(false);
@@ -150,8 +166,8 @@ const rows = ref<any[]>([]);
 const tableRef = ref(null);
 
 const generatedOptions = [
-  { label: "Yes", value: true },
-  { label: "No", value: false },
+  { label: t("common.yes"), value: true },
+  { label: t("common.no"), value: false },
 ];
 
 const tableFilters = ref({

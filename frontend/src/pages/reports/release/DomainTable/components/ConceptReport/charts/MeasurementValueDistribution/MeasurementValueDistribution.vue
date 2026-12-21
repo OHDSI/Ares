@@ -1,6 +1,6 @@
 <template>
   <Panel
-    header="Measurement Value Distributions By Unit"
+    :header="$t('reports.release.domainTable.measurementValueDistributions')"
     v-if="store.getters.getData.conceptData.MEASUREMENT_VALUE_DISTRIBUTION"
   >
     <template #icons>
@@ -11,7 +11,7 @@
       class="mr-13 w-full"
       :options="getMeasurementUnits"
       multiple
-      placeholder="Filter units"
+      :placeholder="$t('reports.release.domainTable.filterUnits')"
       display="chip"
     ></MultiSelect>
 
@@ -27,23 +27,35 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="store.getters.getData.measurementTable"
           :rows="10"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <template #empty> No concepts found </template>
-          <Column sortable header="Unit Type" field="CATEGORY"></Column>
+          <template #empty>
+            {{ $t("reports.release.domainTable.noConceptsFound") }}
+          </template>
           <Column
             sortable
-            header="Unit Concept ID"
+            :header="$t('reports.release.domainTable.unitType')"
+            field="CATEGORY"
+          ></Column>
+          <Column
+            sortable
+            :header="$t('reports.release.domainTable.unitConceptId')"
             field="UNIT_CONCEPT_ID"
           ></Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="MIN_VALUE"
+            :header="$t('common.columnNames.MIN_VALUE')"
             field="MIN_VALUE"
           >
             <template #body="slotProps">
@@ -59,7 +71,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="P10_VALUE"
+            :header="$t('common.columnNames.P10_VALUE')"
             field="P10_VALUE"
           >
             <template #body="slotProps">
@@ -75,7 +87,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="P25_VALUE"
+            :header="$t('common.columnNames.P25_VALUE')"
             field="P25_VALUE"
           >
             <template #body="slotProps">
@@ -91,7 +103,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="MEDIAN_VALUE"
+            :header="$t('common.columnNames.MEDIAN_VALUE')"
             field="MEDIAN_VALUE"
           >
             <template #body="slotProps">
@@ -107,7 +119,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="P75_VALUE"
+            :header="$t('common.columnNames.P75_VALUE')"
             field="P75_VALUE"
           >
             <template #body="slotProps">
@@ -123,7 +135,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="P90_VALUE"
+            :header="$t('common.columnNames.P90_VALUE')"
             field="P90_VALUE"
           >
             <template #body="slotProps">
@@ -139,7 +151,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="MAX_VALUE"
+            :header="$t('common.columnNames.MAX_VALUE')"
             field="MAX_VALUE"
           >
             <template #body="slotProps">
@@ -155,7 +167,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Count value"
+            :header="$t('reports.release.domainTable.countValue')"
             field="UNIT_COUNT"
           >
             <template #body="slotProps">
@@ -176,19 +188,20 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiCheckNetwork"
-          tooltip="Check measurement value distributions across the network"
+          :tooltip="
+            $t('reports.release.domainTable.checkMeasurementAcrossNetwork')
+          "
           @iconClicked="router.push(getNetworkConceptRoute())"
         />
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Learn how
-                  to interpret this plot."
+          :tooltip="$t('reports.release.domainTable.learnToInterpretPlot')"
           @iconClicked="openNewTab(links.getAresDocsLink())"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

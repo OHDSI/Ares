@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 
 export default function getEChartsComparisonDeathRecordProportionByMonth({
@@ -37,7 +38,7 @@ export default function getEChartsComparisonDeathRecordProportionByMonth({
       formatter: (params) => {
         const date = new Date(params[0].value[0]);
         return (
-          `Date: ${date.toISOString().slice(0, 7)}<br/>` +
+          `${t("reports.network.tooltip.dateValue", { value: date.toISOString().slice(0, 7) })}<br/>` +
           params
             .map((p) => `${p.marker}${p.seriesName}: ${p.value[1]}`)
             .join("<br/>")
@@ -59,7 +60,7 @@ export default function getEChartsComparisonDeathRecordProportionByMonth({
     },
     yAxis: {
       type: "value",
-      name: "Record Proportion per 1000",
+      name: t("reports.network.common.recordProportionPer1000"),
       nameLocation: "middle",
       nameGap: 50,
       min: zeroBaseline ? 0 : "dataMin",

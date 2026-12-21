@@ -1,6 +1,6 @@
 <template>
   <div v-if="!store.getters.getErrors" class="flex flex-col gap-10">
-    <PageHeader title="Domain Table" />
+    <PageHeader :title="$t('reports.release.domainTable.title')" />
     <div class="flex flex-col gap-5">
       <MainTable @openDrilldown="openDrilldownView" />
       <DomainMetadataTable :data="store.getters.getData.metadataData" />
@@ -10,7 +10,7 @@
       <div class="card flex justify-content-center">
         <Sidebar
           @hide="closeDrillDown"
-          header="Concept Report"
+          :header="$t('reports.release.domainTable.conceptReport')"
           :pt="{
             header: [
               'flex',
@@ -32,7 +32,7 @@
               <div class="flex justify-center items-center h-full" v-else>
                 <!--              <AnimatedLogo />-->
                 <BlackHoleLoader
-                  text="Fetching..."
+                  :text="$t('common.fetching')"
                   size="lg"
                   :state="drilldownLoaderState"
                 />
@@ -78,7 +78,7 @@ const conceptData = ref(null);
 const drilldownLoaderState = ref("idle");
 
 const drillDownViewOption = computed(
-  () => store.getters.getSettings.drillDownViewOptions
+  () => store.getters.getSettings.drillDownViewOptions,
 );
 
 async function loadDrilldown(concept) {
@@ -150,7 +150,9 @@ async function openDrilldownView(concept) {
   transition: opacity 0.12s ease;
 }
 .concept-fade-enter-active {
-  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s cubic-bezier(0.2, 0, 0, 1);
 }
 .concept-fade-enter-from,
 .concept-fade-leave-to {

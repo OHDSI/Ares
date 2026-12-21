@@ -1,8 +1,11 @@
 <template>
-  <Panel header="Population by Year of Birth" :loading="!store.getters.getData">
+  <Panel
+    :header="$t('reports.release.person.populationByYearOfBirth')"
+    :loading="!store.getters.getData"
+  >
     <template #icons>
       <ChartHeader
-        title="Population by Year of Birth"
+        :title="$t('reports.release.person.populationByYearOfBirth')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -25,17 +28,28 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Year of Birth" field="YEAR"> </Column>
+          <Column
+            sortable
+            :header="$t('reports.release.person.yearOfBirth')"
+            field="YEAR"
+          >
+          </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="# of People"
+            :header="$t('reports.release.person.numOfPeople')"
             field="COUNT_PERSON"
           >
             <template #body="slotProps">
@@ -43,7 +57,7 @@
                 {{
                   slotProps.data.COUNT_PERSON
                     ? formatComma(slotProps.data.COUNT_PERSON)
-                    : "No data"
+                    : $t("reports.release.person.noData")
                 }}
               </div>
             </template>
@@ -57,7 +71,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

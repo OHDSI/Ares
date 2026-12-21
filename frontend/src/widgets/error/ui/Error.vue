@@ -9,7 +9,7 @@
           :path="mdiAlertCircleOutline"
         ></svg-icon>
         <div class="flex flex-col gap-2">
-          <h3 class="text-xl">Something went wrong</h3>
+          <h3 class="text-xl">{{ $t("errors.somethingWentWrong") }}</h3>
           <div class="flex flex-col gap-5">
             <div>
               <span class="text-red-700">{{ errors[0].userMessage }}</span>
@@ -29,7 +29,7 @@
             },
           }"
         >
-          <AccordionTab header="See error details">
+          <AccordionTab :header="$t('errors.seeErrorDetails')">
             <p v-for="row in callStackRows" :key="row">{{ row }}</p>
           </AccordionTab>
         </Accordion>
@@ -44,7 +44,7 @@
           plain
         >
           <div class="flex flex-row gap-2 items-center">
-            <span>Submit the issue on</span>
+            <span>{{ $t("errors.submitIssueOn") }}</span>
             <span>
               <svg-icon size="40" type="mdi" :path="mdiGithub"></svg-icon
             ></span>
@@ -59,7 +59,7 @@
         <div class="flex flex-row items-center gap-3">
           <svg-icon size="45" type="mdi" :path="mdiCloudAlert"></svg-icon>
           <div class="flex flex-col gap-2">
-            <h3 class="text-xl">Something went wrong</h3>
+            <h3 class="text-xl">{{ $t("errors.somethingWentWrong") }}</h3>
             <ul class="flex flex-col gap-1">
               <li v-for="(error, index) in errors" :key="index">
                 <span class="text-red-700">{{ error.userMessage }}</span>
@@ -77,18 +77,20 @@
             },
           }"
         >
-          <AccordionTab header="See technical details">
+          <AccordionTab :header="$t('errors.seeTechnicalDetails')">
             <div v-if="errorDetails.technicalMessage.errorDetails[0].url">
               <div
                 v-for="detail in errorDetails.technicalMessage.errorDetails"
                 :key="detail.url"
               >
-                <span>Path: </span><span>{{ detail.url }}</span
-                >, <span>Error code: </span> <span>{{ detail.errorCode }}</span>
+                <span>{{ $t("errors.details.path") }}</span
+                ><span>{{ detail.url }}</span
+                >, <span>{{ $t("errors.details.errorCode") }}</span>
+                <span>{{ detail.errorCode }}</span>
               </div>
             </div>
             <div v-if="errorDetails.technicalMessage.message">
-              <span>Message: </span>
+              <span>{{ $t("errors.details.message") }}</span>
               <span>{{ errorDetails.technicalMessage.message }}</span>
             </div>
           </AccordionTab>
@@ -150,7 +152,7 @@ function redirectToGithub() {
   window
     .open(
       links.getNewIssueLink(titleText, encodeURIComponent(bodyText)),
-      "_blank"
+      "_blank",
     )
     .focus();
 }

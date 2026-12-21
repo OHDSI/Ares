@@ -1,40 +1,48 @@
 <template>
   <div class="plot-filters">
     <div>
-      <label class="field-label">Databases</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.databases")
+      }}</label>
       <MultiSelect
         v-model="plotDatabases"
         :options="uniqueDatabases"
-        placeholder="All databases"
+        :placeholder="$t('strategus.characterization.allDatabases')"
         filter
         display="chip"
         class="w-full"
       />
     </div>
     <div>
-      <label class="field-label">Timespan</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.tte.timespan")
+      }}</label>
       <MultiSelect
         v-model="plotTimeScales"
         :options="uniqueTimeScales"
-        placeholder="All"
+        :placeholder="$t('common.all')"
         class="w-full"
       />
     </div>
     <div>
-      <label class="field-label">Outcome type</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.tte.outcomeType")
+      }}</label>
       <MultiSelect
         v-model="plotOutcomeTypes"
         :options="uniqueOutcomeTypes"
-        placeholder="All"
+        :placeholder="$t('common.all')"
         class="w-full"
       />
     </div>
     <div>
-      <label class="field-label">Timing</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.timing")
+      }}</label>
       <MultiSelect
         v-model="plotTargetOutcomeTypes"
         :options="uniqueTargetOutcomeTypes"
-        placeholder="All"
+        :placeholder="$t('common.all')"
         class="w-full"
       />
     </div>
@@ -84,7 +92,7 @@ function writeTteUrl() {
 
 watch(
   [plotDatabases, plotTimeScales, plotOutcomeTypes, plotTargetOutcomeTypes],
-  writeTteUrl
+  writeTteUrl,
 );
 
 const uniqueDatabases = computed(() => [
@@ -111,12 +119,12 @@ const filteredPlotData = computed(() => {
         plotOutcomeTypes.value.includes(r.outcomeType)) &&
       (plotTargetOutcomeTypes.value.length === 0 ||
         plotTargetOutcomeTypes.value.includes(r.targetOutcomeType)) &&
-      r.numEvents > 0
+      r.numEvents > 0,
   );
 });
 
 const tteChartHeightComputed = computed(() =>
-  tteChartHeight(filteredPlotData.value)
+  tteChartHeight(filteredPlotData.value),
 );
 
 watch(
@@ -129,7 +137,7 @@ watch(
       const restoreMulti = (
         urlVals: string[] | null,
         opts: string[],
-        setter: (v: string[]) => void
+        setter: (v: string[]) => void,
       ) => {
         if (urlVals?.length) {
           const valid = urlVals.filter((v) => opts.includes(v));
@@ -141,22 +149,22 @@ watch(
       restoreMulti(
         url.tteDbs,
         uniqueDatabases.value,
-        (v) => (plotDatabases.value = v)
+        (v) => (plotDatabases.value = v),
       );
       restoreMulti(
         url.tteTs,
         uniqueTimeScales.value,
-        (v) => (plotTimeScales.value = v)
+        (v) => (plotTimeScales.value = v),
       );
       restoreMulti(
         url.tteOt,
         uniqueOutcomeTypes.value,
-        (v) => (plotOutcomeTypes.value = v)
+        (v) => (plotOutcomeTypes.value = v),
       );
       restoreMulti(
         url.tteTot,
         uniqueTargetOutcomeTypes.value,
-        (v) => (plotTargetOutcomeTypes.value = v)
+        (v) => (plotTargetOutcomeTypes.value = v),
       );
       return;
     }
@@ -165,7 +173,7 @@ watch(
     plotOutcomeTypes.value = [...uniqueOutcomeTypes.value];
     plotTargetOutcomeTypes.value = [...uniqueTargetOutcomeTypes.value];
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 onMounted(async () => {

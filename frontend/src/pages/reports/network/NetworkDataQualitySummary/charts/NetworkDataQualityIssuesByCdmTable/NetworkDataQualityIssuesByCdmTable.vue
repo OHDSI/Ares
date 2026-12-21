@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Network Data Quality Issues by CDM Table">
+  <Panel :header="$t('reports.network.dataQuality.issuesByCdmTable')">
     <Echarts
       id="viz-table"
       :data="data"

@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { formatComma, kmbFormatter } from "@/shared/lib/formatters";
 
 export default function getEChartsComparisonBirthYear({
@@ -30,7 +31,7 @@ export default function getEChartsComparisonBirthYear({
       formatter: (params) => {
         const year = new Date(params[0].value[0]).getFullYear();
         return (
-          `Year: ${year}<br/>` +
+          `${t("reports.network.tooltip.yearValue", { value: year })}<br/>` +
           params
             .map(
               (p) => `${p.marker}${p.seriesName}: ${formatComma(p.value[1])}`,
@@ -49,7 +50,7 @@ export default function getEChartsComparisonBirthYear({
     },
     xAxis: {
       type: "time",
-      name: "Year of Birth",
+      name: t("reports.network.comparison.yearOfBirth"),
       nameLocation: "middle",
       nameGap: 25,
       boundaryGap: false,
@@ -57,7 +58,7 @@ export default function getEChartsComparisonBirthYear({
     },
     yAxis: {
       type: "value",
-      name: "# of People",
+      name: t("reports.network.comparison.numberOfPeople"),
       nameLocation: "middle",
       nameGap: 50,
       min: zeroBaseline ? 0 : undefined,

@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export function getEChartsConditionsByTypeFacet({ data = [] }) {
   const groupedBySource = data.reduce((acc, d) => {
     const source = d.SOURCE;
@@ -60,7 +61,7 @@ export function getEChartsConditionsByTypeFacet({ data = [] }) {
       axisLabel: {
         formatter: (v) => `${(v * 100).toFixed(0)}%`,
       },
-      name: "% of Records",
+      name: t("reports.network.common.percentOfRecords"),
       nameLocation: "middle",
       gridIndex: idx,
     });
@@ -76,11 +77,18 @@ export function getEChartsConditionsByTypeFacet({ data = [] }) {
     tooltip: {
       trigger: "item",
       formatter: ({ data }) =>
-        `Source: ${data.SOURCE}<br/>Condition Type: ${
-          data.CONCEPT_NAME
-        }<br/>Number of Records: ${data.COUNT_VALUE}<br/>% of Records: ${(
-          data.PERCENT * 100
-        ).toFixed(2)}%`,
+        [
+          t("reports.network.tooltip.sourceValue", { value: data.SOURCE }),
+          t("reports.network.tooltip.conditionTypeValue", {
+            value: data.CONCEPT_NAME,
+          }),
+          t("reports.network.tooltip.numberOfRecordsValue", {
+            value: data.COUNT_VALUE,
+          }),
+          t("reports.network.tooltip.percentOfRecordsValue", {
+            value: (data.PERCENT * 100).toFixed(2),
+          }),
+        ].join("<br/>"),
     },
     legend: {
       orient: "horizontal",

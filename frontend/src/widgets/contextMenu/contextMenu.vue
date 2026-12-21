@@ -27,9 +27,13 @@
         }}</span>
         <p class="mb-0">{{ message.message }}</p>
         <div class="flex items-center gap-2 mt-4">
-          <Button label="Yes" @click="acceptCallback" class="w-[8rem]"></Button>
           <Button
-            label="Cancel"
+            :label="$t('common.yes')"
+            @click="acceptCallback"
+            class="w-[8rem]"
+          ></Button>
+          <Button
+            :label="$t('widgets.confirm.cancel')"
             outlined
             @click="rejectCallback"
             class="w-[8rem]"
@@ -42,6 +46,7 @@
 <script setup lang="ts">
 import { computed, watch, ref, Ref } from "vue";
 import { useStore } from "vuex";
+import { useI18n } from "vue-i18n";
 import Button from "primevue/button";
 
 import ConfirmDialog from "primevue/confirmdialog";
@@ -49,11 +54,12 @@ import ConfirmDialog from "primevue/confirmdialog";
 import { useConfirm } from "primevue/useconfirm";
 
 const confirm = useConfirm();
+const { t } = useI18n();
 
 const showTemplate = (item) => {
   confirm.require({
     group: props.chartId,
-    header: "Confirmation",
+    header: t("widgets.confirm.confirmation"),
     message: item.message,
     icon: "pi pi-exclamation-circle",
     acceptIcon: "pi pi-check",

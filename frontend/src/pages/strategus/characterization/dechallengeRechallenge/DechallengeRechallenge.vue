@@ -1,7 +1,9 @@
 <template>
   <div class="dechal-rechal">
     <div class="section">
-      <label class="field-label">Outcome</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.outcome")
+      }}</label>
       <OutcomeSelector
         v-model="selectedOutcome"
         :options="outcomeOptions"
@@ -21,16 +23,14 @@
       severity="warn"
       :closable="false"
     >
-      The target cohort does not have multiple records per person - rechallenge
-      attempts cannot be observed.
+      {{ $t("strategus.characterization.dechal.targetSingleRecordWarning") }}
     </Message>
     <Message
       v-if="showResults && outcomeWarning"
       severity="warn"
       :closable="false"
     >
-      The outcome cohort does not have multiple records per person - rechallenge
-      attempts cannot be observed.
+      {{ $t("strategus.characterization.dechal.outcomeSingleRecordWarning") }}
     </Message>
 
     <div
@@ -45,10 +45,12 @@
       ]"
     >
       <div v-if="isFullscreen" class="section-header">
-        <h3>Dechallenge / Rechallenge</h3>
+        <h3>
+          {{ $t("strategus.characterization.titles.dechallengeRechallenge") }}
+        </h3>
         <button
           class="fullscreen-btn"
-          title="Exit fullscreen (Esc)"
+          :title="$t('strategus.characterization.exitFullscreen')"
           @click="exitFullscreen"
         >
           <SvgIcon :path="mdiFullscreenExit" :size="18" />
@@ -64,7 +66,7 @@
     </div>
 
     <div v-else-if="!loading" class="section empty-state">
-      Select an outcome, then click Generate.
+      {{ $t("strategus.characterization.prompts.selectOutcome") }}
     </div>
 
     <ResultsLoader :loader-state="loaderState" />
@@ -126,21 +128,20 @@ watch(
   () => {
     showResults.value = false;
     tableData.value = [];
-  }
+  },
 );
 
 async function fetchDechalRechalData(targetId: number, outcomeId: number) {
   const res = await StrategusService.characterization.getDechallengeRechallenge(
     [targetId],
-    [outcomeId]
+    [outcomeId],
   );
   return res.data;
 }
 
 async function fetchIsUniquePeople(cohortId: number) {
-  const res = await StrategusService.characterization.getCohortUniquePeople(
-    cohortId
-  );
+  const res =
+    await StrategusService.characterization.getCohortUniquePeople(cohortId);
   return res.data;
 }
 
@@ -206,7 +207,7 @@ onMounted(async () => {
 
   if (url?.outcomeId && outcomeOptions.value.length) {
     const match = outcomeOptions.value.find(
-      (o) => o.cohortId === url.outcomeId
+      (o) => o.cohortId === url.outcomeId,
     );
     if (match) selectedOutcome.value = match;
   }

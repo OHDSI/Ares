@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsOptionAgeAtFirstObservation({
   zeroBaseline = false,
   data = [],
@@ -18,7 +19,9 @@ export default function getEChartsOptionAgeAtFirstObservation({
       },
       formatter: (params) => {
         const value = params[0]?.data?.PERCENT_VALUE;
-        return value != null ? `${(value * 100).toFixed(0)}%` : "N/A";
+        return value != null
+          ? `${(value * 100).toFixed(0)}%`
+          : t("common.notAvailable");
       },
     },
     grid: {
@@ -51,7 +54,7 @@ export default function getEChartsOptionAgeAtFirstObservation({
     ],
     xAxis: {
       type: "value",
-      name: "Age",
+      name: t("common.age"),
       nameLocation: "middle",
       nameGap: 30,
       nameTextStyle: { fontSize: 14 },
@@ -62,7 +65,7 @@ export default function getEChartsOptionAgeAtFirstObservation({
     },
     yAxis: {
       type: "value",
-      name: "% of People",
+      name: t("reports.release.observationPeriod.pctOfPeople"),
       nameLocation: "middle",
       nameRotate: 90,
       nameGap: 40,

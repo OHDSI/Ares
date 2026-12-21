@@ -1,7 +1,7 @@
 <template>
   <div class="cohort-generator">
     <div class="section-header">
-      <h3>Cohorts</h3>
+      <h3>{{ $t("common.cohorts") }}</h3>
     </div>
 
     <div class="pill-nav-row">
@@ -9,7 +9,7 @@
     </div>
 
     <Message v-if="error" severity="error" :closable="false" class="mt-3">
-      Unable to reach the backend. Check that the server is running.
+      {{ $t("strategus.shared.backendUnreachable") }}
     </Message>
 
     <Transition v-else name="tab-fade" mode="out-in">
@@ -31,6 +31,7 @@
 
 <script setup lang="ts">
 import { ref, watch, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import Message from "primevue/message";
 import PillNav from "@/shared/ui/pillNav";
 import CohortCounts from "./cohortCounts";
@@ -40,6 +41,7 @@ import ResultsLoader from "@/pages/strategus/characterization/shared/resultsLoad
 import { StrategusService } from "@/shared/api/aresApi/services/strategusService";
 import { useCohortUrl } from "@/shared/lib/composables/useCohortUrl";
 
+const { t } = useI18n();
 const { readUrl, updateUrl, clearGenerationParams } = useCohortUrl();
 
 const activeTab = ref(readUrl().cohortTab ?? 0);
@@ -49,9 +51,9 @@ watch(activeTab, (val, old) => {
   if (old === 1) clearGenerationParams();
 });
 const tabs = [
-  { key: "counts", label: "Cohort Counts" },
-  { key: "generation", label: "Cohort Generation" },
-  { key: "definition", label: "Cohort Definition" },
+  { key: "counts", label: t("strategus.cohortGenerator.tabs.counts") },
+  { key: "generation", label: t("strategus.cohortGenerator.tabs.generation") },
+  { key: "definition", label: t("strategus.cohortGenerator.tabs.definition") },
 ];
 
 const cohortList = ref<any[]>([]);

@@ -1,12 +1,22 @@
 <template>
-  <Panel header="Observation Periods per Person">
+  <Panel
+    :header="
+      $t('reports.release.observationPeriod.observationPeriodsPerPerson')
+    "
+  >
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       removable-sort
       size="small"
       :value="store.getters.getData.personPeriods"
       paginator
-      currentPageReportTemplate="{first} to {last} of {totalRecords}"
+      :currentPageReportTemplate="
+        $t('common.pageReport', {
+          first: '{first}',
+          last: '{last}',
+          totalRecords: '{totalRecords}',
+        })
+      "
       paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
       :rows="5"
       :rowsPerPageOptions="[5, 10, 20, 50]"
@@ -14,14 +24,24 @@
       <Column
         sortable
         field="CONCEPT_NAME"
-        header="Number of Observation Periods"
+        :header="
+          $t('reports.release.observationPeriod.numberOfObservationPeriods')
+        "
       ></Column>
-      <Column sortable field="COUNT_VALUE" header="Number of People">
+      <Column
+        sortable
+        field="COUNT_VALUE"
+        :header="$t('common.numberOfPeople')"
+      >
         <template #body="slotProps">
           {{ formatComma(slotProps.data.COUNT_VALUE) }}
         </template>
       </Column>
-      <Column sortable field="PERCENT_PEOPLE" header="% of People">
+      <Column
+        sortable
+        field="PERCENT_PEOPLE"
+        :header="$t('reports.release.observationPeriod.pctOfPeople')"
+      >
         <template #body="slotProps">
           {{ slotProps.data.PERCENT_PEOPLE }}%
         </template>
@@ -33,13 +53,13 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(
                 store.getters.getQueryIndex.OBSERVATION_PERIOD
-                  .PERSON_PERIODS_DATA[0]
-              )
+                  .PERSON_PERIODS_DATA[0],
+              ),
             )
           "
         />

@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-5">
-    <Panel header="Network Unmapped Source Codes">
+    <Panel :header="$t('reports.network.unmapped.title')">
       <DataTable
         :striped-rows="store.getters.getSettings.strippedRows"
         removable-sort
@@ -8,7 +8,13 @@
         filterDisplay="row"
         :globalFilterFields="['CDM_TABLE_NAME', 'CDM_FIELD_NAME']"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         v-model:filters="newFilters"
         :value="data"
@@ -26,7 +32,7 @@
                 style="width: 45rem"
                 unstyled
                 v-model="newFilters['global'].value"
-                placeholder="Search in Table"
+                :placeholder="$t('common.searchInTable')"
               />
             </InputGroup>
           </div>
@@ -38,7 +44,7 @@
           sortable
           field="CDM_FIELD_NAME"
           filter-field="CDM_FIELD_NAME"
-          header="CDM Field"
+          :header="$t('reports.network.unmapped.cdmField')"
         >
           <template #body="{ data }">
             {{ data.CDM_FIELD_NAME }}
@@ -49,7 +55,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="cdmFieldOptions"
-              placeholder="Select CDM Field"
+              :placeholder="$t('reports.network.unmapped.selectCdmField')"
               class="p-column-filter w-full"
             >
               <template #option="slotProps">
@@ -65,7 +71,7 @@
           sortable
           field="CDM_TABLE_NAME"
           filter-field="CDM_TABLE_NAME"
-          header="CDM Table"
+          :header="$t('reports.network.unmapped.cdmTable')"
         >
           <template #body="{ data }">
             {{ data.CDM_TABLE_NAME }}
@@ -76,7 +82,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="cdmTableOptions"
-              placeholder="Select CDM Table"
+              :placeholder="$t('reports.network.unmapped.selectCdmTable')"
               class="p-column-filter w-full"
             >
               <template #option="slotProps">
@@ -85,13 +91,22 @@
             </MultiSelect>
           </template>
         </Column>
-        <Column sortable header="Source Value" field="SOURCE_VALUE"> </Column>
+        <Column
+          sortable
+          :header="$t('reports.network.unmapped.sourceValue')"
+          field="SOURCE_VALUE"
+        >
+        </Column>
 
-        <Column sortable header="Data Sources" field="DATA_SOURCES"></Column>
+        <Column
+          sortable
+          :header="$t('common.dataSources')"
+          field="DATA_SOURCES"
+        ></Column>
         <Column
           :pt="{ headerContent: 'justify-end' }"
           sortable
-          header="# Data Sources"
+          :header="$t('reports.network.unmapped.numberOfDataSources')"
           field="DATA_SOURCE_COUNT"
         >
           <template #body="slotProps">
@@ -103,7 +118,7 @@
         <Column
           :pt="{ headerContent: 'justify-end' }"
           sortable
-          header="# Records"
+          :header="$t('reports.network.unmapped.numberOfRecords')"
           field="RECORD_COUNT"
         >
           <template #body="slotProps">
@@ -112,7 +127,7 @@
                 {{
                   slotProps.data.RECORD_COUNT
                     ? formatComma(slotProps.data.RECORD_COUNT)
-                    : "No data"
+                    : $t("reports.network.common.noData")
                 }}</span
               >
             </div>
@@ -121,7 +136,7 @@
       </DataTable>
     </Panel>
 
-    <Panel header="Pivot Table">
+    <Panel :header="$t('reports.network.unmapped.pivotTable')">
       <Pivot
         :data="store.getters.getData.domainTable"
         :attributes="[

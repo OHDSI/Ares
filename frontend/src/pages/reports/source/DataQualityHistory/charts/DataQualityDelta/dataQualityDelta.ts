@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 
 export default function getEChartsDataQualityDelta({
@@ -7,9 +8,16 @@ export default function getEChartsDataQualityDelta({
   const releases = data.map((d) => d.release);
 
   const variables = ["NEW", "EXISTING", "RESOLVED", "STABLE"];
+  // Displayed names; the variables stay the data keys.
+  const labels = {
+    NEW: t("reports.source.dataQualityDelta.seriesNew"),
+    EXISTING: t("reports.source.dataQualityDelta.seriesExisting"),
+    RESOLVED: t("reports.source.dataQualityDelta.seriesResolved"),
+    STABLE: t("reports.source.dataQualityDelta.seriesStable"),
+  };
 
   const series = variables.map((variable) => ({
-    name: variable,
+    name: labels[variable],
     type: "line",
     data: data.map((d) => +d[variable] || 0),
     showSymbol: true,
@@ -23,7 +31,7 @@ export default function getEChartsDataQualityDelta({
       axisPointer: { type: "line" },
     },
     legend: {
-      data: variables,
+      data: variables.map((variable) => labels[variable]),
       orient: "horizontal",
       selectedMode: "multiple",
       type: "scroll",
@@ -37,7 +45,7 @@ export default function getEChartsDataQualityDelta({
     },
     xAxis: {
       type: "category",
-      name: "Release Name",
+      name: t("reports.source.dataQualityDelta.releaseName"),
       data: releases,
       nameLocation: "middle",
       nameGap: 30,
@@ -46,7 +54,7 @@ export default function getEChartsDataQualityDelta({
     },
     yAxis: {
       type: "value",
-      name: "Count",
+      name: t("common.count"),
       nameLocation: "middle",
       nameRotate: 90,
       nameGap: 55,

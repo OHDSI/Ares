@@ -1,5 +1,9 @@
 <template>
-  <Panel header="Record Count Proportion By Age, Sex, Year">
+  <Panel
+    :header="
+      $t('reports.release.domainTable.recordCountProportionByAgeSexYear')
+    "
+  >
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -17,20 +21,33 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Sex" field="SERIES_NAME"> </Column>
-          <Column sortable header="Age Decile" field="TRELLIS_NAME"> </Column>
-          <Column sortable header="Year" field="X_CALENDAR_YEAR"> </Column>
+          <Column sortable :header="$t('common.sex')" field="SERIES_NAME">
+          </Column>
+          <Column
+            sortable
+            :header="$t('reports.release.domainTable.ageDecile')"
+            field="TRELLIS_NAME"
+          >
+          </Column>
+          <Column sortable :header="$t('common.year')" field="X_CALENDAR_YEAR">
+          </Column>
           <Column
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Record Proportion per 1000"
+            :header="$t('reports.release.domainTable.recordProportionPer1000')"
             field="Y_PREVALENCE_1000PP"
           >
           </Column>
@@ -42,12 +59,12 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Proportion of people with at least one record per 1000 people."
+          :tooltip="$t('reports.release.domainTable.rpp1000Help')"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

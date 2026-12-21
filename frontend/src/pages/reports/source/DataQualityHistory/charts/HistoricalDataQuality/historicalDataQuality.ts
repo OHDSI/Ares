@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsDataQualityResults({
   zeroBaseline = false,
   data = [],
@@ -23,7 +24,7 @@ export default function getEChartsDataQualityResults({
     },
     xAxis: {
       type: "time",
-      name: "CDM Release Date",
+      name: t("reports.source.shared.cdmReleaseDate"),
       nameLocation: "middle",
       nameGap: 30,
 
@@ -41,7 +42,7 @@ export default function getEChartsDataQualityResults({
     },
     yAxis: {
       type: "value",
-      name: "Checks Failed",
+      name: t("reports.source.shared.checksFailed"),
       nameLocation: "middle",
       nameRotate: 90,
       nameGap: 45,
@@ -58,7 +59,7 @@ export default function getEChartsDataQualityResults({
     },
     series: [
       {
-        name: "Checks Failed",
+        name: t("reports.source.shared.checksFailed"),
         type: "line",
         data: seriesData,
         showSymbol: false,

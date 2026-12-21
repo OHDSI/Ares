@@ -4,21 +4,21 @@
       v-if="filterObj"
       v-model="localMode"
       class="fi-mode"
-      title="Match mode"
+      :title="$t('strategus.characterization.filterInput.matchMode')"
       @change="onModeChange"
     >
       <option
         v-for="m in modes"
         :key="m.value"
         :value="m.value"
-        :title="m.label"
+        :title="$t(m.label)"
       >
         {{ m.symbol }}
       </option>
     </select>
     <InputText
       v-model="localValue"
-      :placeholder="placeholder"
+      :placeholder="placeholder ?? $t('common.filter')"
       size="small"
       :style="inputStyle"
       class="fi-input"
@@ -44,32 +44,80 @@ const props = withDefaults(
   }>(),
   {
     filterObj: null,
-    placeholder: "Filter...",
+    placeholder: undefined,
     inputStyle: undefined,
     type: "text",
-  }
+  },
 );
 
 const TEXT_MODES = [
-  { value: "contains", symbol: "~", label: "Contains" },
-  { value: "notContains", symbol: "!~", label: "Not contains" },
-  { value: "startsWith", symbol: "^", label: "Starts with" },
-  { value: "endsWith", symbol: "$", label: "Ends with" },
-  { value: "equals", symbol: "=", label: "Equals" },
-  { value: "notEquals", symbol: "≠", label: "Not equals" },
+  {
+    value: "contains",
+    symbol: "~",
+    label: "strategus.characterization.filterInput.contains",
+  },
+  {
+    value: "notContains",
+    symbol: "!~",
+    label: "strategus.characterization.filterInput.notContains",
+  },
+  {
+    value: "startsWith",
+    symbol: "^",
+    label: "strategus.characterization.filterInput.startsWith",
+  },
+  {
+    value: "endsWith",
+    symbol: "$",
+    label: "strategus.characterization.filterInput.endsWith",
+  },
+  {
+    value: "equals",
+    symbol: "=",
+    label: "strategus.characterization.filterInput.equals",
+  },
+  {
+    value: "notEquals",
+    symbol: "≠",
+    label: "strategus.characterization.filterInput.notEquals",
+  },
 ];
 
 const NUMERIC_MODES = [
-  { value: "equals", symbol: "=", label: "Equals" },
-  { value: "notEquals", symbol: "≠", label: "Not equals" },
-  { value: "lt", symbol: "<", label: "Less than" },
-  { value: "lte", symbol: "≤", label: "Less or equal" },
-  { value: "gt", symbol: ">", label: "Greater than" },
-  { value: "gte", symbol: "≥", label: "Greater or equal" },
+  {
+    value: "equals",
+    symbol: "=",
+    label: "strategus.characterization.filterInput.equals",
+  },
+  {
+    value: "notEquals",
+    symbol: "≠",
+    label: "strategus.characterization.filterInput.notEquals",
+  },
+  {
+    value: "lt",
+    symbol: "<",
+    label: "strategus.characterization.filterInput.lessThan",
+  },
+  {
+    value: "lte",
+    symbol: "≤",
+    label: "strategus.characterization.filterInput.lessOrEqual",
+  },
+  {
+    value: "gt",
+    symbol: ">",
+    label: "strategus.characterization.filterInput.greaterThan",
+  },
+  {
+    value: "gte",
+    symbol: "≥",
+    label: "strategus.characterization.filterInput.greaterOrEqual",
+  },
 ];
 
 const modes = computed(() =>
-  props.type === "numeric" ? NUMERIC_MODES : TEXT_MODES
+  props.type === "numeric" ? NUMERIC_MODES : TEXT_MODES,
 );
 
 function resolvedMode(): string {
@@ -85,7 +133,7 @@ watch(
   () => props.filterObj?.value,
   (v) => {
     if (!v) localValue.value = "";
-  }
+  },
 );
 
 watch(
@@ -94,7 +142,7 @@ watch(
     if (v && modes.value.find((m) => m.value === v)) {
       localMode.value = v;
     }
-  }
+  },
 );
 
 watch(localValue, (v) => {

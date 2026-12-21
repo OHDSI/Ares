@@ -1,5 +1,8 @@
 <template>
-  <Panel header="Cost Domains" :loading="!store.getters.getData">
+  <Panel
+    :header="$t('reports.release.cost.domainsTitle')"
+    :loading="!store.getters.getData"
+  >
     <template #icons>
       <Dropdown
         option-label="label"
@@ -21,26 +24,34 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Date" field="MONTH_YEAR"> </Column>
+          <Column sortable :header="$t('common.date')" field="MONTH_YEAR">
+          </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="# of People"
+            :header="$t('reports.release.shared.numberOfPeople')"
             field="TOTAL_COST"
           >
             <template #body="slotProps">
               <div class="flex justify-end">
-                $
                 {{
-                  slotProps.data.TOTAL_COST
-                    ? formatComma(slotProps.data.TOTAL_COST)
-                    : "No data"
+                  $t("reports.release.cost.amount", {
+                    value: slotProps.data.TOTAL_COST
+                      ? formatComma(slotProps.data.TOTAL_COST)
+                      : $t("reports.release.shared.noData"),
+                  })
                 }}
               </div>
             </template>
@@ -53,7 +64,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(
@@ -68,6 +79,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { links } from "@/shared/config/links";
 import { useStore } from "vuex";
 import Panel from "primevue/panel";
@@ -84,6 +96,7 @@ import Dropdown from "primevue/dropdown";
 import { formatComma } from "@/shared/lib/formatters";
 import { openNewTab } from "@/shared/lib/utils";
 
+const { t } = useI18n();
 const store = useStore();
 
 const reportId = "viz-costdomains";
@@ -92,14 +105,14 @@ const selectedMetric = ref(null);
 
 const items = [
   {
-    label: "Total Cost",
+    label: t("reports.release.cost.totalCost"),
     value: "TOTAL_COST",
   },
   {
-    label: "Total Paid",
+    label: t("reports.release.cost.totalPaid"),
     value: "TOTAL_PAID",
   },
-  { label: "Total Charge", value: "TOTAL_CHARGE" },
+  { label: t("reports.release.cost.totalCharge"), value: "TOTAL_CHARGE" },
 ];
 
 const showTable = ref(false);

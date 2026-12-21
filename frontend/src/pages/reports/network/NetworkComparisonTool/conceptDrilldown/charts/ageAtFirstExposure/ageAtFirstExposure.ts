@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsOptionAgeAtFirstExposureFaceted({
   zeroBaseline = false,
   data = [],
@@ -74,7 +75,7 @@ export default function getEChartsOptionAgeAtFirstExposureFaceted({
     );
 
     series.push({
-      name: "Age at Diagnosis",
+      name: t("reports.network.drilldown.ageAtDiagnosis"),
       type: "boxplot",
       data: boxData,
       xAxisIndex: gridIndex,
@@ -84,13 +85,13 @@ export default function getEChartsOptionAgeAtFirstExposureFaceted({
           const d = groupData[param.dataIndex];
           return [
             `<strong>${d.CATEGORY}</strong>`,
-            `Min: ${d.MIN_VALUE}`,
-            `P10: ${d.P10_VALUE}`,
-            `P25: ${d.P25_VALUE}`,
-            `Median: ${d.MEDIAN_VALUE}`,
-            `P75: ${d.P75_VALUE}`,
-            `P90: ${d.P90_VALUE}`,
-            `Max: ${d.MAX_VALUE}`,
+            t("reports.network.tooltip.minValue", { value: d.MIN_VALUE }),
+            t("reports.network.tooltip.p10Value", { value: d.P10_VALUE }),
+            t("reports.network.tooltip.p25Value", { value: d.P25_VALUE }),
+            t("reports.network.tooltip.medianValue", { value: d.MEDIAN_VALUE }),
+            t("reports.network.tooltip.p75Value", { value: d.P75_VALUE }),
+            t("reports.network.tooltip.p90Value", { value: d.P90_VALUE }),
+            t("reports.network.tooltip.maxValue", { value: d.MAX_VALUE }),
           ].join("<br/>");
         },
       },

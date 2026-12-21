@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Temporal Characterization">
+  <Panel :header="$t('reports.release.temporal.title')">
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       size="small"
@@ -12,7 +12,13 @@
       ]"
       removable-sort
       paginator
-      currentPageReportTemplate="{first} to {last} of {totalRecords}"
+      :currentPageReportTemplate="
+        $t('common.pageReport', {
+          first: '{first}',
+          last: '{last}',
+          totalRecords: '{totalRecords}',
+        })
+      "
       paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
       v-model:filters="newFilters"
       :value="filteredChecks"
@@ -30,20 +36,25 @@
               style="width: 45rem"
               unstyled
               v-model="newFilters['global'].value"
-              placeholder="Search in Table"
+              :placeholder="$t('common.searchInTable')"
             />
           </InputGroup>
         </div>
       </template>
-      <Column sortable header="Table" field="CDM_TABLE_NAME"> </Column>
-      <Column sortable header="Concept Id" field="CONCEPT_ID">
+      <Column sortable :header="$t('common.table')" field="CDM_TABLE_NAME">
+      </Column>
+      <Column
+        sortable
+        :header="$t('reports.release.temporal.conceptId')"
+        field="CONCEPT_ID"
+      >
         <template #body="slotProps">
           <router-link :to="getReportRoute(slotProps.data)">{{
             slotProps.data.CONCEPT_ID
           }}</router-link>
         </template>
       </Column>
-      <Column sortable header="Concept Name" field="CONCEPT_NAME">
+      <Column sortable :header="$t('common.conceptName')" field="CONCEPT_NAME">
         <template #body="slotProps">
           <router-link :to="getReportRoute(slotProps.data)">{{
             slotProps.data.CONCEPT_NAME
@@ -51,12 +62,16 @@
         </template>
       </Column>
 
-      <Column sortable header="Is Stationary" field="IS_STATIONARY"></Column>
+      <Column
+        sortable
+        :header="$t('reports.release.temporal.isStationary')"
+        field="IS_STATIONARY"
+      ></Column>
       <Column
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
         sortable
-        header="Seasonality Score"
+        :header="$t('reports.release.temporal.seasonalityScore')"
         field="SEASONALITY_SCORE"
       ></Column>
     </DataTable>
@@ -68,12 +83,12 @@
             store.getters.getQueryIndex.TEMPORAL_CHARACTERIZATION
           "
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(
-                store.getters.getQueryIndex.TEMPORAL_CHARACTERIZATION[0]
-              )
+                store.getters.getQueryIndex.TEMPORAL_CHARACTERIZATION[0],
+              ),
             )
           "
         />

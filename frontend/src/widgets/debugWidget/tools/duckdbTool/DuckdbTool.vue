@@ -4,7 +4,7 @@
       <button
         class="panel-back-btn"
         @click.stop="$emit('back')"
-        title="Back to Dev Tools"
+        :title="$t('widgets.devTools.backToDevTools')"
       >
         <i class="pi pi-angle-left" />
       </button>
@@ -19,7 +19,7 @@
             class="panel-title-dot"
             :class="duckdbLiveQueries.length ? 'dot-active' : 'dot-idle'"
           />
-          Live
+          {{ $t("widgets.devTools.live") }}
           <span v-if="duckdbLiveQueries.length" class="tab-count">
             {{ duckdbLiveQueries.length }}
           </span>
@@ -29,7 +29,7 @@
           :class="{ 'panel-tab--active': duckdbActiveTab === 'history' }"
           @click.stop="duckdbActiveTab = 'history'"
         >
-          History
+          {{ $t("widgets.devTools.history") }}
           <span
             v-if="duckdbHistoryEntries.length"
             class="tab-count tab-count--dim"
@@ -45,18 +45,22 @@
             class="panel-btn"
             :class="{ 'is-paused': duckdbPaused }"
             @click.stop="duckdbPaused = !duckdbPaused"
-            title="Pause polling"
+            :title="$t('widgets.devTools.pausePolling')"
           >
             <i :class="duckdbPaused ? 'pi pi-play' : 'pi pi-pause'" />
           </button>
         </template>
-        <button class="panel-btn" @click.stop="clearDuckdbPanel" title="Clear">
+        <button
+          class="panel-btn"
+          @click.stop="clearDuckdbPanel"
+          :title="$t('widgets.devTools.clear')"
+        >
           <i class="pi pi-trash" />
         </button>
         <button
           class="panel-btn panel-btn--close"
           @click.stop="$emit('close')"
-          title="Close"
+          :title="$t('common.close')"
         >
           <i class="pi pi-times" />
         </button>
@@ -66,13 +70,15 @@
     <div v-if="duckdbActiveTab === 'live'" class="panel-body">
       <div v-if="!duckdbLiveQueries.length" class="panel-empty">
         <i class="pi pi-database panel-empty-icon" />
-        <span>No active queries</span>
+        <span>{{ $t("widgets.devTools.noActiveQueries") }}</span>
       </div>
       <div v-else class="query-list">
         <div v-for="(q, i) in duckdbLiveQueries" :key="i" class="query-item">
           <div class="query-meta">
             <span class="meta-time">{{ formatLogTime(q.startedAt) }}</span>
-            <span class="duck-badge duck-badge--run">running</span>
+            <span class="duck-badge duck-badge--run">{{
+              $t("widgets.devTools.duckdb.running")
+            }}</span>
           </div>
           <pre class="query-sql query-sql--pre duck-live-sql">{{
             formatSql(q.sql)
@@ -84,7 +90,7 @@
     <div v-else-if="duckdbActiveTab === 'history'" class="panel-body">
       <div v-if="!duckdbHistoryEntries.length" class="panel-empty">
         <i class="pi pi-clock panel-empty-icon" />
-        <span>No queries yet</span>
+        <span>{{ $t("widgets.devTools.duckdb.noQueries") }}</span>
       </div>
       <div v-else class="query-list">
         <div
@@ -104,7 +110,9 @@
             <span v-if="entry.context" class="meta-context">{{
               entry.context
             }}</span>
-            <span v-if="entry.error" class="meta-error-badge">error</span>
+            <span v-if="entry.error" class="meta-error-badge">{{
+              $t("widgets.devTools.error")
+            }}</span>
           </div>
           <div v-if="entry.error" class="query-error-msg">
             {{ entry.error }}
@@ -118,18 +126,29 @@
       <template v-if="duckdbActiveTab === 'live'">
         <span class="footer-info">
           {{
-            `polling every ${intervalSec}s${
-              duckdbLastUpdated ? ` · updated ${duckdbLastUpdated}` : ""
-            }${duckdbPaused ? " · paused" : ""}`
+            [
+              $t("widgets.devTools.pollingEvery", { seconds: intervalSec }),
+              duckdbLastUpdated &&
+                $t("widgets.devTools.updatedAt", { time: duckdbLastUpdated }),
+              duckdbPaused && $t("widgets.devTools.paused"),
+            ]
+              .filter(Boolean)
+              .join(" · ")
           }}
         </span>
       </template>
       <template v-else>
         <span class="footer-info">
           {{
-            `${duckdbHistoryEntries.length} queries${
-              duckdbLastUpdated ? ` · updated ${duckdbLastUpdated}` : ""
-            }`
+            [
+              $t("widgets.devTools.duckdb.queries", {
+                count: duckdbHistoryEntries.length,
+              }),
+              duckdbLastUpdated &&
+                $t("widgets.devTools.updatedAt", { time: duckdbLastUpdated }),
+            ]
+              .filter(Boolean)
+              .join(" · ")
           }}
         </span>
       </template>

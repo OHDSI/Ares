@@ -8,6 +8,7 @@ import LocalStorageService from "@/shared/api/localStorageService";
 import cookiesService from "@/shared/api/cookiesService";
 import localStorageService from "@/shared/api/localStorageService";
 import { EDIT_USER } from "@/widgets/settings/model/store/actions.type";
+import { t, formatLocale } from "@/shared/i18n";
 
 const tokenKey = "bearerToken";
 
@@ -57,8 +58,10 @@ const actions = {
       return dispatch(GET_USER);
     } catch (error) {
       dispatch(ADD_ALERT, {
-        message: "Could not authenticate",
-        status: error.message ? error.message : "No additional data",
+        message: t("errors.auth.couldNotAuthenticate"),
+        status: error.message
+          ? error.message
+          : t("errors.auth.noAdditionalData"),
       });
     }
   },
@@ -72,12 +75,12 @@ const actions = {
     }
 
     const userData = await authService.user.get(
-      LocalStorageService.get(tokenKey)
+      LocalStorageService.get(tokenKey),
     );
     const user = await userData.data;
     user.exp = new Date(
-      getExpiryDate(LocalStorageService.get(tokenKey)) * 1000
-    ).toLocaleString();
+      getExpiryDate(LocalStorageService.get(tokenKey)) * 1000,
+    ).toLocaleString(formatLocale);
     commit(SET_AUTHENTICATED, true);
     dispatch(EDIT_USER, user);
     const checkAuthStatus = setInterval(() => {
@@ -86,7 +89,7 @@ const actions = {
         !localStorageService.get(tokenKey)
       ) {
         dispatch(LOG_OUT, {
-          message: "The session has expired. Please log in again",
+          message: t("errors.auth.sessionExpired"),
         });
         clearInterval(checkAuthStatus);
       }
@@ -107,7 +110,7 @@ const actions = {
       dispatch(ADD_ALERT, {
         message: payload?.message
           ? payload.message
-          : "You have been logged out",
+          : t("errors.auth.loggedOut"),
         status: "",
       });
     }

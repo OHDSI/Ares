@@ -16,7 +16,9 @@
       @clear-filters="clearFilters"
     >
       <div class="smd-threshold">
-        <span class="smd-label">|SMD| ≥</span>
+        <span class="smd-label">{{
+          $t("strategus.characterization.riskFactors.absSmdAtLeast")
+        }}</span>
         <div class="smd-filter">
           <Slider
             v-model="absSmdMin"
@@ -38,7 +40,13 @@
       :rows="25"
       :rowsPerPageOptions="[10, 25, 50, 100]"
       paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
-      currentPageReportTemplate="{first}–{last} of {totalRecords}"
+      :currentPageReportTemplate="
+        $t('strategus.characterization.pageReport', {
+          first: '{first}',
+          last: '{last}',
+          totalRecords: '{totalRecords}',
+        })
+      "
       sortMode="multiple"
       removableSort
       :striped-rows="store.getters.getSettings.strippedRows"
@@ -56,11 +64,13 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Covariate</span>
+                <span>{{
+                  $t("strategus.characterization.columns.covariate")
+                }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.covariateName"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -74,12 +84,12 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Domain</span>
+                <span>{{ $t("common.domain") }}</span>
                 <Dropdown
                   v-if="showFilters"
                   v-model="dropdownFilters.domain"
                   :options="domainOptions"
-                  placeholder="All"
+                  :placeholder="$t('common.all')"
                   showClear
                   class="filter-dropdown"
                 />
@@ -95,11 +105,11 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Concept</span>
+                <span>{{ $t("common.concept") }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.concept"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -113,12 +123,14 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Time Window</span>
+                <span>{{
+                  $t("strategus.characterization.columns.timeWindow")
+                }}</span>
                 <Dropdown
                   v-if="showFilters"
                   v-model="dropdownFilters.timeWindow"
                   :options="timeWindowOptions"
-                  placeholder="All"
+                  :placeholder="$t('common.all')"
                   showClear
                   class="filter-dropdown"
                 />
@@ -134,11 +146,15 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Window Days</span>
+                <span>{{
+                  $t("strategus.characterization.columns.windowDays")
+                }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.windowDays"
-                  placeholder="e.g. -365 to -1"
+                  :placeholder="
+                    $t('strategus.characterization.windowDaysPlaceholder')
+                  "
                   type="numeric"
                 />
               </div>
@@ -153,12 +169,14 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Sub-type</span>
+                <span>{{
+                  $t("strategus.characterization.columns.subType")
+                }}</span>
                 <Dropdown
                   v-if="showFilters"
                   v-model="dropdownFilters.subType"
                   :options="subTypeOptions"
-                  placeholder="All"
+                  :placeholder="$t('common.all')"
                   showClear
                   class="filter-dropdown"
                 />
@@ -174,11 +192,13 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Detail</span>
+                <span>{{
+                  $t("strategus.characterization.columns.detail")
+                }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.detail"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -186,9 +206,16 @@
           <Column
             v-for="ref in rfRef"
             :key="'chdr-' + ref.id"
-            :header="`${ref.databaseName} (Cases: ${formatCensored(
-              ref.caseN
-            )} · Target: ${formatCensored(ref.targetN)})`"
+            :header="
+              $t(
+                'strategus.characterization.riskFactors.continuousGroupHeader',
+                {
+                  name: ref.databaseName,
+                  cases: formatCensored(ref.caseN),
+                  target: formatCensored(ref.targetN),
+                },
+              )
+            "
             :hidden="dbGroupHidden"
             :colspan="dbColspan"
             :pt="headerPt(ref.id)"
@@ -197,20 +224,20 @@
         <Row>
           <template v-for="ref in rfRef" :key="'csub2-' + ref.id">
             <Column
-              header="Case"
+              :header="$t('strategus.characterization.riskFactors.case')"
               :hidden="caseGroupHidden"
               :colspan="caseGroupColspan"
               :pt="headerPt(ref.id)"
             />
             <Column
-              header="Target"
+              :header="$t('strategus.characterization.columns.target')"
               :hidden="targetGroupHidden"
               :colspan="targetGroupColspan"
               :pt="headerPt(ref.id)"
             />
             <Column
               :hidden="!selectedColumns.includes('SMD')"
-              header="SMD"
+              :header="$t('strategus.characterization.columns.smd')"
               :pt="{
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
@@ -221,7 +248,7 @@
             />
             <Column
               :hidden="!selectedColumns.includes('absSMD')"
-              header="|SMD|"
+              :header="$t('strategus.characterization.columns.absSmd')"
               :pt="{
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
@@ -240,7 +267,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Count"
+              :header="$t('common.count')"
               :sortField="'caseCountValue_' + ref.id"
               sortable
             />
@@ -250,7 +277,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Mean"
+              :header="$t('common.mean')"
               :sortField="'caseAverageValue_' + ref.id"
               sortable
             />
@@ -260,7 +287,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="StDev"
+              :header="$t('common.stdev')"
               :sortField="'caseStandardDeviation_' + ref.id"
               sortable
             />
@@ -270,7 +297,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Median"
+              :header="$t('common.median')"
               :sortField="'caseMedianValue_' + ref.id"
               sortable
             />
@@ -280,7 +307,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Min"
+              :header="$t('common.min')"
               :sortField="'caseMinValue_' + ref.id"
               sortable
             />
@@ -290,7 +317,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Max"
+              :header="$t('common.max')"
               :sortField="'caseMaxValue_' + ref.id"
               sortable
             />
@@ -300,7 +327,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Count"
+              :header="$t('common.count')"
               :sortField="'targetCountValue_' + ref.id"
               sortable
             />
@@ -310,7 +337,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Mean"
+              :header="$t('common.mean')"
               :sortField="'targetAverageValue_' + ref.id"
               sortable
             />
@@ -320,7 +347,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="StDev"
+              :header="$t('common.stdev')"
               :sortField="'targetStandardDeviation_' + ref.id"
               sortable
             />
@@ -330,7 +357,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Median"
+              :header="$t('common.median')"
               :sortField="'targetMedianValue_' + ref.id"
               sortable
             />
@@ -340,7 +367,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Min"
+              :header="$t('common.min')"
               :sortField="'targetMinValue_' + ref.id"
               sortable
             />
@@ -350,7 +377,7 @@
                 ...subPt(ref.id),
                 headerContent: 'justify-end',
               }"
-              header="Max"
+              :header="$t('common.max')"
               :sortField="'targetMaxValue_' + ref.id"
               sortable
             />
@@ -516,7 +543,7 @@
           <InputText
             v-model="filterModel.value"
             @input="filterCallback()"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
             size="small"
           />
         </template>
@@ -568,7 +595,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -587,7 +614,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -606,7 +633,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -625,7 +652,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -644,7 +671,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -663,7 +690,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -683,7 +710,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -702,7 +729,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -721,7 +748,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -740,7 +767,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -759,7 +786,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -778,7 +805,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -797,7 +824,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -816,7 +843,7 @@
             ><InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
           /></template>
         </Column>
@@ -826,6 +853,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ref, computed, watch, onMounted, nextTick } from "vue";
 import { useStore } from "vuex";
 import { FilterMatchMode } from "primevue/api";
@@ -848,6 +876,8 @@ import {
   useDynamicColumnKeys,
   COVARIATE_FILTER_KEYS,
 } from "../../shared/useDynamicColumnKeys";
+
+const { t } = useI18n();
 
 const props = defineProps<{
   data: any[];
@@ -876,27 +906,72 @@ const STORAGE_KEY = "char:riskFactors:continuous";
 const urlState = useTableUrlState(STORAGE_KEY);
 
 const rfColumnOptions = [
-  { label: "Covariate", key: "covariateName" },
-  { label: "Domain", key: "domain" },
-  { label: "Concept", key: "concept" },
-  { label: "Time Window", key: "timeWindow" },
-  { label: "Window Days", key: "windowDays" },
-  { label: "Sub-type", key: "subType" },
-  { label: "Detail", key: "detail" },
-  { label: "Case Count", key: "caseCount" },
-  { label: "Case Mean", key: "caseMean" },
-  { label: "Case StDev", key: "caseStdev" },
-  { label: "Case Median", key: "caseMedian" },
-  { label: "Case Min", key: "caseMin" },
-  { label: "Case Max", key: "caseMax" },
-  { label: "Target Count", key: "targetCount" },
-  { label: "Target Mean", key: "targetMean" },
-  { label: "Target StDev", key: "targetStdev" },
-  { label: "Target Median", key: "targetMedian" },
-  { label: "Target Min", key: "targetMin" },
-  { label: "Target Max", key: "targetMax" },
-  { label: "SMD", key: "SMD" },
-  { label: "|SMD|", key: "absSMD" },
+  {
+    label: t("strategus.characterization.columns.covariate"),
+    key: "covariateName",
+  },
+  { label: t("common.domain"), key: "domain" },
+  { label: t("common.concept"), key: "concept" },
+  {
+    label: t("strategus.characterization.columns.timeWindow"),
+    key: "timeWindow",
+  },
+  {
+    label: t("strategus.characterization.columns.windowDays"),
+    key: "windowDays",
+  },
+  { label: t("strategus.characterization.columns.subType"), key: "subType" },
+  { label: t("strategus.characterization.columns.detail"), key: "detail" },
+  {
+    label: t("strategus.characterization.riskFactors.caseCount"),
+    key: "caseCount",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.caseMean"),
+    key: "caseMean",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.caseStdev"),
+    key: "caseStdev",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.caseMedian"),
+    key: "caseMedian",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.caseMin"),
+    key: "caseMin",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.caseMax"),
+    key: "caseMax",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.targetCount"),
+    key: "targetCount",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.targetMean"),
+    key: "targetMean",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.targetStdev"),
+    key: "targetStdev",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.targetMedian"),
+    key: "targetMedian",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.targetMin"),
+    key: "targetMin",
+  },
+  {
+    label: t("strategus.characterization.riskFactors.targetMax"),
+    key: "targetMax",
+  },
+  { label: t("strategus.characterization.columns.smd"), key: "SMD" },
+  { label: t("strategus.characterization.columns.absSmd"), key: "absSMD" },
 ];
 
 const RF_DEFAULT = [
@@ -915,8 +990,8 @@ const selectedColumns = ref<string[]>(
   _urlCols?.length
     ? _urlCols
     : store.getters.getSettings.columnSelection?.[STORAGE_KEY]?.length
-    ? store.getters.getSettings.columnSelection[STORAGE_KEY]
-    : RF_DEFAULT
+      ? store.getters.getSettings.columnSelection[STORAGE_KEY]
+      : RF_DEFAULT,
 );
 
 let _tableReady = false;
@@ -959,13 +1034,13 @@ const domainOptions = computed(
   () =>
     [
       ...new Set(props.data.map((r: any) => r.domain).filter(Boolean)),
-    ].sort() as string[]
+    ].sort() as string[],
 );
 const subTypeOptions = computed(
   () =>
     [
       ...new Set(props.data.map((r: any) => r.subType).filter(Boolean)),
-    ].sort() as string[]
+    ].sort() as string[],
 );
 
 const { keyMap, searchSuggestions } = useDynamicColumnKeys(() => props.rfRef, {
@@ -1009,11 +1084,11 @@ const {
   tableFilters,
   search,
   keyMap,
-  tableRef
+  tableRef,
 );
 
 const hasActiveFilters = computed(
-  () => _hasBaseFilters.value || absSmdMin.value > 0
+  () => _hasBaseFilters.value || absSmdMin.value > 0,
 );
 function clearFilters() {
   _clearBaseFilters();
@@ -1101,13 +1176,13 @@ watch(
     absSmdMin.value = 0;
     applyNow();
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const filteredRows = computed(() => {
   if (absSmdMin.value <= 0) return _rows.value;
   return _rows.value.filter((r: any) =>
-    props.rfRef.some((ref) => (r[`absSMD_${ref.id}`] ?? 0) >= absSmdMin.value)
+    props.rfRef.some((ref) => (r[`absSMD_${ref.id}`] ?? 0) >= absSmdMin.value),
   );
 });
 
@@ -1141,16 +1216,16 @@ const targetKeys = [
 ];
 
 const caseGroupColspan = computed(
-  () => caseKeys.filter((k) => selectedColumns.value.includes(k)).length || 1
+  () => caseKeys.filter((k) => selectedColumns.value.includes(k)).length || 1,
 );
 const caseGroupHidden = computed(
-  () => !caseKeys.some((k) => selectedColumns.value.includes(k))
+  () => !caseKeys.some((k) => selectedColumns.value.includes(k)),
 );
 const targetGroupColspan = computed(
-  () => targetKeys.filter((k) => selectedColumns.value.includes(k)).length || 1
+  () => targetKeys.filter((k) => selectedColumns.value.includes(k)).length || 1,
 );
 const targetGroupHidden = computed(
-  () => !targetKeys.some((k) => selectedColumns.value.includes(k))
+  () => !targetKeys.some((k) => selectedColumns.value.includes(k)),
 );
 const dbColspan = computed(() => {
   const c = caseKeys.filter((k) => selectedColumns.value.includes(k)).length;

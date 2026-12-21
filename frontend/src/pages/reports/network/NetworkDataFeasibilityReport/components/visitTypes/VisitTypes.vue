@@ -1,5 +1,8 @@
 <template>
-  <Panel toggleable header="Visit Type Requirements">
+  <Panel
+    toggleable
+    :header="$t('reports.network.feasibility.visitTypes.title')"
+  >
     <div class="flex flex-row gap-10">
       <DataTable
         :striped-rows="store.getters.getSettings.strippedRows"
@@ -17,13 +20,20 @@
           <InputText
             class="w-full"
             v-model="visitTypesFilter['global'].value"
-            placeholder="Filter Visit Types"
+            :placeholder="
+              $t('reports.network.feasibility.visitTypes.filterVisitTypes')
+            "
           ></InputText
         ></template>
         <Column selectionMode="multiple" headerStyle="width: 3rem"></Column>
 
-        <Column header="Concept ID" field="concept_id"></Column>
-        <Column sortable header="Concept Name" field="concept_name"> </Column>
+        <Column :header="$t('common.conceptId')" field="concept_id"></Column>
+        <Column
+          sortable
+          :header="$t('common.conceptName')"
+          field="concept_name"
+        >
+        </Column>
       </DataTable>
       <DataTable
         :striped-rows="store.getters.getSettings.strippedRows"
@@ -39,11 +49,15 @@
           <InputText
             class="w-full"
             v-model="sourcesFilter['global'].value"
-            placeholder="Filter Data Sources"
+            :placeholder="$t('reports.network.feasibility.filterDataSources')"
           ></InputText
         ></template>
-        <Column header="Data Source" field="cdm_name"></Column>
-        <Column sortable header="%" field="percentage">
+        <Column :header="$t('common.dataSource')" field="cdm_name"></Column>
+        <Column
+          sortable
+          :header="$t('reports.network.feasibility.percent')"
+          field="percentage"
+        >
           <template #body="slotProps">
             {{
               slotProps.data.percentage
@@ -56,9 +70,7 @@
     </div>
     <Divider />
     <Message :closable="false" severity="info">
-      The table on the left lists all visit types found across available data
-      sources. The table on the right lists all matching data sources displaying
-      the lowest % of all chosen visit types.
+      {{ $t("reports.network.feasibility.visitTypes.info") }}
     </Message>
   </Panel>
 </template>
@@ -95,7 +107,7 @@ const sourcesFilter = ref({
 const getVisitTypes = computed(function () {
   const data = props.data.reduce(
     (prev, current) => [...prev, ...current.data],
-    []
+    [],
   );
   return [
     ...new Set(
@@ -103,8 +115,8 @@ const getVisitTypes = computed(function () {
         JSON.stringify({
           concept_id: object.CONCEPT_ID,
           concept_name: object.CONCEPT_NAME,
-        })
-      )
+        }),
+      ),
     ),
   ].map((string) => JSON.parse(string));
 });

@@ -2,9 +2,13 @@
   <div class="flex flex-row items-center justify-between">
     <div>
       <p class="text-base font-medium leading-none">
-        {{ darkMode ? "Dark mode" : "Light mode" }}
+        {{
+          darkMode
+            ? $t("settings.darkMode.dark")
+            : $t("settings.darkMode.light")
+        }}
       </p>
-      <p class="setting-desc">Select the color mode</p>
+      <p class="setting-desc">{{ $t("settings.darkMode.description") }}</p>
     </div>
     <InputSwitch v-model="darkMode" />
   </div>

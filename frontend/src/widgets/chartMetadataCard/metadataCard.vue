@@ -3,7 +3,7 @@
     <div class="note-title-row">
       <InputText
         class="note-title-input"
-        placeholder="Title"
+        :placeholder="$t('widgets.selectionEdit.title')"
         v-model="currentCard.title"
         @update:modelValue="editCard()"
         unstyled
@@ -19,7 +19,9 @@
       @update:modelValue="editCard()"
     />
     <div class="note-edit-footer">
-      <button class="delete-btn" @click="showTemplate()">Delete</button>
+      <button class="delete-btn" @click="showTemplate()">
+        {{ $t("widgets.notes.delete") }}
+      </button>
     </div>
   </div>
   <ConfirmDialog :group="'templating' + props.note.id">
@@ -49,13 +51,13 @@
             style="color: var(--color-text-muted)"
             @click="rejectCallback"
           >
-            Cancel
+            {{ $t("widgets.confirm.cancel") }}
           </button>
           <button
             class="inline-flex items-center px-3 py-1.5 text-sm font-semibold rounded border border-red-300 dark:border-red-700 text-red-600 dark:text-red-400 bg-red-50/50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 hover:border-red-400 dark:hover:border-red-600 transition-colors duration-150 cursor-pointer"
             @click="acceptCallback"
           >
-            Delete
+            {{ $t("widgets.notes.delete") }}
           </button>
         </div>
       </div>
@@ -73,6 +75,7 @@ import InputText from "primevue/inputtext";
 import ConfirmDialog from "primevue/confirmdialog";
 import { useConfirm } from "primevue/useconfirm";
 import { useStore } from "vuex";
+import { useI18n } from "vue-i18n";
 
 const emit = defineEmits(["editCard", "deleteCard"]);
 
@@ -96,6 +99,7 @@ const props = defineProps<Props>();
 
 const store = useStore();
 const confirm = useConfirm();
+const { t } = useI18n();
 
 const lightTheme = EditorView.theme({
   "&": { background: "var(--color-bg-surface)", color: "var(--color-text)" },
@@ -124,8 +128,8 @@ onBeforeMount(() => {
 function showTemplate() {
   confirm.require({
     group: `templating${props.note.id}`,
-    header: "Confirmation",
-    message: "Are you sure you want to delete this note?",
+    header: t("widgets.confirm.confirmation"),
+    message: t("widgets.notes.deleteConfirm"),
     icon: "pi pi-exclamation-circle",
     acceptIcon: "pi pi-check",
     rejectIcon: "pi pi-times",

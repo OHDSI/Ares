@@ -1,11 +1,17 @@
 <template>
-  <Panel header="Cohort Diagnostics Performance">
+  <Panel :header="$t('reports.release.performance.cohortDiagnosticsTitle')">
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       size="small"
       :globalFilterFields="['task', 'cohortIds', 'parent']"
       paginator
-      currentPageReportTemplate="{first} to {last} of {totalRecords}"
+      :currentPageReportTemplate="
+        $t('common.pageReport', {
+          first: '{first}',
+          last: '{last}',
+          totalRecords: '{totalRecords}',
+        })
+      "
       paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
       v-model:filters="newFilters"
       :value="data"
@@ -23,19 +29,32 @@
               style="width: 45rem"
               unstyled
               v-model="newFilters['global'].value"
-              placeholder="Search in Table"
+              :placeholder="$t('common.searchInTable')"
             />
           </InputGroup>
         </div>
       </template>
-      <Column sortable header="Task Name" field="task"> </Column>
-      <Column sortable header="ID" field="cohortIds"></Column>
-      <Column sortable header="Parent" field="parent"></Column>
+      <Column
+        sortable
+        :header="$t('reports.release.performance.taskName')"
+        field="task"
+      >
+      </Column>
+      <Column
+        sortable
+        :header="$t('reports.release.performance.id')"
+        field="cohortIds"
+      ></Column>
+      <Column
+        sortable
+        :header="$t('reports.release.performance.parent')"
+        field="parent"
+      ></Column>
       <Column
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
         sortable
-        header="Duration (seconds)"
+        :header="$t('reports.release.performance.durationSeconds')"
         field="executionTime"
       >
         <template v-slot:body="slotProps">

@@ -1,6 +1,6 @@
 <template>
   <InputGroup v-if="!user && webApiDisabled">
-    <InputText v-model="name" placeholder="Enter your name" />
+    <InputText v-model="name" :placeholder="$t('settings.account.enterName')" />
     <InputGroupAddon>
       <Button text @click="save" icon="pi pi-times" severity="info">
         <svg-icon type="mdi" :path="mdiContentSaveOutline"></svg-icon>
@@ -12,7 +12,7 @@
       @click="logIn"
       style="width: 100%; height: 30px"
       severity="secondary"
-      >Log in to WebAPI</Button
+      >{{ $t("settings.account.logIn") }}</Button
     >
   </div>
 
@@ -22,7 +22,7 @@
       <div>
         <div class="text-2xl">{{ user?.name }}</div>
         <div v-if="!webApiDisabled" class="font-light">
-          Expires: {{ user?.exp }}
+          {{ $t("settings.account.expires", { date: user?.exp }) }}
         </div>
       </div>
     </div>
@@ -31,7 +31,7 @@
       @click="logout"
       severity="secondary"
       class="align-self-end"
-      >Log out</Button
+      >{{ $t("settings.account.logOut") }}</Button
     >
   </div>
   <div class="flex flex-row justify-center items-center gap-2" v-if="loading">
@@ -39,7 +39,7 @@
       class="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-e-transparent align-[-0.125em] text-surface motion-reduce:animate-[spin_1.5s_linear_infinite] dark:text-white"
       role="status"
     ></div>
-    <span>Loading...</span>
+    <span>{{ $t("shared.loading") }}</span>
   </div>
 </template>
 

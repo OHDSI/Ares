@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsNetworkCumulative({
   zeroBaseline = false,
   data = [],
@@ -39,11 +40,11 @@ export default function getEChartsNetworkCumulative({
       formatter: (params) => {
         const age = params[0].value[0];
         return (
-          `Age: ${age}<br/>` +
+          `${t("reports.network.tooltip.ageValue", { value: age })}<br/>` +
           params
             .map(
               (p) =>
-                `${p.marker}${p.seriesName}: ${(p.value[1] * 100).toFixed(2)}%`
+                `${p.marker}${p.seriesName}: ${(p.value[1] * 100).toFixed(2)}%`,
             )
             .join("<br/>")
         );
@@ -62,13 +63,13 @@ export default function getEChartsNetworkCumulative({
     },
     xAxis: {
       type: "value",
-      name: "Years of Observation",
+      name: t("reports.network.population.yearsOfObservation"),
       nameLocation: "middle",
       nameGap: 25,
     },
     yAxis: {
       type: "value",
-      name: "% of People",
+      name: t("reports.network.common.percentOfPeople"),
       nameLocation: "middle",
       nameGap: 50,
       axisLabel: {

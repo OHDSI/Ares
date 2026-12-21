@@ -11,7 +11,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        Concept Identifier
+        {{ $t("widgets.infoPanel.conceptIdentifier") }}
       </p>
     </div>
 
@@ -26,7 +26,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        Domain ID
+        {{ $t("widgets.infoPanel.domainId") }}
       </p>
     </div>
 
@@ -41,7 +41,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        Number of People
+        {{ $t("common.numberOfPeople") }}
       </p>
     </div>
 
@@ -56,7 +56,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        % of People
+        {{ $t("widgets.infoPanel.percentOfPeople") }}
       </p>
     </div>
 
@@ -71,7 +71,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        Records per Person
+        {{ $t("widgets.infoPanel.recordsPerPerson") }}
       </p>
     </div>
 
@@ -90,7 +90,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        % with Values
+        {{ $t("widgets.infoPanel.percentWithValues") }}
       </p>
     </div>
 
@@ -109,7 +109,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        Records Per Person
+        {{ $t("widgets.infoPanel.recordsPerPersonFailed") }}
       </p>
     </div>
 
@@ -121,7 +121,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        Non-Stationary Time Series
+        {{ $t("widgets.infoPanel.nonStationary") }}
       </p>
     </div>
 
@@ -133,14 +133,22 @@
           :path="mdiHumanMaleFemale"
         />
         <span class="text-lg font-semibold text-primary-500">
-          {{ formatComma(props.proportionSex.male.count) }} M
+          {{
+            $t("widgets.infoPanel.maleCount", {
+              count: formatComma(props.proportionSex.male.count),
+            })
+          }}
           <span
             class="text-sm font-normal"
             style="color: var(--color-text-subtle)"
             >{{ formatPercent(props.proportionSex.male.pct) }}</span
           >
           &nbsp;·&nbsp;
-          {{ formatComma(props.proportionSex.female.count) }} F
+          {{
+            $t("widgets.infoPanel.femaleCount", {
+              count: formatComma(props.proportionSex.female.count),
+            })
+          }}
           <span
             class="text-sm font-normal"
             style="color: var(--color-text-subtle)"
@@ -152,7 +160,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        Proportion by Sex
+        {{ $t("widgets.infoPanel.proportionBySex") }}
       </p>
     </div>
 
@@ -167,7 +175,7 @@
         class="text-xs mt-0.5 text-center"
         style="color: var(--color-text-subtle)"
       >
-        Number of People in Network
+        {{ $t("widgets.infoPanel.numberOfPeopleInNetwork") }}
       </p>
     </div>
   </div>

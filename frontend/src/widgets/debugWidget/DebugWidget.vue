@@ -13,19 +13,19 @@
       <button
         class="widget-trigger"
         @mousedown.stop="(e) => onTriggerMousedown(e, openMenu)"
-        title="Dev Tools"
+        :title="$t('widgets.devTools.title')"
       >
         <i class="pi pi-cog" />
-        <span class="trigger-label">Dev Tools</span>
+        <span class="trigger-label">{{ $t("widgets.devTools.title") }}</span>
       </button>
 
       <div class="widget-menu">
         <div class="menu-header" @mousedown.stop="startDrag">
-          <span class="menu-title">Dev Tools</span>
+          <span class="menu-title">{{ $t("widgets.devTools.title") }}</span>
           <button
             class="panel-btn panel-btn--close"
             @click.stop="closeWidget"
-            title="Close"
+            :title="$t('common.close')"
           >
             <i class="pi pi-times" />
           </button>
@@ -34,26 +34,40 @@
           <!-- SQL -->
           <button class="menu-tool-card" @click.stop="openTool('sql')">
             <i class="pi pi-code tool-icon" />
-            <span class="tool-name">SQL</span>
-            <span class="tool-desc">Query monitor</span>
+            <span class="tool-name">{{ $t("widgets.devTools.sql.name") }}</span>
+            <span class="tool-desc">{{
+              $t("widgets.devTools.sql.description")
+            }}</span>
           </button>
           <!-- DuckDB -->
           <button class="menu-tool-card" @click.stop="openTool('duckdb')">
             <i class="pi pi-database tool-icon" />
-            <span class="tool-name">DuckDB</span>
-            <span class="tool-desc">WASM queries</span>
+            <span class="tool-name">{{
+              $t("widgets.devTools.duckdb.name")
+            }}</span>
+            <span class="tool-desc">{{
+              $t("widgets.devTools.duckdb.description")
+            }}</span>
           </button>
           <!-- State () -->
           <button class="menu-tool-card menu-tool-card--soon" disabled>
             <i class="pi pi-table tool-icon" />
-            <span class="tool-name">Vacant spot</span>
-            <span class="tool-desc">tbd</span>
+            <span class="tool-name">{{
+              $t("widgets.devTools.vacant.name")
+            }}</span>
+            <span class="tool-desc">{{
+              $t("widgets.devTools.vacant.description")
+            }}</span>
           </button>
           <!-- Logs -->
           <button class="menu-tool-card" @click.stop="openTool('logs')">
             <i class="pi pi-list tool-icon" />
-            <span class="tool-name">Logs</span>
-            <span class="tool-desc">Backend output</span>
+            <span class="tool-name">{{
+              $t("widgets.devTools.logs.name")
+            }}</span>
+            <span class="tool-desc">{{
+              $t("widgets.devTools.logs.description")
+            }}</span>
           </button>
         </div>
       </div>
@@ -203,9 +217,10 @@ function closeWidget() {
   --w-collapsed-bg: #1e293b;
   --w-collapsed-border: rgba(255, 255, 255, 0.06);
   --w-collapsed-color: #e2e8f0;
-  --w-shadow-collapsed: 0 2px 12px rgba(0, 0, 0, 0.18),
-    0 1px 3px rgba(0, 0, 0, 0.1);
-  --w-shadow-open: 0 8px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --w-shadow-collapsed:
+    0 2px 12px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.1);
+  --w-shadow-open:
+    0 8px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 :global(.dark .dev-widget) {
@@ -239,10 +254,10 @@ function closeWidget() {
   --w-collapsed-bg: #1c2030;
   --w-collapsed-border: rgba(255, 255, 255, 0.07);
   --w-collapsed-color: #c9d1e0;
-  --w-shadow-collapsed: 0 2px 16px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.05);
-  --w-shadow-open: 0 8px 32px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.04);
+  --w-shadow-collapsed:
+    0 2px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --w-shadow-open:
+    0 8px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
 .dev-widget {
@@ -257,14 +272,20 @@ function closeWidget() {
   background: var(--w-collapsed-bg);
   border: 1px solid var(--w-collapsed-border);
   box-shadow: var(--w-shadow-collapsed);
-  transition: width 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+  transition:
+    width 0.32s cubic-bezier(0.4, 0, 0.2, 1),
     height 0.32s cubic-bezier(0.4, 0, 0.2, 1),
     right 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-    bottom 0.32s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.28s ease,
-    background 0.22s ease, border-color 0.22s ease, box-shadow 0.32s ease;
+    bottom 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    border-radius 0.28s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.32s ease;
 }
 :global(.dev-widget--dragging) {
-  transition: background 0.22s ease, border-color 0.22s ease,
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
     box-shadow 0.32s ease !important;
 }
 .dev-widget--menu {
@@ -380,7 +401,10 @@ function closeWidget() {
   color: var(--w-text);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
   user-select: none;
 }
 .menu-tool-card:hover:not(:disabled) {
@@ -501,7 +525,9 @@ function closeWidget() {
   text-transform: uppercase;
   cursor: pointer;
   border-bottom: 2px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
   margin-bottom: -1px;
 }
 .dev-widget .panel-tab:hover {
@@ -573,7 +599,9 @@ function closeWidget() {
   color: var(--w-text-btn);
   border-radius: 5px;
   cursor: pointer;
-  transition: color 0.15s, background 0.15s;
+  transition:
+    color 0.15s,
+    background 0.15s;
   padding: 0;
   font-size: 11px;
 }
@@ -651,7 +679,10 @@ function closeWidget() {
   font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
   font-size: 10px;
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
 }
 .dev-widget .footer-slow-btn:hover:not(:disabled) {
   color: var(--w-text-btn-hover);
@@ -839,7 +870,9 @@ function closeWidget() {
   text-transform: uppercase;
   cursor: pointer;
   text-align: left;
-  transition: color 0.15s, background 0.15s;
+  transition:
+    color 0.15s,
+    background 0.15s;
 }
 .dev-widget .group-header:hover {
   color: var(--w-text);

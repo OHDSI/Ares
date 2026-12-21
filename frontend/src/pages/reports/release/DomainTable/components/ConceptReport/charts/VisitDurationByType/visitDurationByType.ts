@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsOptionVisitDurationByType({
   zeroBaseline = true,
   data = [],
@@ -28,13 +29,15 @@ export default function getEChartsOptionVisitDurationByType({
         const d = data[params.dataIndex];
         return [
           `<b>${d.CATEGORY}</b>`,
-          `Min: ${d.MIN_VALUE}`,
-          `P10: ${d.P10_VALUE}`,
-          `P25: ${d.P25_VALUE}`,
-          `Median: ${d.MEDIAN_VALUE}`,
-          `P75: ${d.P75_VALUE}`,
-          `P90: ${d.P90_VALUE}`,
-          `Max: ${d.MAX_VALUE}`,
+          t("reports.release.domainTable.boxplot.min", { value: d.MIN_VALUE }),
+          t("reports.release.domainTable.boxplot.p10", { value: d.P10_VALUE }),
+          t("reports.release.domainTable.boxplot.p25", { value: d.P25_VALUE }),
+          t("reports.release.domainTable.boxplot.median", {
+            value: d.MEDIAN_VALUE,
+          }),
+          t("reports.release.domainTable.boxplot.p75", { value: d.P75_VALUE }),
+          t("reports.release.domainTable.boxplot.p90", { value: d.P90_VALUE }),
+          t("reports.release.domainTable.boxplot.max", { value: d.MAX_VALUE }),
         ].join("<br/>");
       },
     },
@@ -60,7 +63,7 @@ export default function getEChartsOptionVisitDurationByType({
     },
     series: [
       {
-        name: "Visit Duration By Type",
+        name: t("reports.release.domainTable.visitDurationByType"),
         type: "boxplot",
         layout: "horizontal",
         data: boxData,

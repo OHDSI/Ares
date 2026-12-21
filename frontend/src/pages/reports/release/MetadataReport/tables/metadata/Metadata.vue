@@ -1,40 +1,63 @@
 <template>
-  <Panel header="Metadata">
+  <Panel :header="$t('reports.release.metadata.title')">
     <div class="p-5" v-if="store.getters.getData.metadataData" fluid>
       <DataTable
         :striped-rows="store.getters.getSettings.strippedRows"
         size="small"
         :value="store.getters.getData.metadataData"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         :rows="10"
         :rowsPerPageOptions="[5, 10, 20, 50]"
       >
-        <Column field="METADATA_CONCEPT_ID" header="METADATA_CONCEPT_ID">
+        <Column
+          field="METADATA_CONCEPT_ID"
+          :header="$t('common.columnNames.METADATA_CONCEPT_ID')"
+        >
         </Column>
-        <Column field="NAME" header="NAME"> </Column>
-        <Column field="VALUE_AS_STRING" header="VALUE_AS_STRING"> </Column>
-        <Column field="VALUE_AS_CONCEPT_ID" header="VALUE_AS_CONCEPT_ID">
+        <Column field="NAME" :header="$t('common.columnNames.NAME')"> </Column>
+        <Column
+          field="VALUE_AS_STRING"
+          :header="$t('common.columnNames.VALUE_AS_STRING')"
+        >
         </Column>
-        <Column field="METADATA_DATE" header="METADATA_DATE"> </Column>
-        <Column field="METADATA_DATETIME" header="METADATA_DATETIME"> </Column>
+        <Column
+          field="VALUE_AS_CONCEPT_ID"
+          :header="$t('common.columnNames.VALUE_AS_CONCEPT_ID')"
+        >
+        </Column>
+        <Column
+          field="METADATA_DATE"
+          :header="$t('common.columnNames.METADATA_DATE')"
+        >
+        </Column>
+        <Column
+          field="METADATA_DATETIME"
+          :header="$t('common.columnNames.METADATA_DATETIME')"
+        >
+        </Column>
       </DataTable>
     </div>
     <template #footer
       ><div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Metadata is
-            derived from the METADATA table."
+          :tooltip="$t('reports.release.metadata.help')"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
-              links.getSqlQueryLink(store.getters.getQueryIndex.METADATA[0])
+              links.getSqlQueryLink(store.getters.getQueryIndex.METADATA[0]),
             )
           "
         /></div

@@ -158,7 +158,7 @@
                 font-family="system-ui,sans-serif"
                 opacity="0"
               >
-                c'mon...
+                {{ $t("shared.loader.captions.cmon") }}
               </text>
               <!-- forward arm: extends during jab -->
               <line
@@ -208,6 +208,7 @@
 import { ref, computed, nextTick, onMounted, onUnmounted, watch } from "vue";
 import { animate } from "animejs";
 import { useStore } from "vuex";
+import { t } from "@/shared/i18n";
 
 const props = defineProps({
   size: {
@@ -217,7 +218,7 @@ const props = defineProps({
   },
   text: {
     type: String,
-    default: "Computing...",
+    default: () => t("shared.loader.computing"),
   },
   state: {
     type: String,
@@ -411,7 +412,12 @@ const stickFigureColor = computed(() =>
   darkMode.value ? "#94a3b8" : "#475569",
 );
 
-const EGG_CAPTIONS = ["c'mon...", "do something!", "WORK!!", "...anything?"];
+const EGG_CAPTIONS = [
+  t("shared.loader.captions.cmon"),
+  t("shared.loader.captions.doSomething"),
+  t("shared.loader.captions.work"),
+  t("shared.loader.captions.anything"),
+];
 let pokeSeqIdx = 0;
 
 let easterEggCountdown = null;
@@ -807,7 +813,7 @@ function finishEasterEgg() {
   }
   stopBob();
   if (txt) {
-    txt.textContent = "HA!";
+    txt.textContent = t("shared.loader.captions.ha");
     txt.style.opacity = "1";
   }
 
@@ -878,7 +884,7 @@ function panicEasterEgg() {
 
   const txt = figTextRef.value;
   if (txt) {
-    txt.textContent = "uh oh.";
+    txt.textContent = t("shared.loader.captions.uhOh");
     txt.style.opacity = "1";
   }
 

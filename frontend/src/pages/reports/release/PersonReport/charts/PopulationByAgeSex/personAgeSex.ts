@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 import { genderColors } from "@/shared/lib/chartColors";
 
@@ -12,7 +13,10 @@ export default function getEChartsOptionAgeSex({
     },
     legend: {
       top: 0,
-      data: ["Male", "Female"],
+      data: [
+        t("reports.release.person.male"),
+        t("reports.release.person.female"),
+      ],
     },
     grid: {
       left: 50,
@@ -73,7 +77,7 @@ export default function getEChartsOptionAgeSex({
     ],
     xAxis: {
       type: "category",
-      name: "Age at First Observation",
+      name: t("reports.release.person.ageAtFirstObservation"),
       nameLocation: "middle",
       nameGap: 30,
       nameTextStyle: {
@@ -82,7 +86,7 @@ export default function getEChartsOptionAgeSex({
     },
     yAxis: {
       type: "value",
-      name: "Number of People",
+      name: t("common.numberOfPeople"),
       nameLocation: "middle",
       nameRotate: 90,
       nameGap: 50,
@@ -96,14 +100,14 @@ export default function getEChartsOptionAgeSex({
     },
     series: [
       {
-        name: "Male",
+        name: t("reports.release.person.male"),
         type: "bar",
         datasetId: "maleFiltered",
         encode: { x: "AGE", y: "COUNT_VALUE" },
         itemStyle: { color: genderColors.Male },
       },
       {
-        name: "Female",
+        name: t("reports.release.person.female"),
         type: "bar",
         datasetId: "femaleFiltered",
         encode: { x: "AGE", y: "COUNT_VALUE" },

@@ -1,10 +1,10 @@
 <template>
-  <Panel header="Cohorts Table">
+  <Panel :header="$t('reports.release.cohorts.cohortsTable')">
     <template #icons>
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiCompareHorizontal"
-          :tooltip="'Compare across the network'"
+          :tooltip="$t('reports.release.shared.compareAcrossNetwork')"
           @iconClicked="compareToOtherSources"
         />
       </div>
@@ -16,7 +16,13 @@
         size="small"
         :value="data"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         v-model:filters="newFilters"
         :globalFilterFields="['cohort_id', 'cohort_name', '']"
@@ -35,19 +41,22 @@
                 unstyled
                 :value="route.query.search"
                 @update:modelValue="debouncedSearch"
-                placeholder="Search in Table"
+                :placeholder="$t('common.searchInTable')"
               />
             </InputGroup>
           </div>
         </template>
-        <Column field="cohort_id" header="Cohort ID">
+        <Column field="cohort_id" :header="$t('common.cohortId')">
           <template #body="slotProps">
             <a class="cursor-pointer" @click="openDrilldown(slotProps.data)">{{
               slotProps.data.cohort_id
             }}</a>
           </template>
         </Column>
-        <Column field="cohort_name" header="Cohort Name">
+        <Column
+          field="cohort_name"
+          :header="$t('reports.release.cohorts.cohortName')"
+        >
           <template #body="slotProps">
             <a class="cursor-pointer" @click="openDrilldown(slotProps.data)">{{
               slotProps.data.cohort_name
@@ -59,14 +68,14 @@
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           field="cohort_subjects"
-          header="# People"
+          :header="$t('reports.release.cohorts.people')"
         >
           <template #body="slotProps">
             {{
               parseFloat(slotProps.data.cohort_subjects) &&
               !isNaN(parseFloat(slotProps.data.cohort_subjects))
                 ? formatComma(slotProps.data.cohort_subjects)
-                : "No data"
+                : $t("reports.release.shared.noData")
             }}
           </template>
         </Column>

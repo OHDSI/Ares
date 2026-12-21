@@ -1,10 +1,10 @@
 <template>
-  <Panel header="Cost Table">
+  <Panel :header="$t('reports.release.cost.title')">
     <template #icons>
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiCompareHorizontal"
-          :tooltip="'Compare across the network'"
+          :tooltip="$t('reports.release.shared.compareAcrossNetwork')"
           @iconClicked="compareToOtherSources"
         />
       </div>
@@ -17,7 +17,13 @@
         size="small"
         :value="displayedData"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         v-model:filters="newFilters"
         :globalFilterFields="['CONCEPT_ID', 'CONCEPT_NAME', '']"
@@ -36,27 +42,30 @@
                 unstyled
                 :value="route.query.search"
                 @update:modelValue="debouncedSearch"
-                placeholder="Search in Table"
+                :placeholder="$t('common.searchInTable')"
               />
             </InputGroup>
             <Dropdown :options="domains" v-model="selectedDomain" />
           </div>
         </template>
-        <Column field="CONCEPT_ID" header="Concept ID"> </Column>
-        <Column field="CONCEPT_NAME" header="Concept Name"> </Column>
+        <Column field="CONCEPT_ID" :header="$t('common.conceptId')"> </Column>
+        <Column field="CONCEPT_NAME" :header="$t('common.conceptName')">
+        </Column>
         <Column
           sortable
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           field="TOTAL_COST"
-          header="Total Cost"
+          :header="$t('reports.release.cost.totalCost')"
         >
           <template #body="slotProps">
             {{
               parseFloat(slotProps.data.TOTAL_COST) &&
               !isNaN(parseFloat(slotProps.data.TOTAL_COST))
-                ? `$ ${formatComma(slotProps.data.TOTAL_COST)}`
-                : "No data"
+                ? $t("reports.release.cost.amount", {
+                    value: formatComma(slotProps.data.TOTAL_COST),
+                  })
+                : $t("reports.release.shared.noData")
             }}
           </template>
         </Column>
@@ -65,14 +74,16 @@
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           field="TOTAL_PAID"
-          header="Total Paid"
+          :header="$t('reports.release.cost.totalPaid')"
         >
           <template #body="slotProps">
             {{
               parseFloat(slotProps.data.TOTAL_PAID) &&
               !isNaN(parseFloat(slotProps.data.TOTAL_PAID))
-                ? `$ ${formatComma(slotProps.data.TOTAL_PAID)}`
-                : "No data"
+                ? $t("reports.release.cost.amount", {
+                    value: formatComma(slotProps.data.TOTAL_PAID),
+                  })
+                : $t("reports.release.shared.noData")
             }}
           </template>
         </Column>
@@ -81,14 +92,16 @@
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           field="TOTAL_CHARGE"
-          header="Total Charge"
+          :header="$t('reports.release.cost.totalCharge')"
         >
           <template #body="slotProps">
             {{
               parseFloat(slotProps.data.TOTAL_CHARGE) &&
               !isNaN(parseFloat(slotProps.data.TOTAL_CHARGE))
-                ? `$ ${formatComma(slotProps.data.TOTAL_CHARGE)}`
-                : "No data"
+                ? $t("reports.release.cost.amount", {
+                    value: formatComma(slotProps.data.TOTAL_CHARGE),
+                  })
+                : $t("reports.release.shared.noData")
             }}
           </template>
         </Column>
@@ -135,7 +148,7 @@ const data = ref(null);
 
 const displayedData = computed(() => {
   return data.value.costTable.filter(
-    (val) => val.DOMAIN_ID === selectedDomain.value
+    (val) => val.DOMAIN_ID === selectedDomain.value,
   );
 });
 

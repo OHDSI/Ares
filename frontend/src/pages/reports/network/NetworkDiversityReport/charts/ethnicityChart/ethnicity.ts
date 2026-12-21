@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { getEthnicityConceptColor } from "@/shared/lib/chartColors";
 
 export default function getEChartsEthnicity({
@@ -44,14 +45,12 @@ export default function getEChartsEthnicity({
     tooltip: {
       trigger: "item",
       formatter: ({ seriesName, data }) =>
-        `Ethnicity: ${seriesName}<br/>Percent: ${(data.value * 100).toFixed(
-          2,
-        )}%<br/>Source: ${data.DATA_SOURCE_KEY}`,
+        `${t("reports.network.tooltip.ethnicityValue", { value: seriesName })}<br/>${t("reports.network.tooltip.percentValue", { value: (data.value * 100).toFixed(2) })}<br/>${t("reports.network.tooltip.sourceValue", { value: data.DATA_SOURCE_KEY })}`,
     },
     legend: {
       orient: "horizontal",
       title: {
-        text: "Ethnicity",
+        text: t("common.ethnicity"),
       },
       type: "scroll",
     },
@@ -64,7 +63,7 @@ export default function getEChartsEthnicity({
     },
     xAxis: {
       type: "value",
-      name: "% of People",
+      name: t("reports.network.common.percentOfPeople"),
       nameLocation: "middle",
       axisLabel: {
         formatter: (v) => `${(v * 100).toFixed(0)}%`,

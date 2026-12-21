@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Data Sources">
+  <Panel :header="$t('common.dataSources')">
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       size="small"
@@ -7,7 +7,13 @@
       v-model:filters="newFilters"
       :globalFilterFields="['cdm_source_name', 'releases[0].release_name', '']"
       paginator
-      currentPageReportTemplate="{first} to {last} of {totalRecords}"
+      :currentPageReportTemplate="
+        $t('common.pageReport', {
+          first: '{first}',
+          last: '{last}',
+          totalRecords: '{totalRecords}',
+        })
+      "
       paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
       :rows="20"
       :rowsPerPageOptions="[5, 10, 20, 50]"
@@ -24,11 +30,11 @@
             unstyled
             :value="route.query.search"
             @update:modelValue="debouncedSearch"
-            placeholder="Search in Table"
+            :placeholder="$t('common.searchInTable')"
           />
         </InputGroup>
       </template>
-      <Column field="cdm_source_name" header="Data Source">
+      <Column field="cdm_source_name" :header="$t('common.dataSource')">
         <template #body="slotProps">
           <router-link
             class="text-blue-400 hover:underline"
@@ -37,24 +43,33 @@
           >
         </template>
       </Column>
-      <Column field="releases[0].obs_period_start" header="Start Observed">
+      <Column
+        field="releases[0].obs_period_start"
+        :header="$t('reports.network.overview.startObserved')"
+      >
         <template #body="slotProps">
           {{ slotProps.data.releases[0].obs_period_start }}
         </template>
       </Column>
-      <Column field="releases[0].obs_period_end" header="End Observed">
+      <Column
+        field="releases[0].obs_period_end"
+        :header="$t('reports.network.overview.endObserved')"
+      >
         <template #body="slotProps">
           {{ slotProps.data.releases[0].obs_period_end }}
         </template>
       </Column>
-      <Column field="releases[0].release_name" header="Latest Release">
+      <Column
+        field="releases[0].release_name"
+        :header="$t('reports.network.common.latestRelease')"
+      >
         <template #body="slotProps">
           {{ slotProps.data.releases[0].release_name }}
         </template>
       </Column>
       <Column
         field="releases[0].vocabulary_version"
-        header="Vocabulary Version"
+        :header="$t('reports.network.overview.vocabularyVersion')"
       >
         <template #body="slotProps">
           {{ slotProps.data.releases[0].vocabulary_version }}
@@ -64,7 +79,7 @@
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
         field="releases[0].count_data_quality_issues"
-        header="Data Quality Issues"
+        :header="$t('reports.network.overview.dataQualityIssues')"
       >
         <template #body="slotProps">
           <div class="flex items-center justify-end">
@@ -95,14 +110,14 @@
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
         field="count_releases"
-        header="Data Source Releases"
+        :header="$t('reports.network.overview.dataSourceReleases')"
       ></Column>
 
       <Column
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
         field="releases[0].count_person"
-        header="Person Count"
+        :header="$t('reports.network.overview.personCount')"
       >
         <template #body="slotProps">
           {{
@@ -116,7 +131,7 @@
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
         field="average_update_interval_days"
-        header="Average Update Frequency (days)"
+        :header="$t('reports.network.overview.averageUpdateFrequency')"
       >
         <template #body="slotProps">
           {{ slotProps.data.average_update_interval_days }}

@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Network Cost Index">
+  <Panel :header="$t('reports.network.cost.title')">
     <DataTable
       v-if="data"
       :striped-rows="store.getters.getSettings.strippedRows"
@@ -7,7 +7,7 @@
       size="small"
       :value="data"
     >
-      <Column header="Source" field="SOURCE">
+      <Column :header="$t('common.source')" field="SOURCE">
         <template #body="slotProps">
           <router-link
             class="text-blue-400 hover:underline"
@@ -18,7 +18,10 @@
           </router-link>
         </template>
       </Column>
-      <Column header="Latest Release" field="LATEST_RELEASE">
+      <Column
+        :header="$t('reports.network.common.latestRelease')"
+        field="LATEST_RELEASE"
+      >
         <template #body="slotProps">
           <router-link
             class="text-blue-400 hover:underline"
@@ -32,7 +35,7 @@
       <Column
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
-        header="Total Cost"
+        :header="$t('reports.network.cost.totalCost')"
         field="TOTAL_COST"
       >
         <template #body="slotProps">
@@ -40,16 +43,16 @@
             parseFloat(slotProps.data.TOTAL_COST) &&
             !isNaN(parseFloat(slotProps.data.TOTAL_COST))
               ? `${isoToSymbol(slotProps.data.CURRENCY_CODE)} ${formatComma(
-                  slotProps.data.TOTAL_COST
+                  slotProps.data.TOTAL_COST,
                 )}`
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
       <Column
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
-        header="Total Paid"
+        :header="$t('reports.network.cost.totalPaid')"
         field="TOTAL_CHARGE"
       >
         <template #body="slotProps">
@@ -57,16 +60,16 @@
             parseFloat(slotProps.data.TOTAL_COST) &&
             !isNaN(parseFloat(slotProps.data.TOTAL_COST))
               ? `${isoToSymbol(slotProps.data.CURRENCY_CODE)} ${formatComma(
-                  slotProps.data.TOTAL_COST
+                  slotProps.data.TOTAL_COST,
                 )}`
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>
       <Column
         style="text-align: end"
         :pt="{ headerContent: 'justify-end' }"
-        header="Total Charge"
+        :header="$t('reports.network.cost.totalCharge')"
         field="TOTAL_PAID"
       >
         <template #body="slotProps">
@@ -74,9 +77,9 @@
             parseFloat(slotProps.data.TOTAL_COST) &&
             !isNaN(parseFloat(slotProps.data.TOTAL_COST))
               ? `${isoToSymbol(slotProps.data.CURRENCY_CODE)} ${formatComma(
-                  slotProps.data.TOTAL_COST
+                  slotProps.data.TOTAL_COST,
                 )}`
-              : "No data"
+              : $t("reports.network.common.noData")
           }}
         </template>
       </Column>

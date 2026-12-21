@@ -1,7 +1,9 @@
 <template>
   <div class="cohort-comparison">
     <div class="section">
-      <label class="field-label">Comparator</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.comparator")
+      }}</label>
       <OutcomeSelector
         v-model="selectedComparator"
         :options="comparatorOptions"
@@ -9,13 +11,13 @@
 
       <div class="controls-row">
         <div>
-          <label class="field-label">Database</label>
+          <label class="field-label">{{ $t("common.database") }}</label>
           <Dropdown
             v-model="selectedDatabase"
             :options="availableDatabases"
             optionLabel="name"
             optionValue="id"
-            placeholder="Select database"
+            :placeholder="$t('strategus.characterization.selectDatabase')"
             class="w-full"
           />
         </div>
@@ -29,7 +31,9 @@
       v-if="showResults"
       :items="[
         targetName,
-        `vs ${lastGeneratedConfig.comparator}`,
+        $t('strategus.characterization.cohortComparison.versus', {
+          name: lastGeneratedConfig.comparator,
+        }),
         lastGeneratedConfig.database,
       ]"
     />
@@ -46,10 +50,12 @@
       ]"
     >
       <div v-if="isFullscreen" class="section-header">
-        <h3>Cohort Comparison</h3>
+        <h3>
+          {{ $t("strategus.characterization.analyses.cohortComparison.label") }}
+        </h3>
         <button
           class="fullscreen-btn"
-          title="Exit fullscreen (Esc)"
+          :title="$t('strategus.characterization.exitFullscreen')"
           @click="exitFullscreen"
         >
           <SvgIcon :path="mdiFullscreenExit" :size="18" />
@@ -61,8 +67,11 @@
         <div :key="activeResultTab">
           <div v-if="activeResultTab === 0">
             <p class="table-note" v-if="covRef.length">
-              Fraction of patients ({{ covRef[0]?.minPriorObservation }}d prior
-              obs.) with each binary feature.
+              {{
+                $t("strategus.characterization.notes.binaryFeatures", {
+                  days: covRef[0]?.minPriorObservation,
+                })
+              }}
             </p>
             <CcBinaryTable
               :data="binaryRows"
@@ -82,9 +91,11 @@
           </div>
           <div v-if="activeResultTab === 2">
             <p class="table-note" v-if="covRef.length">
-              Continuous feature distributions ({{
-                covRef[0]?.minPriorObservation
-              }}d prior obs.) across cohorts.
+              {{
+                $t("strategus.characterization.notes.continuousAcrossCohorts", {
+                  days: covRef[0]?.minPriorObservation,
+                })
+              }}
             </p>
             <CcContinuousTable
               :data="continuousRows"
@@ -100,7 +111,7 @@
     </div>
 
     <div v-else-if="!loading" class="section empty-state">
-      Select a comparator and database, then click Generate.
+      {{ $t("strategus.characterization.prompts.selectComparatorDatabase") }}
     </div>
 
     <ResultsLoader :loader-state="loaderState" />
@@ -108,6 +119,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import {
   ref,
   computed,
@@ -134,6 +146,8 @@ import CcContinuousTable from "./ccContinuousTable";
 
 import { StrategusService } from "@/shared/api/aresApi/services/strategusService";
 import { useCharacterizationUrl } from "@/shared/lib/composables/useCharacterizationUrl";
+
+const { t } = useI18n();
 
 const props = defineProps({
   targetRow: { type: Object },
@@ -176,9 +190,12 @@ function onKeydown(e: KeyboardEvent) {
 const activeResultTab = ref(0);
 watch(activeResultTab, (val) => updateUrl({ ccView: val }));
 const resultTabs = [
-  { key: "binary", label: "Binary Table" },
-  { key: "plot", label: "Binary Plot" },
-  { key: "continuous", label: "Continuous Table" },
+  { key: "binary", label: t("strategus.characterization.views.binaryTable") },
+  { key: "plot", label: t("strategus.characterization.views.binaryPlot") },
+  {
+    key: "continuous",
+    label: t("strategus.characterization.views.continuousTable"),
+  },
 ];
 
 const selectedComparator = ref(null);
@@ -193,18 +210,18 @@ const availableDatabases = useAvailableDatabases(toRef(props, "targetRow"));
 
 const comparatorOptions = computed(() =>
   (props.targetTable ?? []).filter(
-    (r) => r.cohortComparator === 1 && r.cohortId !== props.targetRow?.cohortId
-  )
+    (r) => r.cohortComparator === 1 && r.cohortId !== props.targetRow?.cohortId,
+  ),
 );
 
 const targetName = computed(() => props.targetRow?.cohortName ?? "");
 const comparatorName = computed(
-  () => selectedComparator.value?.cohortName ?? ""
+  () => selectedComparator.value?.cohortName ?? "",
 );
 const selectedDatabaseName = computed(
   () =>
     availableDatabases.value.find((d) => d.id === selectedDatabase.value)
-      ?.name ?? ""
+      ?.name ?? "",
 );
 
 watch(
@@ -215,13 +232,13 @@ watch(
     continuousRows.value = [];
     covRef.value = [];
     selectedComparator.value = null;
-  }
+  },
 );
 
 async function fetchBinaryData(targetIds, databaseId) {
   const res = await StrategusService.characterization.getCohortBinary(
     targetIds,
-    [databaseId]
+    [databaseId],
   );
   return res.data;
 }
@@ -229,7 +246,7 @@ async function fetchBinaryData(targetIds, databaseId) {
 async function fetchContinuousData(targetIds, databaseId) {
   const res = await StrategusService.characterization.getCohortContinuous(
     targetIds,
-    [databaseId]
+    [databaseId],
   );
   return res.data;
 }
@@ -271,7 +288,7 @@ async function generate() {
 
     const continuousResult = await fetchContinuousData(targetIds, dbId);
     continuousRows.value = (continuousResult.covariates ?? []).map(
-      (r: any) => ({ ...r, ...(r.covariateNameParsed ?? {}) })
+      (r: any) => ({ ...r, ...(r.covariateNameParsed ?? {}) }),
     );
 
     if (Date.now() - loadStart >= 600) {
@@ -290,7 +307,11 @@ async function generate() {
       comparatorId: selectedComparator.value.cohortId,
       databaseId: selectedDatabase.value,
       databases: [selectedDatabaseName.value],
-      ctxItems: [`vs ${comparatorName.value}`],
+      ctxItems: [
+        t("strategus.characterization.cohortComparison.versus", {
+          name: comparatorName.value,
+        }),
+      ],
     });
 
     smdMax.value = 2;
@@ -325,7 +346,7 @@ onMounted(async () => {
 
   if (url?.comparatorId && comparatorOptions.value.length) {
     const match = comparatorOptions.value.find(
-      (c) => c.cohortId === url.comparatorId
+      (c) => c.cohortId === url.comparatorId,
     );
     if (match) selectedComparator.value = match;
   }

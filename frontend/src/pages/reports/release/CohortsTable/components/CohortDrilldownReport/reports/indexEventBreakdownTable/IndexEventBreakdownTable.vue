@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Index Event Breakdown">
+  <Panel :header="$t('reports.release.cohorts.indexEvent.title')">
     <div class="p-5">
       <DataTable
         :striped-rows="store.getters.getSettings.strippedRows"
@@ -8,7 +8,13 @@
         :value="props.data"
         v-model:filters="filters"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         filterDisplay="row"
         :globalFilterFields="[
@@ -33,7 +39,7 @@
                 unstyled
                 :value="filters.global.value"
                 @update:model-value="debouncedSearch($event, 'global')"
-                placeholder="Search in Table"
+                :placeholder="$t('common.searchInTable')"
               />
             </InputGroup>
             <ColumnSelector
@@ -52,7 +58,7 @@
           :show-filter-menu="false"
           :show-clear-button="false"
           field="concept_id"
-          header="Concept ID"
+          :header="$t('common.conceptId')"
           :hidden="!selectedHeaders.includes('concept_id')"
         >
           <template #filter="{}">
@@ -60,7 +66,7 @@
               class="rounded-r-lg"
               :value="filters.concept_id.value"
               @update:model-value="debouncedSearch($event, 'concept_id')"
-              placeholder="Search concepts"
+              :placeholder="$t('reports.release.cohorts.searchConcepts')"
             />
           </template>
         </Column>
@@ -69,7 +75,7 @@
           :show-filter-menu="false"
           :show-clear-button="false"
           field="concept_name"
-          header="Concept Name"
+          :header="$t('common.conceptName')"
           :hidden="!selectedHeaders.includes('concept_name')"
         >
           <template #filter="{ filterModel, filterCallback }">
@@ -80,7 +86,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="concept_options"
-              placeholder="Filter values"
+              :placeholder="$t('reports.release.cohorts.filterValues')"
               class="p-column-filter w-full"
               style="min-width: 12rem"
             ></MultiSelect>
@@ -91,7 +97,7 @@
           :show-filter-menu="false"
           :show-clear-button="false"
           field="domain_field"
-          header="Domain Field"
+          :header="$t('reports.release.cohorts.indexEvent.domainField')"
           :hidden="!selectedHeaders.includes('domain_field')"
         >
           <template #filter="{ filterModel, filterCallback }">
@@ -102,7 +108,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="domain_options"
-              placeholder="Filter values"
+              :placeholder="$t('reports.release.cohorts.filterValues')"
               class="p-column-filter w-full"
               style="min-width: 12rem"
             ></MultiSelect>
@@ -113,7 +119,7 @@
           :show-filter-menu="false"
           :show-clear-button="false"
           field="vocabulary_id"
-          header="Vocabulary Id"
+          :header="$t('reports.release.cohorts.indexEvent.vocabularyId')"
           :hidden="!selectedHeaders.includes('vocabulary_id')"
         >
           <template #filter="{ filterModel, filterCallback }">
@@ -124,7 +130,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="vocabulary_id_options"
-              placeholder="Filter values"
+              :placeholder="$t('reports.release.cohorts.filterValues')"
               class="p-column-filter w-full"
               style="min-width: 12rem"
             ></MultiSelect>
@@ -135,14 +141,14 @@
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           field="subject_count"
-          header="Persons"
+          :header="$t('reports.release.cohorts.indexEvent.persons')"
           :hidden="!selectedHeaders.includes('subject_count')"
         >
           <template #body="slotProps">
             {{
               slotProps.data.subject_count
                 ? formatComma(slotProps.data.subject_count)
-                : "No data"
+                : $t("reports.release.shared.noData")
             }}
           </template>
         </Column>
@@ -151,14 +157,14 @@
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           field="concept_count"
-          header="Records"
+          :header="$t('common.records')"
           :hidden="!selectedHeaders.includes('concept_count')"
         >
           <template #body="slotProps">
             {{
               slotProps.data.concept_count
                 ? formatComma(slotProps.data.concept_count)
-                : "No data"
+                : $t("reports.release.shared.noData")
             }}
           </template>
         </Column>
@@ -168,6 +174,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import Panel from "primevue/panel";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
@@ -185,6 +192,7 @@ import { formatComma } from "@/shared/lib/formatters";
 import { debounce } from "lodash";
 import { getValuesArray } from "@/shared/lib/utils";
 
+const { t } = useI18n();
 const filters = ref({
   global: { value: null, matchMode: FilterMatchMode.CONTAINS },
   domain_field: { value: null, matchMode: FilterMatchMode.IN },
@@ -200,42 +208,42 @@ interface Props {
 
 const headers = ref({
   domain_field: {
-    label: "Domain Field",
+    label: t("reports.release.cohorts.indexEvent.domainField"),
     sortable: true,
     key: "domain_field",
     align: "start",
     show: true,
   },
   concept_name: {
-    label: "Concept Name",
+    label: t("common.conceptName"),
     sortable: true,
     key: "concept_name",
     align: "start",
     show: true,
   },
   vocabulary_id: {
-    label: "Vocabulary Id",
+    label: t("reports.release.cohorts.indexEvent.vocabularyId"),
     sortable: true,
     key: "vocabulary_id",
     align: "end",
     show: false,
   },
   concept_id: {
-    label: "Concept ID",
+    label: t("common.conceptId"),
     sortable: true,
     key: "concept_id",
     align: "end",
     show: true,
   },
   concept_count: {
-    label: "Records",
+    label: t("common.records"),
     sortable: true,
     key: "concept_count",
     align: "end",
     show: true,
   },
   subject_count: {
-    label: "Persons",
+    label: t("reports.release.cohorts.indexEvent.persons"),
     sortable: true,
     key: "subject_count",
     align: "end",

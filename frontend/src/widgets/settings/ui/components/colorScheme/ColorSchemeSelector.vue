@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-2">
-    <span class="field-label">Chart color scheme</span>
+    <span class="field-label">{{ $t("settings.colorScheme.title") }}</span>
     <Dropdown
       v-model="selectedScheme"
       :options="options"

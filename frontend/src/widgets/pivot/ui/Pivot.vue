@@ -6,25 +6,27 @@
           :class="['panel-btn', { active: activePanel === 0 }]"
           @click="activePanel = 0"
         >
-          Table
+          {{ $t("common.table") }}
         </button>
         <button
           :class="['panel-btn', { active: activePanel === 1 }]"
           @click="activePanel = 1"
         >
-          Settings
+          {{ $t("settings.title") }}
         </button>
       </div>
 
       <div v-if="activePanel === 0" class="attr-panels">
         <div class="attr-panel">
-          <label class="field-label">Row attributes</label>
+          <label class="field-label">{{
+            $t("widgets.pivot.rowAttributes")
+          }}</label>
           <MultiSelect
             v-model="selectedRows"
             :options="getDisplayedAttributes"
             class="w-full"
           >
-            <template #value>Add rows…</template>
+            <template #value>{{ $t("widgets.pivot.addRows") }}</template>
           </MultiSelect>
           <draggable
             v-if="selectedRows.length"
@@ -42,19 +44,23 @@
               </div>
             </template>
           </draggable>
-          <p class="empty-state attr-empty" v-else>No rows selected.</p>
+          <p class="empty-state attr-empty" v-else>
+            {{ $t("widgets.pivot.noRowsSelected") }}
+          </p>
         </div>
 
         <div class="divider" />
 
         <div class="attr-panel">
-          <label class="field-label">Column attributes</label>
+          <label class="field-label">{{
+            $t("widgets.pivot.columnAttributes")
+          }}</label>
           <MultiSelect
             v-model="selectedCols"
             :options="getDisplayedAttributes"
             class="w-full"
           >
-            <template #value>Add columns…</template>
+            <template #value>{{ $t("widgets.pivot.addColumns") }}</template>
           </MultiSelect>
           <draggable
             v-if="selectedCols.length"
@@ -72,7 +78,9 @@
               </div>
             </template>
           </draggable>
-          <p class="empty-state attr-empty" v-else>No columns selected.</p>
+          <p class="empty-state attr-empty" v-else>
+            {{ $t("widgets.pivot.noColumnsSelected") }}
+          </p>
         </div>
       </div>
 
@@ -87,7 +95,7 @@
             <MultiSelect
               v-model="selectedFilters[attr]"
               :options="getUniqueAttributeValues[attr]"
-              :placeholder="`Filter…`"
+              :placeholder="$t('widgets.pivot.filter')"
               :virtualScrollerOptions="{ itemSize: 20 }"
               class="w-full"
             />
@@ -97,17 +105,21 @@
         <div class="divider" />
 
         <div>
-          <label class="field-label">Aggregate function</label>
+          <label class="field-label">{{
+            $t("widgets.pivot.aggregateFunction")
+          }}</label>
           <Dropdown
             v-model="aggregateFunction"
             :options="aggregatorNamesList"
-            placeholder="Select function"
+            :placeholder="$t('widgets.pivot.selectFunction')"
             class="w-full"
           />
         </div>
 
         <div v-if="aggregateFunction === 'Sum'" style="margin-top: 0.75rem">
-          <label class="field-label">Aggregate value</label>
+          <label class="field-label">{{
+            $t("widgets.pivot.aggregateValue")
+          }}</label>
           <Dropdown
             v-model="aggregateValue[0]"
             :options="getAggregateValues"
@@ -131,6 +143,7 @@
           :value-filter="getParsedFiltersForPivotTable"
           :aggregator-name="aggregateFunction"
           :vals="aggregateValue"
+          :locales="pivotLocales"
           :table-options="
             eventListener
               ? eventListener(router, route, getUniqueAttributeValues)
@@ -139,7 +152,7 @@
         />
       </div>
       <div class="empty-state pivot-empty" v-else>
-        Select at least one row or column attribute to display results.
+        {{ $t("widgets.pivot.empty") }}
       </div>
     </div>
   </div>
@@ -148,6 +161,32 @@
 <script setup lang="ts">
 import { VuePivottable } from "vue-pivottable";
 import "./vue-pivottable.scss";
+import { t } from "@/shared/i18n";
+
+// The pivot library's own texts (totals, filter menu). Aggregator names are
+// passed separately (aggregators) and stay as they are.
+const PIVOT_TEXTS = [
+  "renderError",
+  "computeError",
+  "uiRenderError",
+  "selectAll",
+  "selectNone",
+  "tooMany",
+  "filterResults",
+  "totals",
+  "vs",
+  "by",
+  "apply",
+  "cancel",
+  "only",
+];
+const pivotLocales = {
+  en: {
+    localeStrings: Object.fromEntries(
+      PIVOT_TEXTS.map((k) => [k, t(`widgets.pivot.library.${k}`)]),
+    ),
+  },
+};
 import { Ref, ref, computed, onBeforeMount } from "vue";
 import draggable from "vuedraggable";
 
@@ -182,13 +221,13 @@ interface Props {
   eventListener?: (
     a: Router,
     b: RouteLocationNormalizedLoaded,
-    c: string[]
+    c: string[],
   ) => {
     clickCallBack: (
       e: any,
       value: any,
       axisAttributes: any,
-      pivotData: any
+      pivotData: any,
     ) => void;
   };
 }
@@ -206,14 +245,14 @@ const getParsedFiltersForPivotTable = computed(() =>
         Object.fromEntries(
           getUniqueAttributeValues.value[key]
             .filter((value) => !(values as string[]).includes(value))
-            .map((value) => [value, true])
+            .map((value) => [value, true]),
         ),
-      ])
-  )
+      ]),
+  ),
 );
 
 const getAggregateValues = computed(() =>
-  props.aggregateAttrs ? props.aggregateAttrs : getDisplayedAttributes.value
+  props.aggregateAttrs ? props.aggregateAttrs : getDisplayedAttributes.value,
 );
 
 const getUniqueAttributeValues = computed(() =>
@@ -222,8 +261,8 @@ const getUniqueAttributeValues = computed(() =>
       ...acc,
       [attr]: [...new Set(props.data.map((d) => d[attr]))],
     }),
-    {} as Record<string, string[]>
-  )
+    {} as Record<string, string[]>,
+  ),
 );
 
 const selectedRows: Ref<string[]> = ref([]);

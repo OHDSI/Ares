@@ -4,7 +4,7 @@
     <div class="card flex justify-content-center">
       <Sidebar
         @hide="closeDrillDown"
-        header="Cohort Report"
+        :header="$t('reports.release.cohorts.cohortReport')"
         :pt="{
           header: [
             'flex',
@@ -25,7 +25,7 @@
           <div class="flex justify-center items-center h-full" v-else>
             <!--            <AnimatedLogo />-->
             <BlackHoleLoader
-              text="Fetching..."
+              :text="$t('common.fetching')"
               size="lg"
               :state="drilldownLoaderState"
             />
@@ -67,7 +67,7 @@ watch(visible, () => {
 });
 
 const drillDownViewOption = computed(
-  () => store.getters.getSettings.drillDownViewOptions
+  () => store.getters.getSettings.drillDownViewOptions,
 );
 
 const conceptData = ref(null);

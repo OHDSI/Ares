@@ -10,10 +10,7 @@
 
       <div class="home-heading">
         <h1>ARES</h1>
-        <p>
-          Observational healthcare data: exploration, characterization, quality
-          assessment.
-        </p>
+        <p>{{ $t("home.tagline") }}</p>
       </div>
 
       <div class="home-cards">
@@ -25,9 +22,9 @@
               :path="mdiDatabaseSearch"
             />
             <div>
-              <div class="nav-card-title">Data Sources</div>
+              <div class="nav-card-title">{{ $t("common.dataSources") }}</div>
               <div class="nav-card-desc">
-                Browse data sources and OMOP reports
+                {{ $t("home.dataSourcesDescription") }}
               </div>
             </div>
           </div>
@@ -42,9 +39,11 @@
           <div class="nav-card-body">
             <SvgIcon class="nav-card-icon" type="mdi" :path="mdiFlask" />
             <div>
-              <div class="nav-card-title">Characterization</div>
+              <div class="nav-card-title">
+                {{ $t("home.characterization") }}
+              </div>
               <div class="nav-card-desc">
-                Characterization and Cohorts reports
+                {{ $t("home.characterizationDescription") }}
               </div>
             </div>
           </div>
@@ -158,7 +157,9 @@ function redirectToStrategus() {
   background: rgb(var(--surface-0));
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .dark .nav-card {
@@ -214,6 +215,8 @@ function redirectToStrategus() {
   flex-shrink: 0;
   opacity: 0;
   transform: translateX(-4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 </style>

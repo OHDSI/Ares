@@ -2,10 +2,14 @@
   <div class="flex flex-row items-center justify-between">
     <div>
       <p class="text-base font-medium leading-none">
-        {{ zeroBaseLine ? "Zero baseline" : "Non-zero baseline" }}
+        {{
+          zeroBaseLine
+            ? $t("settings.baseline.zero")
+            : $t("settings.baseline.nonZero")
+        }}
       </p>
       <p class="setting-desc">
-        Whether the axis starts from 0 or the lowest value
+        {{ $t("settings.baseline.description") }}
       </p>
     </div>
     <InputSwitch v-model="zeroBaseLine" />

@@ -2,10 +2,12 @@
   <div class="flex flex-row items-center justify-between">
     <div>
       <p class="text-base font-medium leading-none">
-        {{ minMax ? "MIN/MAX" : "P10/P90" }}
+        {{
+          minMax ? $t("settings.minMax.minMax") : $t("settings.minMax.p10p90")
+        }}
       </p>
       <p class="setting-desc">
-        Use Min/Max or P10/P90 range in applicable reports
+        {{ $t("settings.minMax.description") }}
       </p>
     </div>
     <InputSwitch v-model="minMax" />

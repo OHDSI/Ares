@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 export default function getEChartsDeathByType({ data = [] }) {
   const domainCosts = data.reduce((acc, d) => {
     const CONCEPT_NAME = d.CONCEPT_NAME;
@@ -21,15 +22,21 @@ export default function getEChartsDeathByType({ data = [] }) {
     tooltip: {
       trigger: "item",
       formatter: ({ seriesName, data }) =>
-        `Domain: ${seriesName}<br/>Percent: ${(data.value * 100).toFixed(
-          2
-        )}%<br/>Cost: ${data.TOTAL_COST.toLocaleString()}`,
+        [
+          t("reports.release.death.domainValue", { value: seriesName }),
+          t("reports.release.death.percentValue", {
+            value: (data.value * 100).toFixed(2),
+          }),
+          t("reports.release.death.costValue", {
+            value: data.TOTAL_COST.toLocaleString(formatLocale),
+          }),
+        ].join("<br/>"),
     },
     legend: {
       orient: "horizontal",
       top: 0,
       title: {
-        text: "Domain",
+        text: t("common.domain"),
       },
       type: "scroll",
     },
@@ -42,7 +49,7 @@ export default function getEChartsDeathByType({ data = [] }) {
     },
     xAxis: {
       type: "value",
-      name: "% of Cost",
+      name: t("reports.release.death.pctOfCost"),
       nameLocation: "middle",
       axisLabel: {
         formatter: (v) => `${(v * 100).toFixed(0)}%`,

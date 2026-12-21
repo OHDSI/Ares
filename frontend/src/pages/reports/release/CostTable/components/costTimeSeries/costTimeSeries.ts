@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 
 export default function getEChartsOptionCostTimeseries({
@@ -14,18 +15,18 @@ export default function getEChartsOptionCostTimeseries({
       },
       formatter: (params) => {
         const lines = params.map((p) => {
-          const cost = Number(p.data[1]).toLocaleString();
+          const cost = Number(p.data[1]).toLocaleString(formatLocale);
           return `${p.marker}${p.seriesName}: ${cost}`;
         });
         const date = new Date(params[0].data[0]).toISOString().split("T")[0];
-        return `Date: ${date}<br/>${lines.join("<br/>")}`;
+        return `${t("reports.release.cost.tooltipDate", { value: date })}<br/>${lines.join("<br/>")}`;
       },
     },
     legend: {
       top: 0,
       type: "scroll",
       title: {
-        text: "Domain",
+        text: t("common.domain"),
       },
     },
     grid: {
@@ -43,7 +44,7 @@ export default function getEChartsOptionCostTimeseries({
     },
     xAxis: {
       type: "time",
-      name: "Date",
+      name: t("common.date"),
       nameLocation: "middle",
       nameGap: 30,
       axisLabel: {

@@ -21,6 +21,7 @@ import {
   getViewErrorMessage,
 } from "@/processes/exploreReports/config/viewRegistry";
 import errorMessages from "@/widgets/error/model/config/errorMessages";
+import { t } from "@/shared/i18n";
 import { COHORT_INDEX } from "@/shared/config/files";
 
 const state = {
@@ -143,8 +144,7 @@ function handleNetworkError(responses, { dispatch }, reportName, isDuckDb) {
     errorCode,
   }));
   if (isDuckDb) {
-    errorMessage =
-      "The file is unavailable or the server isn't responding. Please check your internet connection and your data folder then try again";
+    errorMessage = t("errors.duckdbFileUnavailable");
   }
   if (errorCode === 404 && !isDuckDb) {
     errorMessage = getViewErrorMessage(reportName);

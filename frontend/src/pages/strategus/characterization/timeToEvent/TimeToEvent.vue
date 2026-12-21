@@ -1,7 +1,9 @@
 <template>
   <div class="time-to-event">
     <div class="section">
-      <label class="field-label">Outcome</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.outcome")
+      }}</label>
       <OutcomeSelector
         v-model="selectedOutcome"
         :options="outcomeOptions"
@@ -28,10 +30,10 @@
       ]"
     >
       <div v-if="isFullscreen" class="section-header">
-        <h3>Time to Event</h3>
+        <h3>{{ $t("strategus.characterization.titles.timeToEvent") }}</h3>
         <button
           class="fullscreen-btn"
-          title="Exit fullscreen (Esc)"
+          :title="$t('strategus.characterization.exitFullscreen')"
           @click="exitFullscreen"
         >
           <SvgIcon :path="mdiFullscreenExit" :size="18" />
@@ -56,7 +58,7 @@
     </div>
 
     <div v-else-if="!loading" class="section empty-state">
-      Select an outcome, then click Generate.
+      {{ $t("strategus.characterization.prompts.selectOutcome") }}
     </div>
 
     <ResultsLoader :loader-state="loaderState" />
@@ -64,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from "vue";
 
 import ResultsLoader from "../shared/resultsLoader";
@@ -78,6 +81,8 @@ import SvgIcon from "@/shared/ui/svgIcon";
 import { mdiFullscreenExit } from "@mdi/js";
 import TtePlot from "./ttePlot";
 import TteTable from "./tteTable";
+
+const { t } = useI18n();
 
 const store = useStore();
 const darkMode = computed(() => store.getters.getSettings.darkMode);
@@ -117,8 +122,8 @@ const allData = ref([]);
 const activeResultTab = ref(0);
 watch(activeResultTab, (val) => updateUrl({ tteView: val }));
 const resultTabs = [
-  { key: "plots", label: "Plots" },
-  { key: "table", label: "Table" },
+  { key: "plots", label: t("strategus.characterization.views.plots") },
+  { key: "table", label: t("common.table") },
 ];
 
 const lastGeneratedConfig = ref(null);
@@ -132,13 +137,13 @@ watch(
   () => {
     showResults.value = false;
     allData.value = [];
-  }
+  },
 );
 
 async function fetchTimeToEventData(targetId, outcomeId) {
   const res = await StrategusService.characterization.getTimeToEvent(
     [targetId],
-    [outcomeId]
+    [outcomeId],
   );
   return res.data;
 }
@@ -156,7 +161,7 @@ async function generate() {
   try {
     const data = await fetchTimeToEventData(
       props.targetRow.cohortId,
-      selectedOutcome.value.cohortId
+      selectedOutcome.value.cohortId,
     );
     allData.value = data;
 
@@ -193,7 +198,7 @@ onMounted(async () => {
   const url = props.initialUrlState;
   if (url?.outcomeId && outcomeOptions.value.length) {
     const match = outcomeOptions.value.find(
-      (o) => o.cohortId === url.outcomeId
+      (o) => o.cohortId === url.outcomeId,
     );
     if (match) selectedOutcome.value = match;
   }

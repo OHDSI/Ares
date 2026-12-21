@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Network Data Quality Issues By Category">
+  <Panel :header="$t('reports.network.dataQuality.issuesByCategory')">
     <Echarts
       id="viz-category"
       :data="data"

@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 import { getGenderColor } from "@/shared/lib/chartColors";
 
@@ -97,13 +98,13 @@ export default function getEChartsOptionRecordProportionByAgeSexYear({
         const lines = params
           .map(
             (p) =>
-              `${p.marker}${p.seriesName}: ${p.data[1].toFixed(3)} per 1000`,
+              `${p.marker}${t("reports.release.death.seriesValuePer1000", { series: p.seriesName, value: p.data[1].toFixed(3) })}`,
           )
           .join("<br/>");
         const trellis = Object.keys(trellisToIndex).find(
           (k) => trellisToIndex[k] === params[0].axisIndex,
         );
-        return `Year: ${year}<br/>${lines}<br/>Age Decile: ${trellis}`;
+        return `${t("reports.release.death.yearValue", { value: year })}<br/>${lines}<br/>${t("reports.release.death.ageDecileValue", { value: trellis })}`;
       },
     },
     legend: {

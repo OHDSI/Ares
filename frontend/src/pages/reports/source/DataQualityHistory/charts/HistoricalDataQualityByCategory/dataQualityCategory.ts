@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { dqCategoryColors } from "@/shared/lib/chartColors";
 
 export default function getEChartsDataQualityResultsByCategory({
@@ -69,7 +70,7 @@ export default function getEChartsDataQualityResultsByCategory({
     },
     xAxis: {
       type: "time",
-      name: "CDM Release Date",
+      name: t("reports.source.shared.cdmReleaseDate"),
       nameLocation: "middle",
       nameGap: 30,
       axisLabel: {
@@ -86,7 +87,7 @@ export default function getEChartsDataQualityResultsByCategory({
     },
     yAxis: {
       type: "value",
-      name: "Checks Failed",
+      name: t("reports.source.shared.checksFailed"),
       nameLocation: "middle",
       nameRotate: 90,
       nameGap: 45,

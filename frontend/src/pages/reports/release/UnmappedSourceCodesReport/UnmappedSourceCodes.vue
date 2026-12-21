@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-5">
-    <Panel header="Unmapped Source Codes">
+    <Panel :header="$t('reports.release.unmapped.title')">
       <DataTable
         :striped-rows="store.getters.getSettings.strippedRows"
         removable-sort
@@ -8,7 +8,13 @@
         size="small"
         :globalFilterFields="['CDM_TABLE_NAME', 'CDM_FIELD_NAME']"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         v-model:filters="newFilters"
         :value="filteredRecords"
@@ -26,7 +32,7 @@
                 style="width: 45rem"
                 unstyled
                 v-model="newFilters['global'].value"
-                placeholder="Search in Table"
+                :placeholder="$t('common.searchInTable')"
               />
             </InputGroup>
           </div>
@@ -38,7 +44,7 @@
           sortable
           field="CDM_FIELD_NAME"
           filter-field="CDM_FIELD_NAME"
-          header="CDM Field"
+          :header="$t('reports.release.unmapped.cdmField')"
         >
           <template #body="{ data }">
             {{ data.CDM_FIELD_NAME }}
@@ -49,7 +55,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="cdmFieldOptions"
-              placeholder="Select CDM Field"
+              :placeholder="$t('reports.release.unmapped.selectCdmField')"
               class="p-column-filter w-full"
             >
               <template #option="slotProps">
@@ -65,7 +71,7 @@
           sortable
           field="CDM_TABLE_NAME"
           filter-field="CDM_TABLE_NAME"
-          header="CDM Table"
+          :header="$t('reports.release.unmapped.cdmTable')"
         >
           <template #body="{ data }">
             {{ data.CDM_TABLE_NAME }}
@@ -76,7 +82,7 @@
               v-model="filterModel.value"
               @change="filterCallback()"
               :options="cdmTableOptions"
-              placeholder="Select CDM Table"
+              :placeholder="$t('reports.release.unmapped.selectCdmTable')"
               class="p-column-filter w-full"
             >
               <template #option="slotProps">
@@ -85,11 +91,16 @@
             </MultiSelect>
           </template>
         </Column>
-        <Column sortable header="Source Value" field="SOURCE_VALUE"> </Column>
+        <Column
+          sortable
+          :header="$t('reports.release.unmapped.sourceValue')"
+          field="SOURCE_VALUE"
+        >
+        </Column>
         <Column
           :pt="{ headerContent: 'justify-end' }"
           sortable
-          header="# Records"
+          :header="$t('reports.release.unmapped.records')"
           field="RECORD_COUNT"
         >
           <template #body="slotProps">
@@ -98,7 +109,7 @@
                 {{
                   slotProps.data.RECORD_COUNT
                     ? formatComma(slotProps.data.RECORD_COUNT)
-                    : "No data"
+                    : $t("reports.release.shared.noData")
                 }}</span
               >
             </div>
@@ -113,21 +124,19 @@
               store.getters.getQueryIndex.TEMPORAL_CHARACTERIZATION
             "
             :icon="mdiHelpCircle"
-            tooltip="This report identifies columns in tables within the CDM where values are
-    mapped to 0 (unknown concept). It provides a listing of all unmapped source
-    values to be reviewed for potential inclusion or remediation."
+            :tooltip="$t('reports.release.unmapped.help')"
             @iconClicked="
               openNewTab(
                 links.getSqlQueryLink(
-                  store.getters.getQueryIndex.TEMPORAL_CHARACTERIZATION[0]
-                )
+                  store.getters.getQueryIndex.TEMPORAL_CHARACTERIZATION[0],
+                ),
               )
             "
           />
         </div>
       </template>
     </Panel>
-    <Panel header="Pivot Table">
+    <Panel :header="$t('reports.release.shared.pivotTable')">
       <Pivot
         :data="store.getters.getData.domainTable"
         :attributes="[

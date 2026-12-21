@@ -1,4 +1,16 @@
 import { PALETTE } from "@/shared/lib/chartColors";
+import { t } from "@/shared/i18n";
+
+const facetLabelOf = (r: {
+  outcomeName: string;
+  cleanWindow: unknown;
+  tar: string;
+}): string =>
+  t("strategus.characterization.incidence.facetLabel", {
+    outcome: r.outcomeName,
+    cleanWindow: r.cleanWindow,
+    tar: r.tar,
+  });
 
 const COL_LABEL_H = 30;
 const ROW_LABEL_H = 22;
@@ -27,13 +39,7 @@ export function cohortIncidenceChartSpec({
   if (!data.length) return {};
 
   const xField = plotXAxis === "Age" ? "ageGroupName" : "startYear";
-  const facetCol = [
-    ...new Set(
-      data.map(
-        (r) => `${r.outcomeName} (clean win ${r.cleanWindow}): ${r.tar}`,
-      ),
-    ),
-  ];
+  const facetCol = [...new Set(data.map(facetLabelOf))];
   const facetRow = [...new Set(data.map((r) => r.databaseName))];
   const xCategories = [...new Set(data.map((r) => r[xField]))];
   const colorField = plotSexStratify ? "genderName" : "databaseName";
@@ -97,10 +103,7 @@ export function cohortIncidenceChartSpec({
       });
 
       const facetData = data.filter(
-        (r) =>
-          r.databaseName === dbName &&
-          `${r.outcomeName} (clean win ${r.cleanWindow}): ${r.tar}` ===
-            facetLabel,
+        (r) => r.databaseName === dbName && facetLabelOf(r) === facetLabel,
       );
       for (let vi = 0; vi < colorValues.length; vi++) {
         const cv = colorValues[vi];
@@ -132,7 +135,14 @@ export function cohortIncidenceChartSpec({
     tooltip: {
       trigger: "item",
       formatter: (p) =>
-        p.data != null ? `${p.seriesName}: ${p.data.toFixed(2)} /100py` : "",
+        p.data != null
+          ? `${p.seriesName}: ${t(
+              "strategus.characterization.incidence.ratePer100py",
+              {
+                value: p.data.toFixed(2),
+              },
+            )}`
+          : "",
     },
     legend: { bottom: 0, data: colorValues },
     grid: grids,

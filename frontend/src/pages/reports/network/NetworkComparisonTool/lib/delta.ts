@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 import type { ComparisonMetric } from "@/processes/exploreReports/config/viewRegistry";
 
 export interface DeltaResult {
@@ -68,19 +69,24 @@ export function formatDelta(
   value: number | undefined,
   processingFunction?: (value: any) => string,
 ): string {
-  if (value === undefined || value === null || isNaN(value)) return "N/A";
+  if (value === undefined || value === null || isNaN(value))
+    return t("common.notAvailable");
   const magnitude = processingFunction
     ? processingFunction(Math.abs(value))
-    : Math.abs(value).toLocaleString();
+    : Math.abs(value).toLocaleString(formatLocale);
   return `${value < 0 ? "-" : signPrefix(value)}${magnitude}`;
 }
 
 export function formatDeltaPercent(value: number | undefined): string {
-  if (value === undefined || value === null || isNaN(value)) return "N/A";
+  if (value === undefined || value === null || isNaN(value))
+    return t("common.notAvailable");
   return `${signPrefix(value)}${value.toFixed(1)}%`;
 }
 
 export function formatDeltaPoints(value: number | undefined): string {
-  if (value === undefined || value === null || isNaN(value)) return "N/A";
-  return `${signPrefix(value)}${value.toFixed(1)}pp`;
+  if (value === undefined || value === null || isNaN(value))
+    return t("common.notAvailable");
+  return t("reports.network.comparison.deltaPointsValue", {
+    value: `${signPrefix(value)}${value.toFixed(1)}`,
+  });
 }

@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Drugs by Type">
+  <Panel :header="$t('reports.network.drilldown.drugsByType')">
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -16,19 +16,31 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Source" field="SOURCE"> </Column>
+          <Column sortable :header="$t('common.source')" field="SOURCE">
+          </Column>
 
-          <Column sortable header="Drug Type" field="CONCEPT_NAME"> </Column>
+          <Column
+            sortable
+            :header="$t('reports.network.drilldown.drugType')"
+            field="CONCEPT_NAME"
+          >
+          </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Number of Records"
+            :header="$t('common.numberOfRecords')"
             field="COUNT_VALUE"
           >
             <template #body="slotProps">
@@ -49,13 +61,13 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Learn about drug types."
+          :tooltip="$t('reports.network.drilldown.learnDrugTypes')"
           @iconClicked="openNewTab(links.getDocsLink('DRUG_EXPOSURE'))"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

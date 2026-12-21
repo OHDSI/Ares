@@ -18,7 +18,7 @@
         <span
           v-if="source === referenceKey"
           class="text-xs font-medium text-blue-500 dark:text-blue-400 ml-1"
-          >(reference)</span
+          >{{ $t("reports.network.comparison.referenceTag") }}</span
         >
       </div>
       <Echarts

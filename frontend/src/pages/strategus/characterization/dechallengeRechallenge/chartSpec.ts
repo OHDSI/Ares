@@ -1,5 +1,20 @@
+import { t } from "@/shared/i18n";
+
 export function failsChartSpec({ data = [] }: { data: any[] }) {
   if (!data.length) return {};
+
+  const DECHAL_EXPOSURE = t(
+    "strategus.characterization.dechal.chart.dechallengeExposure",
+  );
+  const RECHAL_EXPOSURE = t(
+    "strategus.characterization.dechal.chart.rechallengeExposure",
+  );
+  const DECHAL_OUTCOME = t(
+    "strategus.characterization.dechal.chart.dechallengeOutcome",
+  );
+  const RECHAL_OUTCOME = t(
+    "strategus.characterization.dechal.chart.rechallengeOutcome",
+  );
 
   const sorted = [...data].sort(
     (a, b) =>
@@ -8,7 +23,7 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
       a.dechallengeOutcomeStartDateOffset -
         b.dechallengeOutcomeStartDateOffset ||
       (a.rechallengeExposureStartDateOffset ?? 0) -
-        (b.rechallengeExposureStartDateOffset ?? 0)
+        (b.rechallengeExposureStartDateOffset ?? 0),
   );
 
   const persons = [...new Set(sorted.map((r) => r.personKey))];
@@ -26,7 +41,7 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
     dechalExposure.push(
       [r.dechallengeExposureStartDateOffset, y, r.dechallengeExposureNumber],
       [r.dechallengeExposureEndDateOffset, y, r.dechallengeExposureNumber],
-      [null, null, null]
+      [null, null, null],
     );
     dechalExposureStarts.push([
       r.dechallengeExposureStartDateOffset,
@@ -43,7 +58,7 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
       rechalExposure.push(
         [r.rechallengeExposureStartDateOffset, y, r.rechallengeExposureNumber],
         [r.rechallengeExposureEndDateOffset, y, r.rechallengeExposureNumber],
-        [null, null, null]
+        [null, null, null],
       );
       rechalExposureStarts.push([
         r.rechallengeExposureStartDateOffset,
@@ -66,8 +81,16 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
       formatter: (p) => {
         if (!p.data || p.data[0] == null) return "";
         const person = persons.length - p.data[1] + 1;
-        const eventNum = p.data[2] != null ? `, Event: ${p.data[2]}` : "";
-        return `Day: ${p.data[0]}, Person: ${person}${eventNum}`;
+        return p.data[2] != null
+          ? t("strategus.characterization.dechal.chart.tooltipWithEvent", {
+              day: p.data[0],
+              person,
+              event: p.data[2],
+            })
+          : t("strategus.characterization.dechal.chart.tooltip", {
+              day: p.data[0],
+              person,
+            });
       },
     },
     grid: { bottom: 80 },
@@ -94,13 +117,13 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
       },
     ],
     xAxis: {
-      name: "Time from first exposure",
+      name: t("strategus.characterization.dechal.chart.timeFromFirstExposure"),
       nameLocation: "center",
       nameGap: 30,
       type: "value",
     },
     yAxis: {
-      name: "Each line is one person",
+      name: t("strategus.characterization.dechal.chart.eachLineOnePerson"),
       nameLocation: "center",
       nameGap: 40,
       type: "value",
@@ -112,16 +135,11 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
     },
     legend: {
       top: 0,
-      data: [
-        "Dechallenge Exposure",
-        "Rechallenge Exposure",
-        "Dechallenge Outcome",
-        "Rechallenge Outcome",
-      ],
+      data: [DECHAL_EXPOSURE, RECHAL_EXPOSURE, DECHAL_OUTCOME, RECHAL_OUTCOME],
     },
     series: [
       {
-        name: "Dechallenge Exposure",
+        name: DECHAL_EXPOSURE,
         type: "line",
         data: dechalExposure,
         symbol: "none",
@@ -129,7 +147,7 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
         connectNulls: false,
       },
       {
-        name: "Rechallenge Exposure",
+        name: RECHAL_EXPOSURE,
         type: "line",
         data: rechalExposure,
         symbol: "none",
@@ -137,7 +155,7 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
         connectNulls: false,
       },
       {
-        name: "Dechallenge Outcome",
+        name: DECHAL_OUTCOME,
         type: "scatter",
         data: dechalOutcome,
         symbol: "diamond",
@@ -152,7 +170,7 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
         },
       },
       {
-        name: "Rechallenge Outcome",
+        name: RECHAL_OUTCOME,
         type: "scatter",
         data: rechalOutcome,
         symbol: "diamond",
@@ -167,7 +185,7 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
         },
       },
       {
-        name: "Dechallenge Exposure",
+        name: DECHAL_EXPOSURE,
         type: "scatter",
         data: dechalExposureStarts,
         symbol: "circle",
@@ -185,7 +203,7 @@ export function failsChartSpec({ data = [] }: { data: any[] }) {
         },
       },
       {
-        name: "Rechallenge Exposure",
+        name: RECHAL_EXPOSURE,
         type: "scatter",
         data: rechalExposureStarts,
         symbol: "circle",

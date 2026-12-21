@@ -17,7 +17,7 @@
       text
       rounded
       size="icon"
-      label="Search"
+      :label="$t('shared.toggleIcon.search')"
       plain
       :class="`${
         activated

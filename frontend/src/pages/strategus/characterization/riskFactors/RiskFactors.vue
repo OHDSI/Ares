@@ -1,7 +1,9 @@
 <template>
   <div class="risk-factors">
     <div class="section">
-      <label class="field-label">Outcome</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.outcome")
+      }}</label>
       <OutcomeSelector
         v-model="selectedOutcome"
         :options="outcomeOptions"
@@ -10,7 +12,7 @@
 
       <div class="controls-row">
         <div>
-          <label class="field-label">Database</label>
+          <label class="field-label">{{ $t("common.database") }}</label>
           <MultiSelect
             v-model="selectedDatabases"
             :options="availableDatabases"
@@ -18,12 +20,18 @@
             optionValue="id"
             class="w-full"
             :maxSelectedLabels="1"
-            selectedItemsLabel="{0} databases"
+            :selectedItemsLabel="
+              $t('strategus.characterization.main.databasesCount', {
+                count: '{0}',
+              })
+            "
             display="chip"
           />
         </div>
         <div>
-          <label class="field-label">Time-at-risk</label>
+          <label class="field-label">{{
+            $t("strategus.characterization.columns.timeAtRisk")
+          }}</label>
           <Dropdown
             v-model="selectedTar"
             :options="tarOptions"
@@ -32,7 +40,9 @@
           />
         </div>
         <div>
-          <label class="field-label">Outcome washout</label>
+          <label class="field-label">{{
+            $t("strategus.characterization.columns.outcomeWashout")
+          }}</label>
           <Dropdown
             v-model="selectedWashout"
             :options="washoutOptions"
@@ -52,8 +62,12 @@
         targetName,
         lastGeneratedConfig.outcomeName,
         ...lastGeneratedConfig.selectedDatabaseNames,
-        `TAR: ${lastGeneratedConfig.selectedTar}`,
-        `Washout: ${lastGeneratedConfig.selectedWashout}d`,
+        $t('strategus.characterization.context.tar', {
+          value: lastGeneratedConfig.selectedTar,
+        }),
+        $t('strategus.characterization.context.washout', {
+          days: lastGeneratedConfig.selectedWashout,
+        }),
       ]"
     />
 
@@ -69,10 +83,12 @@
       ]"
     >
       <div v-if="isFullscreen" class="section-header">
-        <h3>Risk Factors</h3>
+        <h3>
+          {{ $t("strategus.characterization.analyses.riskFactors.label") }}
+        </h3>
         <button
           class="fullscreen-btn"
-          title="Exit fullscreen (Esc)"
+          :title="$t('strategus.characterization.exitFullscreen')"
           @click="exitFullscreen"
         >
           <SvgIcon :path="mdiFullscreenExit" :size="18" />
@@ -85,8 +101,11 @@
         ><div :key="activeResultTab">
           <div v-if="activeResultTab === 0">
             <p class="table-note" v-if="helpTextObs">
-              Fraction of patients ({{ helpTextObs }}d prior obs.) stratified by
-              outcome during time-at-risk.
+              {{
+                $t("strategus.characterization.notes.binaryByOutcome", {
+                  days: helpTextObs,
+                })
+              }}
             </p>
             <RfBinaryTable
               :data="binaryRows"
@@ -99,8 +118,11 @@
 
           <div v-else-if="activeResultTab === 1">
             <p class="table-note" v-if="helpTextObs">
-              Continuous feature distributions ({{ helpTextObs }}d prior obs.)
-              stratified by outcome during time-at-risk.
+              {{
+                $t("strategus.characterization.notes.continuousByOutcome", {
+                  days: helpTextObs,
+                })
+              }}
             </p>
             <RfContinuousTable
               :data="continuousRows"
@@ -114,8 +136,11 @@
     </div>
 
     <div v-else-if="!loading" class="section empty-state">
-      Select an outcome, one or more databases, TAR, and washout, then click
-      Generate.
+      {{
+        $t(
+          "strategus.characterization.prompts.selectOutcomeDatabasesTarWashout",
+        )
+      }}
     </div>
 
     <ResultsLoader :loader-state="loaderState" />
@@ -123,6 +148,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import {
   ref,
   computed,
@@ -149,6 +175,8 @@ import { useCharacterizationUrl } from "@/shared/lib/composables/useCharacteriza
 import RfBinaryTable from "./rfBinaryTable";
 import RfContinuousTable from "./rfContinuousTable";
 
+const { t } = useI18n();
+
 const props = defineProps({
   targetRow: { type: Object },
   outcomeTable: { type: Array },
@@ -168,8 +196,14 @@ const lastGeneratedConfig = ref(null);
 const activeResultTab = ref(0);
 watch(activeResultTab, (val) => updateUrl({ rfView: val }));
 const resultTabs = [
-  { key: "binary", label: "Binary Features" },
-  { key: "continuous", label: "Continuous Features" },
+  {
+    key: "binary",
+    label: t("strategus.characterization.views.binaryFeatures"),
+  },
+  {
+    key: "continuous",
+    label: t("strategus.characterization.views.continuousFeatures"),
+  },
 ];
 
 const selectedOutcome = ref(null);
@@ -195,7 +229,7 @@ const outcomeName = computed(() => selectedOutcome.value?.cohortName ?? "");
 const selectedDatabaseNames = computed(() =>
   availableDatabases.value
     .filter((d) => selectedDatabases.value.includes(d.id))
-    .map((d) => d.name)
+    .map((d) => d.name),
 );
 
 const { tarOptions, tarValues, washoutOptions } =
@@ -213,7 +247,7 @@ watch(
   () => props.targetRow,
   () => {
     showResults.value = false;
-  }
+  },
 );
 
 function pivotBinary(rows: any[]) {
@@ -349,7 +383,7 @@ async function fetchContinuousRiskFactors(
   targetId,
   outcomeId,
   databaseIds,
-  tar
+  tar,
 ) {
   const res = await StrategusService.characterization.getContinuousRiskFactors({
     targetId,
@@ -400,7 +434,7 @@ async function generate() {
 
     const washout = selectedWashout.value;
     const firstCaseRow = caseCounts.find(
-      (r) => String(r.outcomeWashoutDays) === String(washout)
+      (r) => String(r.outcomeWashoutDays) === String(washout),
     );
     helpTextObs.value = firstCaseRow?.minPriorObservation ?? 365;
 
@@ -415,13 +449,13 @@ async function generate() {
       if (String(r.outcomeWashoutDays) === String(washout)) {
         targetCountByDb.set(
           r.databaseId,
-          r.withoutExcludedPersonCount ?? r.personCount ?? 0
+          r.withoutExcludedPersonCount ?? r.personCount ?? 0,
         );
       }
     }
 
     const filteredBinary = (binary ?? []).filter(
-      (r) => String(r.outcomeWashoutDays) === String(washout)
+      (r) => String(r.outcomeWashoutDays) === String(washout),
     );
     const filteredContinuous = (continuous ?? [])
       .filter((r) => String(r.outcomeWashoutDays) === String(washout))
@@ -462,8 +496,12 @@ async function generate() {
       databases: selectedDatabaseNames.value,
       ctxItems: [
         outcomeName.value,
-        `TAR: ${selectedTar.value}`,
-        `Washout: ${selectedWashout.value}d`,
+        t("strategus.characterization.context.tar", {
+          value: selectedTar.value,
+        }),
+        t("strategus.characterization.context.washout", {
+          days: selectedWashout.value,
+        }),
       ],
     });
   } catch {
@@ -486,7 +524,7 @@ const generateDisabled = computed(() => {
     selectedDatabases.value.length ===
       lastGeneratedConfig.value.selectedDatabaseIds?.length &&
     selectedDatabases.value.every((id) =>
-      lastGeneratedConfig.value.selectedDatabaseIds.includes(id)
+      lastGeneratedConfig.value.selectedDatabaseIds.includes(id),
     );
   return (
     sameIds &&
@@ -520,14 +558,14 @@ onMounted(async () => {
 
   if (url?.outcomeId && outcomeOptions.value.length) {
     const match = outcomeOptions.value.find(
-      (o) => o.cohortId === url.outcomeId
+      (o) => o.cohortId === url.outcomeId,
     );
     if (match) selectedOutcome.value = match;
   }
 
   if (url?.databaseIds?.length) {
     const valid = url.databaseIds.filter((id) =>
-      availableDatabases.value.some((d) => d.id === id)
+      availableDatabases.value.some((d) => d.id === id),
     );
     if (valid.length) selectedDatabases.value = valid;
   } else if (
@@ -600,7 +638,9 @@ onMounted(async () => {
   color: var(--color-text-subtle);
   padding: 4px;
   border-radius: 4px;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .fullscreen-btn:hover {

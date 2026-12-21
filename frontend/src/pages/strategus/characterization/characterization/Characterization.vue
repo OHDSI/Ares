@@ -3,15 +3,17 @@
     <Transition name="state-fade" mode="out-in">
       <div v-if="!selectedTarget" class="target-section">
         <div class="section-header">
-          <h3>Select Target Cohort</h3>
-          <span class="section-sub"
-            >Choose a target to explore characterization results</span
-          >
+          <h3>
+            {{ $t("strategus.characterization.main.selectTargetCohort") }}
+          </h3>
+          <span class="section-sub">{{
+            $t("strategus.characterization.main.chooseTarget")
+          }}</span>
         </div>
         <Transition name="tab-fade">
           <div v-if="showTargetTable || targetTableError" class="section">
             <Message v-if="targetTableError" severity="error" :closable="false">
-              Unable to reach the backend. Check that the server is running.
+              {{ $t("strategus.characterization.main.backendUnreachable") }}
             </Message>
             <TargetTable
               v-else
@@ -23,14 +25,16 @@
         </Transition>
         <ResultsLoader
           :loader-state="targetLoaderState"
-          :text="'Loading targets'"
+          :text="$t('strategus.characterization.main.loadingTargets')"
         />
       </div>
 
       <div v-else class="selected-state">
         <div class="active-target-bar">
           <div class="active-target-info">
-            <span class="active-target-label">Target</span>
+            <span class="active-target-label">{{
+              $t("strategus.characterization.columns.target")
+            }}</span>
             <span class="active-target-name">{{
               selectedTarget.cohortName
             }}</span>
@@ -49,7 +53,7 @@
             />
             <span class="active-target-divider" />
             <Button
-              label="Change"
+              :label="$t('strategus.characterization.main.change')"
               icon="pi pi-pencil"
               severity="secondary"
               text
@@ -64,7 +68,7 @@
           severity="error"
           class="mt-3"
         >
-          No analysis results available for this target.
+          {{ $t("strategus.characterization.main.noAnalysisResults") }}
         </Message>
 
         <div v-if="availableAnalyses.length" class="analysis-area">
@@ -107,7 +111,12 @@
                           <span class="sticky-ctx sticky-db">{{
                             stickyDatabases.length === 1
                               ? stickyDatabases[0]
-                              : `${stickyDatabases.length} databases`
+                              : $t(
+                                  "strategus.characterization.main.databasesCount",
+                                  {
+                                    count: stickyDatabases.length,
+                                  },
+                                )
                           }}</span>
                         </Tooltip>
                       </template>
@@ -153,7 +162,7 @@
 
             <ResultsLoader
               :loader-state="outcomeLoaderState"
-              :text="'Loading outcomes'"
+              :text="$t('strategus.characterization.main.loadingOutcomes')"
             />
           </div>
         </div>
@@ -190,6 +199,7 @@ import {
 } from "vue";
 import { useRoute, onBeforeRouteUpdate } from "vue-router";
 import { useStore } from "vuex";
+import { useI18n } from "vue-i18n";
 import { EXPLORER_CONTENT_TARGET } from "@/widgets/explorer";
 
 import Button from "primevue/button";
@@ -214,6 +224,7 @@ import { useCharacterizationUrl } from "@/shared/lib/composables/useCharacteriza
 import useRubberBandSelection from "@/shared/lib/composables/useRubberBandSelection";
 import CopyButton from "@/shared/lib/copyButton";
 
+const { t } = useI18n();
 const route = useRoute();
 const store = useStore();
 
@@ -228,56 +239,64 @@ const { copyVisible, copyPos, copyText, rbsCopied, onCopied } =
 const ANALYSIS_DEFS = [
   {
     key: "databaseComparator",
-    label: "Database Comparison",
+    label: t("strategus.characterization.analyses.databaseComparison.label"),
     component: markRaw(DatabaseComparison),
     needsOutcome: false,
-    description:
-      "Compare covariates at index between two databases for the same cohort.",
+    description: t(
+      "strategus.characterization.analyses.databaseComparison.description",
+    ),
   },
   {
     key: "cohortComparator",
-    label: "Cohort Comparison",
+    label: t("strategus.characterization.analyses.cohortComparison.label"),
     component: markRaw(CohortComparison),
     needsOutcome: false,
     needsTargetTable: true,
-    description:
-      "Compare covariates at index between two cohorts within the same database.",
+    description: t(
+      "strategus.characterization.analyses.cohortComparison.description",
+    ),
   },
   {
     key: "dechalRechal",
-    label: "Dechallenge Rechallenge",
+    label: t(
+      "strategus.characterization.analyses.dechallengeRechallenge.label",
+    ),
     component: markRaw(DechallengeRechallenge),
     needsOutcome: true,
-    description:
-      "View how often the outcome occurs just before the target stops (positive dechallenge) and how often the outcome restarts shortly after the target restarts (positive rechallenge).",
+    description: t(
+      "strategus.characterization.analyses.dechallengeRechallenge.description",
+    ),
   },
   {
     key: "riskFactors",
-    label: "Risk Factors",
+    label: t("strategus.characterization.analyses.riskFactors.label"),
     component: markRaw(RiskFactors),
     needsOutcome: true,
-    description:
-      "View features associated with having or not having the outcome during the time-at-risk.",
+    description: t(
+      "strategus.characterization.analyses.riskFactors.description",
+    ),
   },
   {
     key: "timeToEvent",
-    label: "Time-to-event",
+    label: t("strategus.characterization.analyses.timeToEvent.label"),
     component: markRaw(TimeToEvent),
     needsOutcome: true,
-    description:
-      "View the timing of all outcomes relative to the target index date and whether the outcome was first or subsequent.",
+    description: t(
+      "strategus.characterization.analyses.timeToEvent.description",
+    ),
   },
   {
     key: "caseSeries",
-    label: "Case Series",
+    label: t("strategus.characterization.analyses.caseSeries.label"),
     component: markRaw(CaseSeries),
     needsOutcome: true,
-    description:
-      "View features that occur before target index, between target index and outcome, and after outcome for patients with the outcome during the time-at-risk.",
+    description: t(
+      "strategus.characterization.analyses.caseSeries.description",
+    ),
   },
   {
     key: "cohortIncidence",
-    label: "Cohort Incidence",
+    label: t("strategus.characterization.analyses.cohortIncidence.label"),
     component: markRaw(CohortIncidence),
     needsOutcome: true,
   },

@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsComparisonObservedByMonth({
   zeroBaseline = false,
   data = [],
@@ -29,7 +30,7 @@ export default function getEChartsComparisonObservedByMonth({
       formatter: (params) => {
         const date = new Date(params[0].value[0]);
         return (
-          `Date: ${date.toISOString().slice(0, 7)}<br/>` +
+          `${t("reports.network.tooltip.dateValue", { value: date.toISOString().slice(0, 7) })}<br/>` +
           params
             .map(
               (p) =>
@@ -54,7 +55,7 @@ export default function getEChartsComparisonObservedByMonth({
     },
     yAxis: {
       type: "value",
-      name: "% of People Observed",
+      name: t("reports.network.comparison.percentOfPeopleObserved"),
       nameLocation: "middle",
       nameGap: 50,
       min: zeroBaseline ? 0 : undefined,

@@ -11,26 +11,31 @@
     <div class="dialog-body">
       <div class="dialog-col">
         <div class="col-section">
-          <label class="section-label">Selection</label>
+          <label class="section-label">{{
+            $t("widgets.selectionEdit.selection")
+          }}</label>
           <div class="field-stack">
             <div>
               <label class="field-label"
-                >Title <span class="required-mark">*</span></label
+                >{{ $t("widgets.selectionEdit.title") }}
+                <span class="required-mark">*</span></label
               >
               <InputText
                 :class="['w-full', { 'input-error': titleError }]"
-                placeholder="Enter a title"
+                :placeholder="$t('widgets.selectionEdit.enterTitle')"
                 size="small"
                 v-model="openedSelection.body.title"
                 @input="titleError = false"
               />
-              <span v-if="titleError" class="error-msg">Title is required</span>
+              <span v-if="titleError" class="error-msg">{{
+                $t("widgets.selectionEdit.titleRequired")
+              }}</span>
             </div>
             <div>
-              <label class="field-label">Description</label>
+              <label class="field-label">{{ $t("common.description") }}</label>
               <Textarea
                 class="w-full"
-                placeholder="Describe this selection…"
+                :placeholder="$t('widgets.selectionEdit.describeSelection')"
                 auto-resize
                 rows="7"
                 v-model="openedSelection.body.description"
@@ -40,10 +45,14 @@
         </div>
 
         <div class="col-section">
-          <label class="section-label">Scope</label>
+          <label class="section-label">{{
+            $t("widgets.selectionEdit.scope")
+          }}</label>
           <div class="field-stack">
             <div>
-              <label class="field-label">Type</label>
+              <label class="field-label">{{
+                $t("widgets.selectionEdit.type")
+              }}</label>
               <Dropdown
                 class="w-full"
                 v-model="openedSelection.metadata.scope.type"
@@ -78,7 +87,7 @@
       <div class="dialog-col notes-col">
         <div class="col-section notes-section">
           <div class="notes-header">
-            <label class="section-label">Notes</label>
+            <label class="section-label">{{ $t("common.notes") }}</label>
             <Button
               unstyled
               :pt="{
@@ -90,7 +99,7 @@
               @click="addNote"
             >
               <svg-icon type="mdi" :path="mdiPlusThick" :size="14" />
-              <span>Add note</span>
+              <span>{{ $t("widgets.selectionEdit.addNote") }}</span>
             </Button>
           </div>
           <div class="notes-list">
@@ -103,7 +112,7 @@
               :key="note.id"
             />
             <div v-if="!openedSelection.body.notes.length" class="notes-empty">
-              No notes yet. Add one to annotate this selection.
+              {{ $t("widgets.selectionEdit.noNotesYet") }}
             </div>
           </div>
         </div>
@@ -121,7 +130,7 @@
         }"
         @click="cancel"
       >
-        Cancel
+        {{ $t("widgets.confirm.cancel") }}
       </Button>
       <Button
         unstyled
@@ -133,7 +142,7 @@
         }"
         @click="submit"
       >
-        Save
+        {{ $t("widgets.selectionEdit.save") }}
       </Button>
     </template>
   </Dialog>
@@ -154,6 +163,7 @@ import MultiSelect from "primevue/multiselect";
 import { mdiPlusThick } from "@mdi/js";
 import SvgIcon from "@/shared/ui/svgIcon";
 import { useRoute } from "vue-router";
+import { useI18n } from "vue-i18n";
 
 interface Props {
   action: (a) => void;
@@ -169,6 +179,7 @@ interface Props {
 
 const props = defineProps<Props>();
 const route = useRoute();
+const { t } = useI18n();
 
 const store = useStore();
 
@@ -184,12 +195,20 @@ const renderDialog = computed({
 const scopes = computed(() =>
   [
     {
-      title: "Selected Releases",
+      title: t("widgets.selectionEdit.scopes.selectedReleases"),
       value: "releaseList",
       show: route.params.release,
     },
-    { title: "Selected Sources", value: "sourceList", show: route.params.cdm },
-    { title: "Concept-wide", value: "conceptID", show: route.params.concept },
+    {
+      title: t("widgets.selectionEdit.scopes.selectedSources"),
+      value: "sourceList",
+      show: route.params.cdm,
+    },
+    {
+      title: t("widgets.selectionEdit.scopes.conceptWide"),
+      value: "conceptID",
+      show: route.params.concept,
+    },
   ].filter((val) => val.show),
 );
 const currentSource = computed(() => {

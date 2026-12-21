@@ -1,5 +1,5 @@
 <template>
-  <Panel header="CDM Source Details">
+  <Panel :header="$t('reports.release.metadata.sourceDetailsTitle')">
     <div
       class="flex flex-col gap-2 p-5"
       v-if="store.getters.getData.cdmsourceData"
@@ -16,16 +16,15 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="CDM Source
-                Details are derived from the CDM_SOURCE table."
+          :tooltip="$t('reports.release.metadata.sourceDetailsHelp')"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
-              links.getSqlQueryLink(store.getters.getQueryIndex.CDM_SOURCE[0])
+              links.getSqlQueryLink(store.getters.getQueryIndex.CDM_SOURCE[0]),
             )
           "
         />

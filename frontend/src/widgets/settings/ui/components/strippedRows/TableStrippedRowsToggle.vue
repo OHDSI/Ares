@@ -1,9 +1,11 @@
 <template>
   <div class="flex flex-row items-center justify-between">
     <div>
-      <p class="text-base font-medium leading-none">Striped rows</p>
+      <p class="text-base font-medium leading-none">
+        {{ $t("settings.stripedRows.title") }}
+      </p>
       <p class="setting-desc">
-        Render alternating table rows in different color
+        {{ $t("settings.stripedRows.description") }}
       </p>
     </div>
     <InputSwitch v-model="strippedRows" />

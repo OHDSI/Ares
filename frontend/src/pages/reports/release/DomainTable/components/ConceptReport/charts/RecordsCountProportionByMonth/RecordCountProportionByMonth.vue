@@ -1,8 +1,10 @@
 <template>
-  <Panel header="Record Count Proportion by Month">
+  <Panel
+    :header="$t('reports.release.domainTable.recordCountProportionByMonth')"
+  >
     <template #icons>
       <ChartHeader
-        title="Record Count Proportion by Month"
+        :title="$t('reports.release.domainTable.recordCountProportionByMonth')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -25,19 +27,25 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Date" field="date">
+          <Column sortable :header="$t('common.date')" field="date">
             <template #body="slotProps">
               <div>
                 {{
                   slotProps.data.X_CALENDAR_MONTH
                     ? slotProps.data.X_CALENDAR_MONTH
-                    : "no data"
+                    : $t("reports.release.domainTable.noDataLowercase")
                 }}
               </div>
             </template>
@@ -47,7 +55,7 @@
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="RPP1000"
+            :header="$t('common.columnNames.RPP1000')"
             field="Y_PREVALENCE_1000PP"
           >
           </Column>
@@ -60,12 +68,12 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Proportion of people with at least one record per 1000 people."
+          :tooltip="$t('reports.release.domainTable.rpp1000Help')"
         />
         <ChartActionIcon
           v-if="store.getters.getData.isNotStationary"
           :icon="mdiClockAlert"
-          tooltip="This time series has been deemed non-stationary by temporal characterization."
+          :tooltip="$t('reports.release.domainTable.nonStationary')"
         />
         <ChartActionIcon
           v-if="store.getters.getData.isNotStationary"
@@ -75,13 +83,13 @@
         />
         <ChartActionIcon
           :icon="mdiDatabaseClock"
-          tooltip="Review this Time-Series across data source releases."
+          :tooltip="$t('reports.release.domainTable.reviewAcrossReleases')"
           @iconClicked="router.push(getSourceConceptReportLink())"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(
