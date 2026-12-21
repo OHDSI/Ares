@@ -10,7 +10,7 @@
       <img
         :class="{ inverted: !isDarkMode }"
         :src="icon"
-        alt="Ares logo"
+        :alt="$t('app.aresLogo')"
         width="45"
       />
     </Button>
@@ -47,16 +47,16 @@ watch(
     window.addEventListener("scroll", update, { passive: true });
     onCleanup(() => window.removeEventListener("scroll", update));
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const isDarkMode = computed(() => store.getters.getSettings?.darkMode ?? false);
 const isSticky = computed(
-  () => store.getters.getSettings?.stickyNavBar ?? false
+  () => store.getters.getSettings?.stickyNavBar ?? false,
 );
 const isAresMode = computed(() => !!store.getters.getSelectedFolder);
 const isStrategusMode = computed(() =>
-  route.path.startsWith("/characterization")
+  route.path.startsWith("/characterization"),
 );
 </script>
 
@@ -78,7 +78,9 @@ const isStrategusMode = computed(() =>
   position: sticky;
   top: 0;
   border-bottom: 1px solid transparent;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease,
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
     padding-top 0.2s ease;
 }
 

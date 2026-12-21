@@ -1,5 +1,8 @@
 <template>
-  <Panel header="Domain Data Stratification By Visit" v-if="showChart">
+  <Panel
+    :header="$t('reports.release.domainTable.stratificationByVisit')"
+    v-if="showChart"
+  >
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -16,15 +19,32 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Concept ID" field="CONCEPT_ID"> </Column>
-          <Column sortable header="CONCEPT_NAME" field="CONCEPT_NAME"> </Column>
-          <Column sortable header="# Records" field="RECORD_COUNT"> </Column>
+          <Column sortable :header="$t('common.conceptId')" field="CONCEPT_ID">
+          </Column>
+          <Column
+            sortable
+            :header="$t('common.columnNames.CONCEPT_NAME')"
+            field="CONCEPT_NAME"
+          >
+          </Column>
+          <Column
+            sortable
+            :header="$t('reports.release.domainTable.numRecords')"
+            field="RECORD_COUNT"
+          >
+          </Column>
         </DataTable>
       </div>
     </CollapseTransition>
@@ -32,8 +52,7 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Any domain data categorized as a Visit of 'No matching concept' implies
-            that this data had no associated Visit on the Domain record."
+          :tooltip="$t('reports.release.domainTable.stratificationByVisitHelp')"
         />
       </div>
     </template>

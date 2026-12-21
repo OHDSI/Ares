@@ -1,6 +1,6 @@
 <template>
   <div class="bottom-nav">
-    <Tooltip text="View release notes">
+    <Tooltip :text="$t('nav.releaseNotes')">
       <button
         class="version-btn"
         @click="openNewTab(links.aresReleaseInfo(appVersion))"
@@ -13,7 +13,7 @@
     </Tooltip>
 
     <div class="flex flex-row gap-3 items-center pr-2">
-      <Tooltip v-if="webApiEnabled" text="WebAPI">
+      <Tooltip v-if="webApiEnabled" :text="$t('nav.webApi')">
         <Button
           severity="secondary"
           text
@@ -24,7 +24,7 @@
         </Button>
       </Tooltip>
 
-      <Tooltip text="Documentation">
+      <Tooltip :text="$t('nav.documentation')">
         <Button
           severity="secondary"
           text
@@ -35,7 +35,7 @@
         </Button>
       </Tooltip>
 
-      <Tooltip text="GitHub">
+      <Tooltip :text="$t('nav.github')">
         <Button
           severity="secondary"
           text
@@ -48,7 +48,7 @@
 
       <div class="nav-divider" />
 
-      <Tooltip text="Home">
+      <Tooltip :text="$t('nav.home')">
         <Button
           severity="secondary"
           text
@@ -59,7 +59,7 @@
         </Button>
       </Tooltip>
 
-      <Tooltip text="Network Overview">
+      <Tooltip :text="$t('nav.networkOverview')">
         <Button
           severity="secondary"
           text
@@ -70,7 +70,7 @@
         </Button>
       </Tooltip>
 
-      <Tooltip text="Settings">
+      <Tooltip :text="$t('settings.title')">
         <Button
           severity="secondary"
           text

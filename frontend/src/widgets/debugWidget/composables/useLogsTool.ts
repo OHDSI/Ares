@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 import { ref, nextTick, onUnmounted, type Ref } from "vue";
 import { StrategusService } from "@/shared/api/aresApi/services/strategusService";
 
@@ -28,14 +29,15 @@ export function useLogsTool(intervalSec: Ref<number>) {
         logsEntries.value.push(...entries);
         logsCursor.value = cursor;
         logsError.value = null;
-        logsLastUpdated.value = new Date().toLocaleTimeString();
+        logsLastUpdated.value = new Date().toLocaleTimeString(formatLocale);
         await nextTick();
         if (logsListRef.value) {
           logsListRef.value.scrollTop = logsListRef.value.scrollHeight;
         }
       }
     } catch (e: unknown) {
-      logsError.value = e instanceof Error ? e.message : "Failed to fetch logs";
+      logsError.value =
+        e instanceof Error ? e.message : t("widgets.devTools.logs.fetchFailed");
     }
   }
 

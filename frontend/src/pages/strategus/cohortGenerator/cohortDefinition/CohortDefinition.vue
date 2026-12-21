@@ -3,16 +3,24 @@
     <div class="section">
       <div class="controls">
         <div class="selector-wrap">
-          <label class="field-label">Cohort</label>
+          <label class="field-label">{{ $t("strategus.shared.cohort") }}</label>
           <Dropdown
             v-model="selectedCohortId"
             :options="cohortOptions"
             optionLabel="label"
             optionValue="value"
-            placeholder="Select a cohort…"
+            :placeholder="
+              $t('strategus.cohortGenerator.cohortDefinition.selectCohort')
+            "
             :loading="props.cohortsLoading"
             :emptyMessage="
-              props.cohortsLoading ? 'Loading cohorts…' : 'No cohorts found'
+              props.cohortsLoading
+                ? $t(
+                    'strategus.cohortGenerator.cohortDefinition.loadingCohorts',
+                  )
+                : $t(
+                    'strategus.cohortGenerator.cohortDefinition.noCohortsFound',
+                  )
             "
             filter
             :virtualScrollerOptions="{ itemSize: 28 }"
@@ -47,14 +55,18 @@
       <Transition name="tab-fade" mode="out-in">
         <div :key="activeTab">
           <div v-if="activeTab === 0" class="definition-body">
-            <div v-if="definitionLoading" class="loading-msg">Loading…</div>
+            <div v-if="definitionLoading" class="loading-msg">
+              {{ $t("strategus.cohortGenerator.cohortDefinition.loading") }}
+            </div>
             <template v-else-if="selectedIsSubset">
               <div class="subset-block">
                 <div class="subset-notice">
                   <p class="subset-notice__text">
-                    This is a subset cohort - defined by applying additional
-                    filters to a parent cohort rather than by its own entry
-                    criteria. The parent cohort definition is shown below.
+                    {{
+                      $t(
+                        "strategus.cohortGenerator.cohortDefinition.subsetNotice",
+                      )
+                    }}
                   </p>
                   <button
                     v-if="parentCohort"
@@ -62,8 +74,13 @@
                     @click="loadParent"
                   >
                     <i class="pi pi-arrow-right" />
-                    Switch to
-                    <strong>{{ parentCohort.cohortName }}</strong>
+                    <i18n-t
+                      keypath="strategus.cohortGenerator.cohortDefinition.switchTo"
+                    >
+                      <template #name>
+                        <strong>{{ parentCohort.cohortName }}</strong>
+                      </template>
+                    </i18n-t>
                   </button>
                 </div>
 
@@ -73,12 +90,20 @@
                   v-html="definitionHtml"
                 />
                 <div v-else class="loading-msg">
-                  No parent definition available.
+                  {{
+                    $t(
+                      "strategus.cohortGenerator.cohortDefinition.noParentDefinition",
+                    )
+                  }}
                 </div>
 
                 <template v-if="subsetDefinitionHtml">
                   <div class="subset-filters-header">
-                    <span class="subset-def-label">Subset filters</span>
+                    <span class="subset-def-label">{{
+                      $t(
+                        "strategus.cohortGenerator.cohortDefinition.subsetFilters",
+                      )
+                    }}</span>
                   </div>
                   <div
                     class="definition-md subset-filters-md"
@@ -93,7 +118,11 @@
                 class="definition-md"
                 v-html="definitionHtml"
               />
-              <div v-else class="loading-msg">No definition available.</div>
+              <div v-else class="loading-msg">
+                {{
+                  $t("strategus.cohortGenerator.cohortDefinition.noDefinition")
+                }}
+              </div>
             </template>
           </div>
 
@@ -119,22 +148,32 @@
 
           <div v-else-if="activeTab === 3" class="attrition-section">
             <div v-if="attritionLoading" class="loading-msg">
-              Loading attrition data…
+              {{
+                $t(
+                  "strategus.cohortGenerator.cohortDefinition.loadingAttrition",
+                )
+              }}
             </div>
 
             <template v-else-if="inclusionRules.length">
               <div class="attrition-controls">
                 <div class="control-group">
-                  <label class="field-label">Database</label>
+                  <label class="field-label">{{ $t("common.database") }}</label>
                   <Dropdown
                     v-model="selectedDatabase"
                     :options="availableDatabases"
-                    placeholder="Select database…"
+                    :placeholder="
+                      $t(
+                        'strategus.cohortGenerator.cohortDefinition.selectDatabase',
+                      )
+                    "
                     class="db-dropdown"
                   />
                 </div>
                 <div class="control-group">
-                  <label class="field-label">Mode</label>
+                  <label class="field-label">{{
+                    $t("strategus.cohortGenerator.cohortDefinition.mode")
+                  }}</label>
                   <SelectButton
                     v-model="modeId"
                     :options="modeOptions"
@@ -150,32 +189,59 @@
                   size="small"
                   class="attrition-table"
                 >
-                  <Column header="Rule" field="ruleName" />
                   <Column
-                    :header="modeId === 1 ? 'Subjects' : 'Records'"
+                    :header="
+                      $t('strategus.cohortGenerator.cohortDefinition.rule')
+                    "
+                    field="ruleName"
+                  />
+                  <Column
+                    :header="
+                      modeId === 1
+                        ? $t('strategus.shared.subjects')
+                        : $t('common.records')
+                    "
                     field="personCount"
                   >
                     <template #body="{ data }">{{
                       formatComma(data.personCount)
                     }}</template>
                   </Column>
-                  <Column header="Dropped" field="dropCount">
+                  <Column
+                    :header="
+                      $t('strategus.cohortGenerator.cohortDefinition.dropped')
+                    "
+                    field="dropCount"
+                  >
                     <template #body="{ data }">
                       {{ formatComma(data.dropCount) }}
                       <span class="pct-label">({{ data.dropPercent }})</span>
                     </template>
                   </Column>
-                  <Column header="Retained" field="retainPercent" />
+                  <Column
+                    :header="
+                      $t('strategus.cohortGenerator.cohortDefinition.retained')
+                    "
+                    field="retainPercent"
+                  />
                 </DataTable>
                 <AttritionChart :rows="attritionRows" />
               </template>
               <div v-else class="loading-msg">
-                Select a database to view attrition.
+                {{
+                  $t(
+                    "strategus.cohortGenerator.cohortDefinition.selectDatabaseForAttrition",
+                  )
+                }}
               </div>
             </template>
 
             <div v-else class="loading-msg">
-              No inclusion rules defined for this cohort.
+              {{
+                $t(
+                  "strategus.cohortGenerator.cohortDefinition.noInclusionRules",
+                )
+              }}
             </div>
           </div>
         </div>
@@ -183,7 +249,11 @@
     </div>
 
     <div v-else-if="!loading" class="section empty-state">
-      Select a cohort, then click Generate.
+      {{
+        $t(
+          "strategus.cohortGenerator.cohortDefinition.selectCohortThenGenerate",
+        )
+      }}
     </div>
 
     <ResultsLoader :loader-state="loaderState" />
@@ -192,6 +262,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import { marked } from "marked";
 import Dropdown from "primevue/dropdown";
 import SelectButton from "primevue/selectbutton";
@@ -207,7 +278,7 @@ import ResultsLoader from "@/pages/strategus/characterization/shared/resultsLoad
 import ViewToggle from "@/pages/strategus/characterization/shared/viewToggle";
 import CopyButton from "@/shared/lib/copyButton";
 import AttritionChart from "@/pages/strategus/cohortGenerator/attritionChart";
-import { computeAttrition, MODE_OPTIONS } from "../attritionUtils";
+import { computeAttrition, getModeOptions } from "../attritionUtils";
 import { useCohortUrl } from "@/shared/lib/composables/useCohortUrl";
 
 marked.use({ async: false });
@@ -217,6 +288,7 @@ const jsonExtensions = [json()];
 
 const props = defineProps<{ cohortList: any[]; cohortsLoading?: boolean }>();
 
+const { t } = useI18n();
 const { readUrl, updateUrl } = useCohortUrl();
 
 const cohortOptions = computed(() => {
@@ -261,10 +333,18 @@ const lastGeneratedConfig = ref<{ cohortId: number } | null>(null);
 const activeTab = ref(_url.defTab ?? 0);
 
 const tabs = [
-  { key: "definition", label: "Definition" },
-  { key: "json", label: "JSON" },
-  { key: "sql", label: "SQL" },
-  { key: "attrition", label: "Inclusion Rules & Attrition" },
+  {
+    key: "definition",
+    label: t("strategus.cohortGenerator.cohortDefinition.definition"),
+  },
+  { key: "json", label: t("strategus.cohortGenerator.cohortDefinition.json") },
+  { key: "sql", label: t("strategus.cohortGenerator.cohortDefinition.sql") },
+  {
+    key: "attrition",
+    label: t(
+      "strategus.cohortGenerator.cohortDefinition.inclusionRulesAttrition",
+    ),
+  },
 ];
 
 const prettyJson = computed(() => {
@@ -293,7 +373,7 @@ const inclusionStats = ref<any[]>([]);
 const attritionLoading = ref(false);
 const selectedDatabase = ref<string | null>(_url.database ?? null);
 const modeId = ref(_url.modeId ?? 1);
-const modeOptions = MODE_OPTIONS;
+const modeOptions = getModeOptions();
 
 const availableDatabases = computed(() =>
   [

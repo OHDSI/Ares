@@ -35,11 +35,11 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Database</span>
+          <span>{{ $t("common.database") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.databaseName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -54,11 +54,11 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Target</span>
+          <span>{{ $t("strategus.characterization.columns.target") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.targetName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -73,11 +73,11 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Outcome</span>
+          <span>{{ $t("strategus.characterization.columns.outcome") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.outcomeName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -92,11 +92,13 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Outcome Type</span>
+          <span>{{
+            $t("strategus.characterization.tte.outcomeTypeColumn")
+          }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.outcomeType"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -111,11 +113,11 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Timing</span>
+          <span>{{ $t("strategus.characterization.columns.timing") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.targetOutcomeType"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -130,7 +132,7 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Days</span>
+          <span>{{ $t("strategus.characterization.tte.days") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.timeToEvent"
@@ -149,7 +151,7 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span># Events</span>
+          <span>{{ $t("strategus.characterization.tte.numEvents") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.numEvents"
@@ -171,11 +173,11 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Scale</span>
+          <span>{{ $t("strategus.characterization.tte.scale") }}</span>
           <FilterInput
             v-if="showFilters"
             :filterObj="tableFilters.timeScale"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -184,6 +186,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ref, computed, watch, onMounted, nextTick } from "vue";
 import TableToolbar from "@/widgets/tableToolbar";
 import DataTable from "primevue/datatable";
@@ -196,6 +199,8 @@ import { useStore } from "vuex";
 import { UPDATE_COLUMN_SELECTION } from "@/widgets/settings/model/store/actions.type";
 import { useTableFilter } from "../../shared/useTableFilter";
 import { useTableUrlState } from "@/shared/lib/composables/useTableUrlState";
+
+const { t } = useI18n();
 
 const props = defineProps<{
   data: any[];
@@ -217,14 +222,23 @@ const STORAGE_KEY = "char:timeToEvent";
 const urlState = useTableUrlState(STORAGE_KEY);
 
 const tableColumnOptions = [
-  { label: "Database", key: "databaseName" },
-  { label: "Target", key: "targetName" },
-  { label: "Outcome", key: "outcomeName" },
-  { label: "Outcome Type", key: "outcomeType" },
-  { label: "Timing", key: "targetOutcomeType" },
-  { label: "Days", key: "timeToEvent" },
-  { label: "# Events", key: "numEvents" },
-  { label: "Scale", key: "timeScale" },
+  { label: t("common.database"), key: "databaseName" },
+  { label: t("strategus.characterization.columns.target"), key: "targetName" },
+  {
+    label: t("strategus.characterization.columns.outcome"),
+    key: "outcomeName",
+  },
+  {
+    label: t("strategus.characterization.tte.outcomeTypeColumn"),
+    key: "outcomeType",
+  },
+  {
+    label: t("strategus.characterization.columns.timing"),
+    key: "targetOutcomeType",
+  },
+  { label: t("strategus.characterization.tte.days"), key: "timeToEvent" },
+  { label: t("strategus.characterization.tte.numEvents"), key: "numEvents" },
+  { label: t("strategus.characterization.tte.scale"), key: "timeScale" },
 ];
 
 const TTE_DEFAULT_COLUMNS = [
@@ -241,9 +255,9 @@ const tableSelectedColumns = ref(
   _urlCols?.length
     ? _urlCols
     : store.getters.getSettings.persistColumnSelection &&
-      store.getters.getSettings.columnSelection?.[STORAGE_KEY]?.length
-    ? store.getters.getSettings.columnSelection[STORAGE_KEY]
-    : TTE_DEFAULT_COLUMNS
+        store.getters.getSettings.columnSelection?.[STORAGE_KEY]?.length
+      ? store.getters.getSettings.columnSelection[STORAGE_KEY]
+      : TTE_DEFAULT_COLUMNS,
 );
 
 let _tableReady = false;
@@ -299,13 +313,13 @@ const { filteredRows, applyNow, searchError, hasActiveFilters, clearFilters } =
     tableFilters,
     search,
     ref({} as Record<string, string>),
-    tableRef
+    tableRef,
   );
 
 watch(
   () => props.data,
   () => applyNow(),
-  { immediate: true }
+  { immediate: true },
 );
 
 function writeFiltersToUrl() {

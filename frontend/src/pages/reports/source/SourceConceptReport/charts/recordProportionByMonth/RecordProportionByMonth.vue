@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Record Proportion by Month">
+  <Panel :header="$t('reports.source.sourceConcept.recordProportionByMonth')">
     <template #icons>
       <ChartHeader
         :notes-count="notes.length"
@@ -24,18 +24,28 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Month" field="X_CALENDAR_MONTH" />
+          <Column
+            sortable
+            :header="$t('reports.source.sourceConcept.month')"
+            field="X_CALENDAR_MONTH"
+          />
           <Column
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Record Proportion Per 1000"
+            :header="$t('reports.source.sourceConcept.recordProportionPer1000')"
             field="Y_PREVALENCE_1000PP"
           />
         </DataTable>
@@ -47,7 +57,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

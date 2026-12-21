@@ -1,5 +1,9 @@
 <template>
-  <Panel toggleable header="Concept Requirements" fluid>
+  <Panel
+    toggleable
+    :header="$t('reports.network.feasibility.requiredConcepts.title')"
+    fluid
+  >
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       v-model:expandedRows="expanded"
@@ -13,7 +17,9 @@
         <div class="flex flex-row justify-end">
           <Button @click="dialog = !dialog" plain>
             <span class="uppercase font-light text-grey"
-              >Add concepts
+              >{{
+                $t("reports.network.feasibility.requiredConcepts.addConcepts")
+              }}
             </span></Button
           >
         </div>
@@ -27,10 +33,26 @@
           multi-selection
         />
       </template>
-      <Column header="Source" field="cdm_name"> </Column>
-      <Column sortable header="Issues" field="issues"> </Column>
-      <Column header="Time-series issues" field="time_series_issues"></Column>
-      <Column sortable header="Available concepts" field="concepts.length">
+      <Column :header="$t('common.source')" field="cdm_name"> </Column>
+      <Column
+        sortable
+        :header="$t('reports.network.feasibility.requiredConcepts.issues')"
+        field="issues"
+      >
+      </Column>
+      <Column
+        :header="
+          $t('reports.network.feasibility.requiredConcepts.timeSeriesIssues')
+        "
+        field="time_series_issues"
+      ></Column>
+      <Column
+        sortable
+        :header="
+          $t('reports.network.feasibility.requiredConcepts.availableConcepts')
+        "
+        field="concepts.length"
+      >
         <template #body="slotProps">
           {{
             `${slotProps.data.concepts.length}/${
@@ -39,14 +61,31 @@
           }}
         </template>
       </Column>
-      <Column header="Min population" field="min_population">
+      <Column
+        :header="
+          $t('reports.network.feasibility.requiredConcepts.minPopulation')
+        "
+        field="min_population"
+      >
         <template #body="slotProps">
-          {{ formatComma(slotProps.data.min_population) || "No data" }}
+          {{
+            formatComma(slotProps.data.min_population) ||
+            $t("reports.network.common.noData")
+          }}
         </template>
       </Column>
-      <Column sortable header="Max population" field="max_population">
+      <Column
+        sortable
+        :header="
+          $t('reports.network.feasibility.requiredConcepts.maxPopulation')
+        "
+        field="max_population"
+      >
         <template #body="slotProps">
-          {{ formatComma(slotProps.data.max_population) || "No data" }}
+          {{
+            formatComma(slotProps.data.max_population) ||
+            $t("reports.network.common.noData")
+          }}
         </template>
       </Column>
       <Column style="width: 5rem" expander> </Column>
@@ -59,31 +98,58 @@
           :rows="10"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column header="Concept ID" field="concept_id"></Column>
-          <Column sortable header="Concept Name" field="concept_name"> </Column>
-          <Column sortable header="Domain" field="domain"> </Column>
-          <Column sortable header="Population" field="population">
+          <Column :header="$t('common.conceptId')" field="concept_id"></Column>
+          <Column
+            sortable
+            :header="$t('common.conceptName')"
+            field="concept_name"
+          >
+          </Column>
+          <Column sortable :header="$t('common.domain')" field="domain">
+          </Column>
+          <Column sortable :header="$t('common.population')" field="population">
             <template #body="slotProps">
               {{ formatComma(slotProps.data.population) }}
             </template>
           </Column>
-          <Column sortable header="%" field="percentage">
+          <Column
+            sortable
+            :header="$t('reports.network.feasibility.percent')"
+            field="percentage"
+          >
             <template #body="slotProps">
-              {{ (slotProps.data.percentage * 100).toFixed(2) || "No data" }}
+              {{
+                (slotProps.data.percentage * 100).toFixed(2) ||
+                $t("reports.network.common.noData")
+              }}
             </template>
           </Column>
-          <Column sortable header="Time series" field="time_series">
+          <Column
+            sortable
+            :header="
+              $t('reports.network.feasibility.requiredConcepts.timeSeries')
+            "
+            field="time_series"
+          >
             <template #body="slotProps">
               {{
                 slotProps.data.time_series
                   ? slotProps.data.time_series[0] === false
-                    ? "Non-stationary"
-                    : "Stationary"
-                  : "No data"
+                    ? $t(
+                        "reports.network.feasibility.requiredConcepts.nonStationary",
+                      )
+                    : $t(
+                        "reports.network.feasibility.requiredConcepts.stationary",
+                      )
+                  : $t("reports.network.common.noData")
               }}
             </template>
           </Column>
-          <Column sortable header="Issues" field="issues">
+          <Column
+            sortable
+            :header="$t('reports.network.feasibility.requiredConcepts.issues')"
+            field="issues"
+          >
             <template #body="slotProps">
               {{ slotProps.issues ? slotProps.data.issues[0] : "" }}
             </template>
@@ -93,21 +159,25 @@
               ![
                 ...getSourcesOverview.map((value) =>
                   value.concepts.filter(
-                    (concept) => concept.domain === 'MEASUREMENT'
-                  )
+                    (concept) => concept.domain === 'MEASUREMENT',
+                  ),
                 ),
               ].filter((value) => value.length).length
             "
             sortable
-            header="% with values"
+            :header="
+              $t(
+                'reports.network.feasibility.requiredConcepts.percentWithValues',
+              )
+            "
             field="measurement"
           >
             <template #body="slotProps">
               {{
                 !slotProps.data.measurement
                   ? isNaN(slotProps.data.measurement)
-                    ? "No data"
-                    : "N/A"
+                    ? $t("reports.network.common.noData")
+                    : $t("common.notAvailable")
                   : slotProps.data.measurement
               }}
             </template>
@@ -117,8 +187,7 @@
     </DataTable>
     <Divider />
     <Message :closable="false" severity="info">
-      The overview section uses the smallest population count of all added
-      concepts in estimations.
+      {{ $t("reports.network.feasibility.requiredConcepts.info") }}
     </Message>
   </Panel>
 </template>
@@ -150,7 +219,7 @@ const missingConcepts = ref([]);
 
 const addedConceptsCount = computed(function () {
   return Object.keys(addedConcepts.value).filter(
-    (key) => addedConcepts.value[key] === "Loaded"
+    (key) => addedConcepts.value[key] === "Loaded",
   ).length;
 });
 
@@ -167,10 +236,10 @@ const getSourcesOverview = computed(() => {
   return filterSourcesWithData.value.map((source) => {
     const populations = source.concepts.map((concept) => concept.population);
     const issuesCount = source.concepts.filter(
-      (concept) => !concept.issues
+      (concept) => !concept.issues,
     ).length;
     const timeSeriesIssuesCount = source.concepts.filter(
-      (concept) => concept.time_series?.[0] === false
+      (concept) => concept.time_series?.[0] === false,
     ).length;
 
     return {
@@ -202,7 +271,7 @@ const getDomainSummary = async () => {
 const addConceptToList = function (concepts) {
   concepts.forEach((concept) => {
     const source = sources.value.find(
-      (source) => source.cdm_name === concept.cdm_name
+      (source) => source.cdm_name === concept.cdm_name,
     );
     if (source) {
       source.concepts.push(concept);
@@ -243,7 +312,7 @@ const getConceptsForRequest = (measurement = []) => {
       ? measurement
           .find((source) => source.source === sourceAbbreviation)
           ?.parsedData.find(
-            (summaryReport) => summaryReport.CONCEPT_ID == conceptId
+            (summaryReport) => summaryReport.CONCEPT_ID == conceptId,
           )?.PERCENT_MISSING_VALUES
       : null;
 
@@ -276,11 +345,11 @@ const save = function (item) {
   let withMeasurement;
   if (environment.DUCKDB_ENABLED) {
     withMeasurement = conceptsData.value.filter(
-      (value) => value.data[CONCEPT_METADATA].CDM_TABLE_NAME === "MEASUREMENT"
+      (value) => value.data[CONCEPT_METADATA].CDM_TABLE_NAME === "MEASUREMENT",
     );
   } else {
     withMeasurement = conceptsData.value.filter(
-      (value) => value.data.CDM_TABLE_NAME[0] === "MEASUREMENT"
+      (value) => value.data.CDM_TABLE_NAME[0] === "MEASUREMENT",
     );
   }
   if (withMeasurement.length) {

@@ -60,7 +60,7 @@
         </g>
       </g>
     </svg>
-    <p class="font-bold text-xl">Loading...</p>
+    <p class="font-bold text-xl">{{ $t("shared.loading") }}</p>
   </div>
 </template>
 
@@ -83,7 +83,7 @@ function runAnimation() {
   animate(".logo", {
     strokeDashoffset: 0,
     duration: 2000,
-    ease:"linear",
+    ease: "linear",
     alternate: true,
     loop: true,
   });

@@ -17,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ref, watch, markRaw } from "vue";
 import { useStore } from "vuex";
 import { useRouter, useRoute } from "vue-router";
@@ -27,15 +28,32 @@ import ResultsTable from "@/pages/reports/release/DataQualityResults/components/
 import PivotDataTable from "@/pages/reports/release/DataQualityResults/components/pivotDataTable";
 import MetadataTable from "@/pages/reports/release/DataQualityResults/components/metadataTable";
 
+const { t } = useI18n();
 const store = useStore();
 const route = useRoute();
 const router = useRouter();
 
 const tabs = [
-  { key: "overview", label: "Overview", component: markRaw(OverviewTable) },
-  { key: "metadata", label: "Metadata", component: markRaw(MetadataTable) },
-  { key: "results", label: "Results", component: markRaw(ResultsTable) },
-  { key: "pivot", label: "Pivot Table", component: markRaw(PivotDataTable) },
+  {
+    key: "overview",
+    label: t("reports.release.dataQuality.tabs.overview"),
+    component: markRaw(OverviewTable),
+  },
+  {
+    key: "metadata",
+    label: t("reports.release.dataQuality.tabs.metadata"),
+    component: markRaw(MetadataTable),
+  },
+  {
+    key: "results",
+    label: t("reports.release.dataQuality.tabs.results"),
+    component: markRaw(ResultsTable),
+  },
+  {
+    key: "pivot",
+    label: t("reports.release.shared.pivotTable"),
+    component: markRaw(PivotDataTable),
+  },
 ];
 
 const activeTab = ref(parseInt(route.query.tab as string) || 0);
@@ -44,7 +62,7 @@ watch(
   () => route.query.tab,
   (val) => {
     activeTab.value = parseInt(val as string) || 0;
-  }
+  },
 );
 
 function setTab(index: number) {
@@ -76,7 +94,9 @@ function setTab(index: number) {
 }
 
 .tab-fade-enter-active {
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
 }
 
 .tab-fade-enter-from,

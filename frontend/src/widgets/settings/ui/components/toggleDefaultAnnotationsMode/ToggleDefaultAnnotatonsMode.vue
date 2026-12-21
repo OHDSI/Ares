@@ -1,8 +1,12 @@
 <template>
   <div class="flex flex-row items-center justify-between">
     <div>
-      <p class="text-base font-medium leading-none">Default annotations mode</p>
-      <p class="setting-desc">Open annotation panel by default</p>
+      <p class="text-base font-medium leading-none">
+        {{ $t("settings.annotationsMode.title") }}
+      </p>
+      <p class="setting-desc">
+        {{ $t("settings.annotationsMode.description") }}
+      </p>
     </div>
     <InputSwitch v-model="annotationsMode" />
   </div>

@@ -1,5 +1,8 @@
 <template>
-  <Panel header="Time Distribution" v-if="props.data">
+  <Panel
+    :header="$t('reports.release.cohorts.timeDistribution.title')"
+    v-if="props.data"
+  >
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -34,26 +37,36 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="props.data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Time Measure" field="covariate_name">
+          <Column
+            sortable
+            :header="$t('reports.release.cohorts.timeDistribution.timeMeasure')"
+            field="covariate_name"
+          >
           </Column>
           <Column
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Average"
+            :header="$t('reports.release.cohorts.timeDistribution.average')"
             field="mean"
           >
             <template #body="slotProps">
               {{
                 slotProps.data.mean
                   ? parseFloat(slotProps.data.mean).toFixed(2)
-                  : "No data"
+                  : $t("reports.release.shared.noData")
               }}
             </template>
           </Column>
@@ -61,14 +74,14 @@
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Sd"
+            :header="$t('reports.release.cohorts.sd')"
             field="sd"
           >
             <template #body="slotProps">
               {{
                 slotProps.data.sd
                   ? parseFloat(slotProps.data.sd).toFixed(2)
-                  : "No data"
+                  : $t("reports.release.shared.noData")
               }}
             </template>
           </Column>
@@ -76,7 +89,7 @@
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="MIN_VALUE"
+            :header="$t('common.columnNames.MIN_VALUE')"
             field="min_value"
           >
           </Column>
@@ -84,7 +97,7 @@
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="P10_VALUE"
+            :header="$t('common.columnNames.P10_VALUE')"
             field="p_10_value"
           >
           </Column>
@@ -92,7 +105,7 @@
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="P25_VALUE"
+            :header="$t('common.columnNames.P25_VALUE')"
             field="p_25_value"
           >
           </Column>
@@ -100,7 +113,7 @@
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="MEDIAN_VALUE"
+            :header="$t('common.columnNames.MEDIAN_VALUE')"
             field="median_value"
           >
           </Column>
@@ -108,7 +121,7 @@
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="P75_VALUE"
+            :header="$t('common.columnNames.P75_VALUE')"
             field="p_75_value"
           >
           </Column>
@@ -116,7 +129,7 @@
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="P90_VALUE"
+            :header="$t('common.columnNames.P90_VALUE')"
             field="p_90_value"
           >
           </Column>
@@ -124,7 +137,7 @@
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="MAX_VALUE"
+            :header="$t('common.columnNames.MAX_VALUE')"
             field="max_value"
           >
           </Column>

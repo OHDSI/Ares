@@ -1,7 +1,7 @@
 <template>
   <button class="copy-btn" :class="{ copied }" @click="handleCopy">
     <i :class="['pi', copied ? 'pi-check' : 'pi-copy']" />
-    {{ copied ? "Copied" : "Copy" }}
+    {{ copied ? $t("shared.copy.copied") : $t("shared.copy.copy") }}
   </button>
 </template>
 
@@ -41,7 +41,9 @@ async function handleCopy() {
   font-size: 0.75rem;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: color 0.12s ease, border-color 0.12s ease;
+  transition:
+    color 0.12s ease,
+    border-color 0.12s ease;
 }
 
 .copy-btn:hover {

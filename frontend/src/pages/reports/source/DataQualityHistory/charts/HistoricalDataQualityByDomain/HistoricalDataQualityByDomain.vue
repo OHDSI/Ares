@@ -1,8 +1,12 @@
 <template>
-  <Panel header="Historical Data Quality by Domain" elevation="2" class="ma-4">
+  <Panel
+    :header="$t('reports.source.historicalByDomain.title')"
+    elevation="2"
+    class="ma-4"
+  >
     <template #icons>
       <ChartHeader
-        title="Historical Data Quality by Domain"
+        :title="$t('reports.source.historicalByDomain.title')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -25,12 +29,18 @@
           size="small"
           :value="data"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column field="cdm_release_date" header="Release Date">
+          <Column field="cdm_release_date" :header="$t('common.releaseDate')">
             <template #body="slotProps">
               <router-link
                 class="text-blue-400 hover:underline"
@@ -50,13 +60,20 @@
               </router-link>
             </template>
           </Column>
-          <Column field="cdm_table_name" header="Check Domain"> </Column>
-          <Column field="dqd_execution_date" header="DQD execution date">
+          <Column
+            field="cdm_table_name"
+            :header="$t('reports.source.historicalByDomain.checkDomain')"
+          >
+          </Column>
+          <Column
+            field="dqd_execution_date"
+            :header="$t('reports.source.shared.dqdExecutionDate')"
+          >
           </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Checks Failed"
+            :header="$t('reports.source.shared.checksFailed')"
             field="count_value"
           >
             <template #body="slotProps">
@@ -64,7 +81,7 @@
                 {{
                   slotProps.data.count_value
                     ? formatComma(slotProps.data.count_value)
-                    : "No data"
+                    : $t("reports.source.shared.noData")
                 }}
               </div>
             </template>

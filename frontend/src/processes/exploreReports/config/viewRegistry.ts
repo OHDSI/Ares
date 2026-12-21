@@ -71,6 +71,7 @@ import {
   TEMPORAL_CHARACTERIZATION,
 } from "@/shared/config/files";
 import environment from "@/shared/api/environment";
+import { t } from "@/shared/i18n";
 import { formatComma, formatPercent } from "@/shared/lib/formatters";
 
 import dataStrandReport from "../model/store/postprocessing/networkDataStrandReport";
@@ -140,7 +141,10 @@ export interface ComparisonTablePanel {
 }
 
 export interface ComparisonOverlayChartPanel {
+  /** Identifier: also used to build the chart DOM id. Not translated. */
   name: string;
+  /** Translated display text. */
+  label: string;
   kind: "overlay-chart";
   sourceField: string;
   chartSpec: (params: {
@@ -151,7 +155,10 @@ export interface ComparisonOverlayChartPanel {
 }
 
 export interface ComparisonSmallMultiplesPanel {
+  /** Identifier: also used to build the chart DOM id. Not translated. */
   name: string;
+  /** Translated display text. */
+  label: string;
   kind: "small-multiples";
   sourceField: string;
   chartSpec: (params: {
@@ -197,11 +204,11 @@ export const viewRegistry: ViewDescriptor[] = [
       payload: { files: [{ name: QUALITY_RESULTS, required: true }] },
     },
     postprocessor: dataQuality,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Source Release",
       icon: mdiSigmaLower,
-      label: "Data Quality",
+      label: t("explorer.reports.dataQuality"),
     },
   },
   {
@@ -217,29 +224,29 @@ export const viewRegistry: ViewDescriptor[] = [
       "viz-birthyearnote",
       "viz-ethnicity",
     ],
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     comparison: {
-      reportLabel: "Person",
+      reportLabel: t("explorer.reports.person"),
       reportValue: PERSON,
       files: [PERSON],
       indexTableName: "person",
       kpis: [
         {
-          name: "# Persons",
+          name: t("explorer.comparison.numPersons"),
           value: "numPersons",
           processingFunction: formatComma,
           type: "numeric",
           unit: "count",
         },
         {
-          name: "% Male",
+          name: t("explorer.comparison.pctMale"),
           value: "genderMalePct",
           processingFunction: formatPercent,
           type: "numeric",
           unit: "percent",
         },
         {
-          name: "% Female",
+          name: t("explorer.comparison.pctFemale"),
           value: "genderFemalePct",
           processingFunction: formatPercent,
           type: "numeric",
@@ -248,16 +255,16 @@ export const viewRegistry: ViewDescriptor[] = [
       ],
       panels: [
         {
-          name: "Population by Race",
+          name: t("explorer.comparison.populationByRace"),
           kind: "table",
           sourceField: "personData.RACE_DATA",
-          rowHeader: { name: "Race", value: "CONCEPT_NAME" },
+          rowHeader: { name: t("common.race"), value: "CONCEPT_NAME" },
           rowKey: "CONCEPT_ID",
           rowId: "CONCEPT_ID",
           showDrillDown: false,
           metrics: [
             {
-              name: "# Persons",
+              name: t("explorer.comparison.numPersons"),
               value: "COUNT_VALUE",
               sortable: true,
               processingFunction: formatComma,
@@ -267,16 +274,16 @@ export const viewRegistry: ViewDescriptor[] = [
           ],
         },
         {
-          name: "Population by Ethnicity",
+          name: t("explorer.comparison.populationByEthnicity"),
           kind: "table",
           sourceField: "personData.ETHNICITY_DATA",
-          rowHeader: { name: "Ethnicity", value: "CONCEPT_NAME" },
+          rowHeader: { name: t("common.ethnicity"), value: "CONCEPT_NAME" },
           rowKey: "CONCEPT_ID",
           rowId: "CONCEPT_ID",
           showDrillDown: false,
           metrics: [
             {
-              name: "# Persons",
+              name: t("explorer.comparison.numPersons"),
               value: "COUNT_VALUE",
               sortable: true,
               processingFunction: formatComma,
@@ -287,12 +294,14 @@ export const viewRegistry: ViewDescriptor[] = [
         },
         {
           name: "Population by Year of Birth",
+          label: t("explorer.comparison.populationByYearOfBirth"),
           kind: "overlay-chart",
           sourceField: "personData.BIRTH_YEAR_DATA",
           chartSpec: getEChartsComparisonBirthYear,
         },
         {
           name: "Population by Age & Sex",
+          label: t("explorer.comparison.populationByAgeAndSex"),
           kind: "small-multiples",
           sourceField: "genSexData",
           chartSpec: getEChartsOptionAgeSex,
@@ -302,7 +311,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Source Release",
       icon: mdiAccountOutline,
-      label: "Person",
+      label: t("explorer.reports.person"),
     },
   },
   {
@@ -321,37 +330,49 @@ export const viewRegistry: ViewDescriptor[] = [
     },
     postprocessor: domainTable,
     charts: ["viz-recordproportionbymonth"],
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     comparison: {
-      reportLabel: "Domain Table",
+      reportLabel: t("explorer.reports.domainTable"),
       reportValue: DOMAIN_SUMMARY,
       queryReportKey: "domain",
       files: [DOMAIN_SUMMARY],
       indexTableName: "domainTable",
       drilldownKind: "concept",
       domainOptions: [
-        { name: "Condition Occurrence", value: "condition_occurrence" },
-        { name: "Condition Era", value: "condition_era" },
-        { name: "Drug Exposure", value: "drug_exposure" },
-        { name: "Drug Eras", value: "drug_era" },
-        { name: "Visit Occurrence", value: "visit_occurrence" },
-        { name: "Visit Detail", value: "visit_detail" },
-        { name: "Measurements", value: "measurement" },
-        { name: "Observations", value: "observation" },
-        { name: "Procedure Occurrence", value: "procedure_occurrence" },
-        { name: "Device Exposure", value: "device_exposure" },
+        {
+          name: t("explorer.comparison.conditionOccurrence"),
+          value: "condition_occurrence",
+        },
+        { name: t("explorer.comparison.conditionEra"), value: "condition_era" },
+        { name: t("explorer.comparison.drugExposure"), value: "drug_exposure" },
+        { name: t("explorer.comparison.drugEras"), value: "drug_era" },
+        {
+          name: t("explorer.comparison.visitOccurrence"),
+          value: "visit_occurrence",
+        },
+        { name: t("explorer.comparison.visitDetail"), value: "visit_detail" },
+        { name: t("explorer.comparison.measurements"), value: "measurement" },
+        { name: t("explorer.comparison.observations"), value: "observation" },
+        {
+          name: t("explorer.comparison.procedureOccurrence"),
+          value: "procedure_occurrence",
+        },
+        {
+          name: t("explorer.comparison.deviceExposure"),
+          value: "device_exposure",
+        },
       ],
       panels: [
         {
-          name: "Domain Table",
+          name: t("explorer.comparison.domainTable"),
           kind: "table",
           sourceField: "domainTable",
-          rowHeader: { name: "Concept Name", value: "CONCEPT_NAME" },
+          rowHeader: { name: t("common.conceptName"), value: "CONCEPT_NAME" },
           rowId: "CONCEPT_ID",
           showDrillDown: true,
           metrics: [
             {
-              name: "# Persons",
+              name: t("explorer.comparison.numPersons"),
               value: "NUM_PERSONS",
               link: true,
               sortable: true,
@@ -360,7 +381,7 @@ export const viewRegistry: ViewDescriptor[] = [
               unit: "count",
             },
             {
-              name: "% Persons",
+              name: t("explorer.comparison.pctPersons"),
               value: "PERCENT_PERSONS",
               sortable: true,
               processingFunction: formatPercent,
@@ -374,45 +395,57 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Source Release",
       icon: mdiTable,
-      label: "Domains",
+      label: t("explorer.reports.domains"),
       childName: "concept",
       domainChildren: [
         {
           icon: mdiVirusOutline,
-          label: "Conditions",
+          label: t("explorer.reports.conditions"),
           domain: "condition_occurrence",
         },
         {
           icon: mdiVirusOutline,
-          label: "Condition Eras",
+          label: t("explorer.reports.conditionEras"),
           domain: "condition_era",
         },
-        { icon: mdiPill, label: "Drugs", domain: "drug_exposure" },
-        { icon: mdiPill, label: "Drug Eras", domain: "drug_era" },
+        {
+          icon: mdiPill,
+          label: t("explorer.reports.drugs"),
+          domain: "drug_exposure",
+        },
+        {
+          icon: mdiPill,
+          label: t("explorer.reports.drugEras"),
+          domain: "drug_era",
+        },
         {
           icon: mdiHospitalBuilding,
-          label: "Visit Occurrence",
+          label: t("explorer.reports.visitOccurrence"),
           domain: "visit_occurrence",
         },
         {
           icon: mdiHospitalBuilding,
-          label: "Visit Detail",
+          label: t("explorer.reports.visitDetail"),
           domain: "visit_detail",
         },
-        { icon: mdiTestTube, label: "Measurements", domain: "measurement" },
+        {
+          icon: mdiTestTube,
+          label: t("explorer.reports.measurements"),
+          domain: "measurement",
+        },
         {
           icon: mdiEyeCircleOutline,
-          label: "Observations",
+          label: t("explorer.reports.observations"),
           domain: "observation",
         },
         {
           icon: mdiNeedle,
-          label: "Procedures",
+          label: t("explorer.reports.procedures"),
           domain: "procedure_occurrence",
         },
         {
           icon: mdiHeartFlash,
-          label: "Device Exposures",
+          label: t("explorer.reports.deviceExposures"),
           domain: "device_exposure",
         },
       ],
@@ -428,9 +461,9 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     },
     postprocessor: cohorts,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     comparison: {
-      reportLabel: "Cohort Table",
+      reportLabel: t("explorer.reports.cohortTable"),
       reportValue: COHORT_INDEX,
       queryReportKey: "cohort",
       files: [COHORT_INDEX],
@@ -439,15 +472,18 @@ export const viewRegistry: ViewDescriptor[] = [
       drilldownKind: "cohort",
       panels: [
         {
-          name: "Cohort Table",
+          name: t("explorer.comparison.cohortTable"),
           kind: "table",
           sourceField: COHORT_INDEX,
-          rowHeader: { name: "Cohort Name", value: "cohort_name" },
+          rowHeader: {
+            name: t("explorer.comparison.cohortName"),
+            value: "cohort_name",
+          },
           rowId: "cohort_id",
           showDrillDown: false,
           metrics: [
             {
-              name: "# Persons",
+              name: t("explorer.comparison.numPersons"),
               value: "cohort_subjects",
               link: true,
               sortable: true,
@@ -462,7 +498,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Source Release",
       icon: mdiAccountGroupOutline,
-      label: "Cohorts",
+      label: t("explorer.reports.cohorts"),
     },
   },
   {
@@ -478,11 +514,11 @@ export const viewRegistry: ViewDescriptor[] = [
     },
     postprocessor: dataDensity,
     charts: ["viz-densityOverview", "viz-recordsperperson"],
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Source Release",
       icon: mdiChartLine,
-      label: "Data Density",
+      label: t("explorer.reports.dataDensity"),
     },
   },
   {
@@ -500,24 +536,27 @@ export const viewRegistry: ViewDescriptor[] = [
       "viz-observationbyage",
       "viz-observationbysex",
     ],
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     comparison: {
-      reportLabel: "Observation Period",
+      reportLabel: t("explorer.reports.observationPeriod"),
       reportValue: OBSERVATION_PERIOD,
       files: [OBSERVATION_PERIOD],
       indexTableName: "observationPeriod",
       panels: [
         {
-          name: "Observation Periods per Person",
+          name: t("explorer.comparison.observationPeriodsPerPerson"),
           kind: "table",
           sourceField: "personPeriods",
-          rowHeader: { name: "# Observation Periods", value: "CONCEPT_NAME" },
+          rowHeader: {
+            name: t("explorer.comparison.numObservationPeriods"),
+            value: "CONCEPT_NAME",
+          },
           rowKey: "CONCEPT_ID",
           rowId: "CONCEPT_ID",
           showDrillDown: false,
           metrics: [
             {
-              name: "# People",
+              name: t("explorer.comparison.numPeople"),
               value: "COUNT_VALUE",
               sortable: true,
               processingFunction: formatComma,
@@ -525,7 +564,7 @@ export const viewRegistry: ViewDescriptor[] = [
               unit: "count",
             },
             {
-              name: "% of People",
+              name: t("explorer.comparison.pctOfPeople"),
               value: "PERCENT_PEOPLE",
               sortable: true,
               processingFunction: (v) => `${v}%`,
@@ -536,30 +575,35 @@ export const viewRegistry: ViewDescriptor[] = [
         },
         {
           name: "Cumulative Observation",
+          label: t("explorer.comparison.cumulativeObservation"),
           kind: "overlay-chart",
           sourceField: "observationPeriodData.CUMULATIVE_DURATION",
           chartSpec: getEChartsNetworkCumulative,
         },
         {
           name: "Observed by Month",
+          label: t("explorer.comparison.observedByMonth"),
           kind: "overlay-chart",
           sourceField: "observationPeriodData.OBSERVED_BY_MONTH",
           chartSpec: getEChartsComparisonObservedByMonth,
         },
         {
           name: "Age at First Observation by Sex",
+          label: t("explorer.comparison.ageAtFirstObservationBySex"),
           kind: "small-multiples",
           sourceField: "observationPeriodData.AGE_BY_GENDER",
           chartSpec: getEChartsOptionObservationByAgeSex,
         },
         {
           name: "Years of Observation by Age",
+          label: t("explorer.comparison.yearsOfObservationByAge"),
           kind: "small-multiples",
           sourceField: "observationPeriodData.OBSERVATION_PERIOD_LENGTH_BY_AGE",
           chartSpec: getEChartsOptionObservationByAge,
         },
         {
           name: "Years of Observation by Sex",
+          label: t("explorer.comparison.yearsOfObservationBySex"),
           kind: "small-multiples",
           sourceField:
             "observationPeriodData.OBSERVATION_PERIOD_LENGTH_BY_GENDER",
@@ -570,7 +614,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Source Release",
       icon: mdiEyeCircleOutline,
-      label: "Observation Period",
+      label: t("explorer.reports.observationPeriod"),
     },
   },
   {
@@ -586,30 +630,30 @@ export const viewRegistry: ViewDescriptor[] = [
     },
     postprocessor: costTable,
     charts: ["viz-costtime"],
-    errorMessage: "Cost information not available for this data source",
+    errorMessage: t("explorer.errors.costNotAvailable"),
     comparison: {
-      reportLabel: "Cost Table",
+      reportLabel: t("explorer.reports.costTable"),
       reportValue: COST_DOMAIN_SUMMARY,
       queryReportKey: "cost",
       files: [COST_DOMAIN_SUMMARY, COST_TIMESERIES],
       indexTableName: "costTable",
       drilldownKind: "concept",
       domainOptions: [
-        { name: "Drug", value: "drug" },
-        { name: "Visits", value: "visit" },
-        { name: "Procedures", value: "procedure" },
+        { name: t("explorer.comparison.drug"), value: "drug" },
+        { name: t("explorer.comparison.visits"), value: "visit" },
+        { name: t("explorer.comparison.procedures"), value: "procedure" },
       ],
       panels: [
         {
-          name: "Cost Table",
+          name: t("explorer.comparison.costTable"),
           kind: "table",
           sourceField: "costTable",
-          rowHeader: { name: "Concept Name", value: "CONCEPT_NAME" },
+          rowHeader: { name: t("common.conceptName"), value: "CONCEPT_NAME" },
           rowId: "CONCEPT_ID",
           showDrillDown: false,
           metrics: [
             {
-              name: "Total Cost",
+              name: t("explorer.comparison.totalCost"),
               value: "TOTAL_COST",
               link: true,
               sortable: true,
@@ -624,7 +668,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Source Release",
       icon: mdiCurrencyUsd,
-      label: "Cost Table",
+      label: t("explorer.reports.costTable"),
     },
   },
   {
@@ -642,7 +686,7 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     }),
     postprocessor: costDrilldown,
-    errorMessage: "Cost information not available for this data source.",
+    errorMessage: t("explorer.errors.costNotAvailableDrilldown"),
   },
   {
     name: "location",
@@ -650,12 +694,11 @@ export const viewRegistry: ViewDescriptor[] = [
       loadMethod: FETCH_FILES,
       payload: { files: [{ name: LOCATION, required: true }] },
     },
-    errorMessage:
-      "Location data is not available. Please run the latest version of achilles then try again",
+    errorMessage: t("explorer.errors.locationNotAvailable"),
     explorer: {
       folder: "Data Source Release",
       icon: mdiMapMarkerOutline,
-      label: "Location",
+      label: t("explorer.reports.location"),
     },
   },
 
@@ -667,7 +710,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Network",
       icon: mdiCompareHorizontal,
-      label: "Network Comparison Tool",
+      label: t("explorer.reports.networkComparisonTool"),
     },
   },
   {
@@ -675,7 +718,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Network",
       icon: mdiNoteTextOutline,
-      label: "Network Annotations Report",
+      label: t("explorer.reports.networkAnnotationsReport"),
     },
   },
   {
@@ -702,11 +745,11 @@ export const viewRegistry: ViewDescriptor[] = [
     },
 
     postprocessor: feasibility,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Network",
       icon: mdiDatabaseSearch,
-      label: "Data Source Feasibility",
+      label: t("explorer.reports.dataSourceFeasibility"),
     },
   },
   {
@@ -718,7 +761,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Network",
       icon: mdiDatabaseSearch,
-      label: "Web API",
+      label: t("explorer.reports.webApi"),
       webApiRequired: true,
     },
   },
@@ -728,12 +771,11 @@ export const viewRegistry: ViewDescriptor[] = [
       loadMethod: FETCH_FILES,
       payload: { files: [{ name: NETWORK_PERFORMANCE, required: true }] },
     },
-    errorMessage:
-      "Network performance file is not found. Please make sure it exists within the data directory then try again",
+    errorMessage: t("explorer.errors.networkPerformanceNotFound"),
     explorer: {
       folder: "Data Network",
       icon: mdiSpeedometer,
-      label: "Network Performance",
+      label: t("explorer.reports.networkPerformance"),
     },
   },
 
@@ -755,11 +797,11 @@ export const viewRegistry: ViewDescriptor[] = [
       "viz-sourcedataqualityresultsbycategory",
       "viz-sourcedataqualityresultsbydomain",
     ],
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Source",
       icon: mdiHistory,
-      label: "Data Quality History",
+      label: t("explorer.reports.dataQualityHistory"),
     },
   },
   {
@@ -772,11 +814,11 @@ export const viewRegistry: ViewDescriptor[] = [
     },
     postprocessor: dataSourceOverview,
     charts: ["issues_releases", "population_releases"],
-    errorMessage: "Records-by-domain.csv file not found",
+    errorMessage: t("explorer.errors.recordsByDomainNotFound"),
     explorer: {
       folder: "Data Source",
       icon: mdiTable,
-      label: "Data Source Overview",
+      label: t("explorer.reports.dataSourceOverview"),
     },
   },
   {
@@ -786,11 +828,11 @@ export const viewRegistry: ViewDescriptor[] = [
       payload: { files: [{ name: SOURCE_HISTORY_INDEX, required: true }] },
     },
     postprocessor: domainContinuity,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Source",
       icon: mdiChartTimeline,
-      label: "Domain Continuity",
+      label: t("explorer.reports.domainContinuity"),
     },
   },
   {
@@ -806,7 +848,7 @@ export const viewRegistry: ViewDescriptor[] = [
     }),
     postprocessor: sourceConceptOverlay,
     charts: ["viz-sourcerecordproportionbymonth"],
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
   },
 
   // Release (continued)
@@ -824,24 +866,27 @@ export const viewRegistry: ViewDescriptor[] = [
       "viz-recordproportionbyagesexyear",
       "viz-deathrecordproportionbymonth",
     ],
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     comparison: {
-      reportLabel: "Death",
+      reportLabel: t("explorer.reports.death"),
       reportValue: DEATH,
       files: [DEATH],
       indexTableName: "death",
       panels: [
         {
-          name: "Death by Type",
+          name: t("explorer.comparison.deathByType"),
           kind: "table",
           sourceField: "DEATH_BY_TYPE",
-          rowHeader: { name: "Type", value: "CONCEPT_NAME" },
+          rowHeader: {
+            name: t("explorer.comparison.type"),
+            value: "CONCEPT_NAME",
+          },
           rowKey: "CONCEPT_ID",
           rowId: "CONCEPT_ID",
           showDrillDown: false,
           metrics: [
             {
-              name: "# Records",
+              name: t("explorer.comparison.numRecords"),
               value: "COUNT_VALUE",
               sortable: true,
               processingFunction: formatComma,
@@ -852,12 +897,14 @@ export const viewRegistry: ViewDescriptor[] = [
         },
         {
           name: "Record Count Proportion by Month",
+          label: t("explorer.comparison.recordCountProportionByMonth"),
           kind: "overlay-chart",
           sourceField: "PREVALENCE_BY_MONTH",
           chartSpec: getEChartsComparisonDeathRecordProportionByMonth,
         },
         {
           name: "Age at Death",
+          label: t("explorer.comparison.ageAtDeath"),
           kind: "small-multiples",
           sourceField: "AGE_AT_DEATH",
           chartSpec: getEChartsOptionAgeAtDeath,
@@ -867,7 +914,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Source Release",
       icon: mdiHeartOffOutline,
-      label: "Death",
+      label: t("explorer.reports.death"),
     },
   },
   {
@@ -877,11 +924,11 @@ export const viewRegistry: ViewDescriptor[] = [
       payload: { files: [{ name: QUALITY_COMPLETENESS, required: true }] },
     },
     postprocessor: unmappedSourceCodes,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Source Release",
       icon: mdiTransitConnectionVariant,
-      label: "Unmapped Source Codes",
+      label: t("explorer.reports.unmappedSourceCodes"),
     },
   },
   {
@@ -896,11 +943,11 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     },
     postprocessor: metadata,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Source Release",
       icon: mdiAlphaMCircleOutline,
-      label: "Metadata",
+      label: t("explorer.reports.metadata"),
     },
   },
   {
@@ -909,32 +956,31 @@ export const viewRegistry: ViewDescriptor[] = [
       loadMethod: FETCH_FILES,
       payload: { files: [{ name: TEMPORAL_CHARACTERIZATION, required: true }] },
     },
-    errorMessage:
-      "Temporal characterization file is not found. Please make sure it exists within the current release folder then try again",
+    errorMessage: t("explorer.errors.temporalCharacterizationNotFound"),
     comparison: {
-      reportLabel: "Temporal Characterization",
+      reportLabel: t("explorer.reports.temporalCharacterization"),
       reportValue: TEMPORAL_CHARACTERIZATION,
       files: [TEMPORAL_CHARACTERIZATION],
       indexTableName: "temporalCharacterization",
       panels: [
         {
-          name: "Temporal Characterization",
+          name: t("explorer.comparison.temporalCharacterization"),
           kind: "table",
           sourceField: TEMPORAL_CHARACTERIZATION,
-          rowHeader: { name: "Concept Name", value: "CONCEPT_NAME" },
+          rowHeader: { name: t("common.conceptName"), value: "CONCEPT_NAME" },
           rowKey: "CONCEPT_ID",
           rowId: "CONCEPT_ID",
           showDrillDown: false,
           metrics: [
             {
-              name: "Seasonality Score",
+              name: t("explorer.comparison.seasonalityScore"),
               value: "SEASONALITY_SCORE",
               sortable: true,
               type: "numeric",
               unit: "count",
             },
             {
-              name: "Is Stationary",
+              name: t("explorer.comparison.isStationary"),
               value: "IS_STATIONARY",
               sortable: true,
               type: "categorical",
@@ -946,7 +992,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Source Release",
       icon: mdiTextBoxMultipleOutline,
-      label: "Temporal Characterization",
+      label: t("explorer.reports.temporalCharacterization"),
     },
   },
   {
@@ -961,24 +1007,27 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     },
     postprocessor: performance,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     comparison: {
-      reportLabel: "Performance",
+      reportLabel: t("explorer.reports.performance"),
       reportValue: ACHILLES_PERFORMANCE,
       files: [ACHILLES_PERFORMANCE],
       indexTableName: "performance",
       panels: [
         {
-          name: "Performance",
+          name: t("explorer.comparison.performance"),
           kind: "table",
           sourceField: "achilles_performance",
-          rowHeader: { name: "Analysis Name", value: "analysis_name" },
+          rowHeader: {
+            name: t("explorer.comparison.analysisName"),
+            value: "analysis_name",
+          },
           rowKey: "analysis_id",
           rowId: "analysis_id",
           showDrillDown: false,
           metrics: [
             {
-              name: "Duration (seconds)",
+              name: t("explorer.comparison.durationSeconds"),
               value: "elapsed_seconds",
               sortable: true,
               type: "numeric",
@@ -991,7 +1040,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Source Release",
       icon: mdiSpeedometer,
-      label: "Performance",
+      label: t("explorer.reports.performance"),
     },
   },
 
@@ -1002,7 +1051,7 @@ export const viewRegistry: ViewDescriptor[] = [
     explorer: {
       folder: "Data Network",
       icon: mdiTable,
-      label: "Overview",
+      label: t("explorer.reports.overview"),
     },
   },
   {
@@ -1011,11 +1060,11 @@ export const viewRegistry: ViewDescriptor[] = [
       loadMethod: FETCH_FILES,
       payload: { files: [{ name: NETWORK_QUALITY_SUMMARY, required: true }] },
     },
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Network",
       icon: mdiSigmaLower,
-      label: "Quality Assessment",
+      label: t("explorer.reports.qualityAssessment"),
     },
   },
   {
@@ -1024,12 +1073,11 @@ export const viewRegistry: ViewDescriptor[] = [
       loadMethod: FETCH_FILES,
       payload: { files: [{ name: NETWORK_COST_INDEX, required: true }] },
     },
-    errorMessage:
-      "Network Cost Index is not available. Please run AresIndexer and try again",
+    errorMessage: t("explorer.errors.networkCostIndexNotAvailable"),
     explorer: {
       folder: "Data Network",
       icon: mdiCurrencyUsd,
-      label: "Network Cost Report",
+      label: t("explorer.reports.networkCostReport"),
     },
   },
   {
@@ -1041,11 +1089,11 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     },
     postprocessor: population,
-    errorMessage: "No files found across all data sources",
+    errorMessage: t("explorer.errors.noFilesFound"),
     explorer: {
       folder: "Data Network",
       icon: mdiChartLine,
-      label: "Population Overview",
+      label: t("explorer.reports.populationOverview"),
     },
   },
   {
@@ -1057,11 +1105,11 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     },
     postprocessor: networkDiversityReport,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Network",
       icon: mdiShape,
-      label: "Network Diversity Report",
+      label: t("explorer.reports.networkDiversityReport"),
     },
   },
   {
@@ -1073,11 +1121,11 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     },
     postprocessor: dataStrandReport,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Network",
       icon: mdiDna,
-      label: "Data Strand Report",
+      label: t("explorer.reports.dataStrandReport"),
     },
   },
   {
@@ -1089,11 +1137,11 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     },
     postprocessor: networkUnmappedSourceCodes,
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
     explorer: {
       folder: "Data Network",
       icon: mdiTable,
-      label: "Unmapped Source Codes",
+      label: t("explorer.reports.unmappedSourceCodes"),
     },
   },
 
@@ -1109,7 +1157,7 @@ export const viewRegistry: ViewDescriptor[] = [
         duckdb_supported: true,
       },
     }),
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
   },
   {
     name: "networkConceptDashboard",
@@ -1130,7 +1178,7 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     },
     charts: ["viz-beforeIndex", "viz-afterIndex", "viz-between"],
-    errorMessage: "Requested files not found",
+    errorMessage: t("explorer.errors.filesNotFound"),
   },
   {
     // not used
@@ -1148,8 +1196,7 @@ export const viewRegistry: ViewDescriptor[] = [
       },
     }),
     postprocessor: concept,
-    errorMessage:
-      "Seems like the data file for that particular concept is missing.",
+    errorMessage: t("explorer.errors.conceptFileMissing"),
   },
 ];
 

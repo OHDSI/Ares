@@ -4,14 +4,14 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiCompareHorizontal"
-          :tooltip="'Compare across the network'"
+          :tooltip="$t('reports.release.domainTable.compareAcrossNetwork')"
           @iconClicked="compareToOtherSources"
         />
         <ChartActionIcon
           :icon="mdiDatabase"
           :tooltip="
             issueCount > 0
-              ? 'Data quality issues were identified for this domain'
+              ? $t('reports.release.domainTable.dataQualityIssues')
               : ''
           "
           :count="issueCount"
@@ -28,7 +28,13 @@
         size="small"
         :value="domainTableData.domainTable"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         v-model:filters="newFilters"
         :globalFilterFields="['CONCEPT_ID', 'CONCEPT_NAME', '']"
@@ -48,7 +54,7 @@
                 unstyled
                 @update:modelValue="debouncedSearch"
                 :model-value="search"
-                placeholder="Search in Table"
+                :placeholder="$t('common.searchInTable')"
               />
             </InputGroup>
             <ColumnSelector
@@ -62,7 +68,7 @@
         <Column
           :hidden="!selectedHeaders.includes('CONCEPT_ID')"
           field="CONCEPT_ID"
-          header="Concept Id"
+          :header="$t('reports.release.domainTable.conceptIdColumn')"
           sortable
         >
           <template #body="slotProps">
@@ -81,7 +87,7 @@
         <Column
           :hidden="!selectedHeaders.includes('CONCEPT_NAME')"
           field="CONCEPT_NAME"
-          header="Concept Name"
+          :header="$t('common.conceptName')"
           sortable
         >
           <template #body="slotProps">
@@ -102,15 +108,11 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('NUM_PERSONS')"
           field="NUM_PERSONS"
-          header="# People"
+          :header="$t('reports.release.domainTable.numPeople')"
           sortable
         >
           <template #body="slotProps">
-            <div
-              :class="
-                getFontWeight(slotProps.data.PERCENT_PERSONS_NTILE)
-              "
-            >
+            <div :class="getFontWeight(slotProps.data.PERCENT_PERSONS_NTILE)">
               {{ formatComma(slotProps.data.NUM_PERSONS) }}
             </div>
           </template>
@@ -120,7 +122,7 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('DIFF_NUM_PERSONS')"
           field="DIFF_NUM_PERSONS"
-          header="Delta # Person"
+          :header="$t('reports.release.domainTable.deltaNumPerson')"
           sortable
         >
           <template #body="slotProps">
@@ -128,7 +130,7 @@
               {{
                 slotProps.data.DIFF_NUM_PERSONS
                   ? formatComma(slotProps.data.DIFF_NUM_PERSONS)
-                  : "No data"
+                  : $t("reports.release.domainTable.noData")
               }}
             </div>
           </template>
@@ -138,15 +140,11 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('PERCENT_PERSONS')"
           field="PERCENT_PERSONS"
-          header="% People"
+          :header="$t('reports.release.domainTable.pctPeople')"
           sortable
         >
           <template #body="slotProps">
-            <div
-              :class="
-                getFontWeight(slotProps.data.PERCENT_PERSONS_NTILE)
-              "
-            >
+            <div :class="getFontWeight(slotProps.data.PERCENT_PERSONS_NTILE)">
               {{ (slotProps.data.PERCENT_PERSONS * 100).toFixed(2) }} %
             </div>
           </template>
@@ -156,19 +154,17 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('DIFF_PERCENT_PERSONS')"
           field="DIFF_PERCENT_PERSONS"
-          header="Delta % People"
+          :header="$t('reports.release.domainTable.deltaPctPeople')"
           sortable
         >
           <template #body="slotProps">
             <div
-              :class="
-                getFontWeight(slotProps.data.DIFF_PERCENT_PERSONS_NTILE)
-              "
+              :class="getFontWeight(slotProps.data.DIFF_PERCENT_PERSONS_NTILE)"
             >
               {{
                 slotProps.data.DIFF_PERCENT_PERSONS
                   ? formatComma(slotProps.data.DIFF_PERCENT_PERSONS)
-                  : "No Data"
+                  : $t("reports.release.domainTable.noDataCapitalized")
               }}
             </div>
           </template>
@@ -178,14 +174,12 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('RECORDS_PER_PERSON')"
           field="RECORDS_PER_PERSON"
-          header="Records per Person"
+          :header="$t('reports.release.domainTable.recordsPerPerson')"
           sortable
         >
           <template #body="slotProps">
             <div
-              :class="
-                getFontWeight(slotProps.data.RECORDS_PER_PERSON_NTILE)
-              "
+              :class="getFontWeight(slotProps.data.RECORDS_PER_PERSON_NTILE)"
             >
               {{ slotProps.data.RECORDS_PER_PERSON }}
             </div>
@@ -196,14 +190,14 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('DIFF_RECORDS_PER_PERSON')"
           field="DIFF_RECORDS_PER_PERSON"
-          header="Delta Records per Person"
+          :header="$t('reports.release.domainTable.deltaRecordsPerPerson')"
           sortable
         >
           <template #body="slotProps">
             {{
               slotProps.data.DIFF_RECORDS_PER_PERSON
                 ? slotProps.data.DIFF_RECORDS_PER_PERSON
-                : "No data"
+                : $t("reports.release.domainTable.noData")
             }}
           </template>
         </Column>
@@ -212,7 +206,7 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('AVERAGE_DURATION')"
           field="AVERAGE_DURATION"
-          header="Avg Duration"
+          :header="$t('reports.release.domainTable.avgDuration')"
           sortable
         >
         </Column>
@@ -221,7 +215,7 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('PERCENT_MISSING_VALUES')"
           field="PERCENT_MISSING_VALUES"
-          header="% with Values"
+          :header="$t('reports.release.domainTable.pctWithValues')"
           sortable
         >
           <template #body="slotProps">
@@ -231,7 +225,7 @@
                     (1 - slotProps.data.PERCENT_MISSING_VALUES) *
                     100
                   ).toFixed(2)} %`
-                : "No data"
+                : $t("reports.release.domainTable.noData")
             }}
           </template>
         </Column>
@@ -240,7 +234,7 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('MEDIAN_VALUE')"
           field="MEDIAN_VALUE"
-          header="Median Era Length (Days)"
+          :header="$t('reports.release.domainTable.medianEraLengthDays')"
           sortable
         >
         </Column>
@@ -249,7 +243,7 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('P25_VALUE')"
           field="P25_VALUE"
-          header="25th % Era Length (Days)"
+          :header="$t('reports.release.domainTable.p25EraLengthDays')"
           sortable
         >
         </Column>
@@ -258,7 +252,7 @@
           :pt="{ headerContent: 'justify-end' }"
           :hidden="!selectedHeaders.includes('P75_VALUE')"
           field="P75_VALUE"
-          header="75th % Era Length (Days)"
+          :header="$t('reports.release.domainTable.p75EraLengthDays')"
           sortable
         >
         </Column>
@@ -268,23 +262,23 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="A summary of concepts in the domain including the percentage of people with at least one occurrence of the concept, the total number of people with at least one occurrence of the concept, and the average records per person."
+          :tooltip="$t('reports.release.domainTable.summaryHelp')"
         />
         <ChartActionIcon
           :icon="mdiEye"
-          tooltip="This table uses a preattentive processing visualization technique to highlight values in the top deciles by displaying the values in descending levels of font weight.  Darker values occur in the top 3 deciles of all values appearing in the column."
+          :tooltip="$t('reports.release.domainTable.fontWeightHelp')"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(
                 store.getters.getQueryIndex.DOMAIN_SUMMARY[
                   route.params.domain.toUpperCase()
-                ]
-              )
+                ],
+              ),
             )
           "
         />
@@ -318,8 +312,10 @@ import ColumnSelector from "@/shared/ui/columnSelector";
 import { links } from "@/shared/config/links";
 import { UPDATE_COLUMN_SELECTION } from "@/widgets/settings/model/store/actions.type";
 import { formatComma } from "@/shared/lib/formatters";
+import { useI18n } from "vue-i18n";
 import { getFontWeight, openNewTab } from "@/shared/lib/utils";
 
+const { t } = useI18n();
 const store = useStore();
 const route = useRoute();
 const router = useRouter();
@@ -346,7 +342,7 @@ const newFilters = computed(() => ({
 
 const headers = ref({
   CONCEPT_ID: {
-    label: "Concept Id",
+    label: t("reports.release.domainTable.conceptIdColumn"),
     sortable: true,
     key: "CONCEPT_ID",
     align: "start",
@@ -354,7 +350,7 @@ const headers = ref({
     domain: ["ALL"],
   },
   CONCEPT_NAME: {
-    label: "Concept Name",
+    label: t("common.conceptName"),
     sortable: true,
     key: "CONCEPT_NAME",
     align: "start",
@@ -362,7 +358,7 @@ const headers = ref({
     domain: ["ALL"],
   },
   NUM_PERSONS: {
-    label: "# People",
+    label: t("reports.release.domainTable.numPeople"),
     sortable: true,
     key: "NUM_PERSONS",
     align: "end",
@@ -370,7 +366,7 @@ const headers = ref({
     domain: ["ALL"],
   },
   DIFF_NUM_PERSONS: {
-    label: "Delta # Person",
+    label: t("reports.release.domainTable.deltaNumPerson"),
     sortable: true,
     key: "DIFF_NUM_PERSONS",
     align: "end",
@@ -378,7 +374,7 @@ const headers = ref({
     domain: ["ALL"],
   },
   PERCENT_PERSONS: {
-    label: "% People",
+    label: t("reports.release.domainTable.pctPeople"),
     sortable: true,
     key: "PERCENT_PERSONS",
     align: "end",
@@ -386,7 +382,7 @@ const headers = ref({
     domain: ["ALL"],
   },
   DIFF_PERCENT_PERSONS: {
-    label: "Delta % People",
+    label: t("reports.release.domainTable.deltaPctPeople"),
     sortable: true,
     key: "DIFF_PERCENT_PERSONS",
     align: "end",
@@ -394,7 +390,7 @@ const headers = ref({
     domain: ["ALL"],
   },
   RECORDS_PER_PERSON: {
-    label: "Records per Person",
+    label: t("reports.release.domainTable.recordsPerPerson"),
     sortable: true,
     key: "RECORDS_PER_PERSON",
     align: "end",
@@ -402,7 +398,7 @@ const headers = ref({
     domain: ["ALL"],
   },
   DIFF_RECORDS_PER_PERSON: {
-    label: "Delta Records per Person",
+    label: t("reports.release.domainTable.deltaRecordsPerPerson"),
     sortable: true,
     key: "DIFF_RECORDS_PER_PERSON",
     align: "end",
@@ -410,7 +406,7 @@ const headers = ref({
     domain: ["ALL"],
   },
   AVERAGE_DURATION: {
-    label: "Avg Duration",
+    label: t("reports.release.domainTable.avgDuration"),
     sortable: true,
     key: "AVERAGE_DURATION",
     align: "end",
@@ -418,7 +414,7 @@ const headers = ref({
     show: true,
   },
   PERCENT_MISSING_VALUES: {
-    label: "% with Values",
+    label: t("reports.release.domainTable.pctWithValues"),
     sortable: true,
     key: "PERCENT_MISSING_VALUES",
     align: "end",
@@ -426,7 +422,7 @@ const headers = ref({
     show: true,
   },
   MEDIAN_VALUE: {
-    label: "Median Era Length (Days)",
+    label: t("reports.release.domainTable.medianEraLengthDays"),
     sortable: true,
     key: "MEDIAN_VALUE",
     align: "end",
@@ -434,7 +430,7 @@ const headers = ref({
     show: true,
   },
   P25_VALUE: {
-    label: "25th % Era Length (Days)",
+    label: t("reports.release.domainTable.p25EraLengthDays"),
     sortable: true,
     align: "end",
     key: "P25_VALUE",
@@ -442,7 +438,7 @@ const headers = ref({
     show: false,
   },
   P75_VALUE: {
-    label: "75th % Era Length (Days)",
+    label: t("reports.release.domainTable.p75EraLengthDays"),
     sortable: true,
     align: "end",
     key: "P75_VALUE",
@@ -458,7 +454,7 @@ const domainTableData = ref(null);
 const getHeaders = computed(() => {
   return Object.values(headers.value).filter(
     (value) =>
-      value.domain.includes("ALL") || value.domain.includes(openedDomain.value)
+      value.domain.includes("ALL") || value.domain.includes(openedDomain.value),
   );
 });
 
@@ -469,7 +465,7 @@ const debouncedSearch = debounce(function (data: string): void {
 const domainIssue = computed(function (): DomainIssues | [] {
   if (domainTableData.value) {
     return domainTableData.value.domainIssues.find(
-      (di) => di.cdm_table_name === route.params.domain
+      (di) => di.cdm_table_name === route.params.domain,
     );
   } else {
     return [];
@@ -503,7 +499,7 @@ const setDefaultSelectedHeaders = () => {
   selectedHeaders.value = defaultHeaders
     .filter(
       ({ domain, show }) =>
-        show && (domain.includes("ALL") || domain.includes(openedDomain.value))
+        show && (domain.includes("ALL") || domain.includes(openedDomain.value)),
     )
     .map(({ key }) => key);
 };
@@ -537,16 +533,16 @@ const updateSettings = () => {
     (columnName) =>
       !selectedHeaders.value.includes(columnName) &&
       (headers.value[columnName].domain.includes(domain) ||
-        headers.value[columnName].domain.includes("ALL"))
+        headers.value[columnName].domain.includes("ALL")),
   );
   const updatedSelection = savedSelection.filter(
-    (columnName) => !valuesToRemove.includes(columnName)
+    (columnName) => !valuesToRemove.includes(columnName),
   );
 
   const finalSelection = updatedSelection.concat(
     selectedHeaders.value.filter(
-      (columnName) => !updatedSelection.includes(columnName)
-    )
+      (columnName) => !updatedSelection.includes(columnName),
+    ),
   );
 
   store.dispatch(UPDATE_COLUMN_SELECTION, { [route.name]: finalSelection });

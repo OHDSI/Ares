@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Age at First Observation">
+  <Panel :header="$t('reports.network.population.ageAtFirstObservation')">
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -15,18 +15,25 @@
           size="small"
           :value="data"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column field="DATA_SOURCE_KEY" header="Source"> </Column>
+          <Column field="DATA_SOURCE_KEY" :header="$t('common.source')">
+          </Column>
 
-          <Column field="INTERVAL_INDEX" header="Age"> </Column>
+          <Column field="INTERVAL_INDEX" :header="$t('common.age')"> </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="% of Population"
+            :header="$t('reports.network.common.percentOfPopulation')"
             field="PERCENT_VALUE"
           >
             <template #body="slotProps">
@@ -34,7 +41,7 @@
                 {{
                   slotProps.data.PERCENT_VALUE
                     ? formatPercent(slotProps.data.PERCENT_VALUE)
-                    : "No data"
+                    : $t("reports.network.common.noData")
                 }}
               </div>
             </template>
@@ -48,7 +55,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

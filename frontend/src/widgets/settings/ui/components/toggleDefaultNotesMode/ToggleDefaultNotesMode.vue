@@ -1,8 +1,12 @@
 <template>
   <div class="flex flex-row items-center justify-between">
     <div>
-      <p class="text-base font-medium leading-none">Default notes mode</p>
-      <p class="setting-desc">Open notes panel by default</p>
+      <p class="text-base font-medium leading-none">
+        {{ $t("settings.notesMode.title") }}
+      </p>
+      <p class="setting-desc">
+        {{ $t("settings.notesMode.description") }}
+      </p>
     </div>
     <InputSwitch v-model="notesMode" />
   </div>

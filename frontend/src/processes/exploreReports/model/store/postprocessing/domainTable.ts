@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import {
   CONCEPT,
   DOMAIN_DRUG_STRATIFICATION,
@@ -79,7 +80,9 @@ function conceptData(data) {
   }
 
   if (seasonalityScore) {
-    seasonalityComment = "Seasonality score of " + seasonalityScore + ".";
+    seasonalityComment = t("explorer.seasonalityComment", {
+      score: seasonalityScore,
+    });
   }
 
   const domainSummary: DomainSummary = data[DOMAIN_SUMMARY];
@@ -92,7 +95,7 @@ function conceptData(data) {
       conceptData.PREVALENCE_BY_GENDER_AGE_YEAR,
       "ascending",
       "TRELLIS_NAME",
-      "trellisOrder"
+      "trellisOrder",
     );
   }
 
@@ -102,7 +105,7 @@ function conceptData(data) {
   ) {
     conceptData.PREVALENCE_BY_MONTH.forEach((v, i) => {
       conceptData.PREVALENCE_BY_MONTH[i].date = parseYearMonth(
-        v.X_CALENDAR_MONTH.toString()
+        v.X_CALENDAR_MONTH.toString(),
       );
     });
   }
@@ -113,7 +116,7 @@ function conceptData(data) {
       ? conceptData.MEASUREMENT_VALUE_DISTRIBUTION.map((value) => ({
           ...value,
           UNIT_COUNT: conceptData.RECORDS_BY_UNIT.filter(
-            (val) => val.CONCEPT_NAME === value.CATEGORY
+            (val) => val.CONCEPT_NAME === value.CATEGORY,
           )[0].COUNT_VALUE,
         }))
       : null;

@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-10">
-    <PageHeader title="Diversity Report" />
+    <PageHeader :title="$t('reports.network.diversity.title')" />
     <div class="flex flex-col gap-5">
       <EthnicityChart />
       <RaceChart />

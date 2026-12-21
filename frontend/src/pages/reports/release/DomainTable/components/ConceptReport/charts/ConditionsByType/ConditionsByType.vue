@@ -1,5 +1,8 @@
 <template>
-  <Panel header="Conditions by Type" v-if="data">
+  <Panel
+    :header="$t('reports.release.domainTable.conditionsByType')"
+    v-if="data"
+  >
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -15,18 +18,28 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Condition Type" field="CONCEPT_NAME">
+          <Column
+            sortable
+            :header="$t('reports.release.domainTable.conditionType')"
+            field="CONCEPT_NAME"
+          >
           </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Number of Records"
+            :header="$t('common.numberOfRecords')"
             field="COUNT_VALUE"
           >
             <template #body="slotProps">
@@ -34,7 +47,7 @@
                 {{
                   slotProps.data.COUNT_VALUE
                     ? formatComma(slotProps.data.COUNT_VALUE)
-                    : "No data"
+                    : $t("reports.release.domainTable.noData")
                 }}
               </div>
             </template>
@@ -47,13 +60,13 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Learn about Condition types."
+          :tooltip="$t('reports.release.domainTable.learnConditionTypes')"
           @iconClicked="openNewTab(links.getDocsLink('CONDITION_OCCURRENCE'))"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

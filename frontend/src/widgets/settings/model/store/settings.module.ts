@@ -17,6 +17,7 @@ import {
   TOGGLE_PERSIST_COLUMN_SELECTION,
   TOGGLE_DEV_WIDGET,
   SET_COLOR_SCHEME,
+  SET_LANGUAGE,
 } from "@/widgets/settings/model/store/actions.type";
 import {
   SET_SETTINGS,
@@ -43,6 +44,8 @@ const state = {
     },
     devWidget: false,
     colorScheme: "okabe-ito",
+    // null: follow the browser (see shared/i18n)
+    language: null,
   },
   visible: false,
 };
@@ -112,6 +115,9 @@ const actions = {
   },
   [SET_COLOR_SCHEME]({ commit }, payload) {
     commit(SET_SETTINGS, { data: payload, field: "colorScheme" });
+  },
+  [SET_LANGUAGE]({ commit }, payload) {
+    commit(SET_SETTINGS, { data: payload, field: "language" });
   },
   [UPDATE_DEFAULT_SOURCES]({ commit }, payload) {
     commit(SET_SETTINGS, { data: payload, field: "defaultSources" });

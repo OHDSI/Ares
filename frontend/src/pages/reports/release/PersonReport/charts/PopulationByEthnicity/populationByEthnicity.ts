@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { getEthnicityConceptColor } from "@/shared/lib/chartColors";
 
 export default function specEthnicityECharts({ data = [] }) {
@@ -34,7 +35,7 @@ export default function specEthnicityECharts({ data = [] }) {
       type: "value",
       min: 0,
       max: 1,
-      name: "% of People",
+      name: t("reports.release.person.pctOfPeople"),
       nameLocation: "middle",
       nameGap: 30,
       nameTextStyle: {
@@ -56,8 +57,8 @@ export default function specEthnicityECharts({ data = [] }) {
     tooltip: {
       trigger: "item",
       formatter: (params: any) => {
-        return `# People: ${params.data.COUNT_VALUE} <br/>
-% People: ${(params.value * 100).toFixed(2)}%`;
+        return `${t("reports.release.person.numPeopleValue", { value: params.data.COUNT_VALUE })} <br/>
+${t("reports.release.person.pctPeopleValue", { value: (params.value * 100).toFixed(2) })}`;
       },
     },
     series,

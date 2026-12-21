@@ -1,7 +1,9 @@
 <template>
   <div class="incidence-rates">
     <div class="section">
-      <label class="field-label">Outcomes</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.outcomes")
+      }}</label>
       <OutcomeSelector
         v-model="selectedOutcomes"
         :options="outcomeOptions"
@@ -29,10 +31,12 @@
       ]"
     >
       <div v-if="isFullscreen" class="section-header">
-        <h3>Cohort Incidence</h3>
+        <h3>
+          {{ $t("strategus.characterization.analyses.cohortIncidence.label") }}
+        </h3>
         <button
           class="fullscreen-btn"
-          title="Exit fullscreen (Esc)"
+          :title="$t('strategus.characterization.exitFullscreen')"
           @click="exitFullscreen"
         >
           <SvgIcon :path="mdiFullscreenExit" :size="18" />
@@ -57,7 +61,7 @@
     </div>
 
     <div v-else-if="!loading" class="section empty-state">
-      Select one or more outcomes, then click Generate.
+      {{ $t("strategus.characterization.prompts.selectOutcomes") }}
     </div>
 
     <ResultsLoader :loader-state="loaderState" />
@@ -65,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from "vue";
 
 import ResultsLoader from "../shared/resultsLoader";
@@ -79,6 +84,8 @@ import { useStore } from "vuex";
 import { useCharacterizationUrl } from "@/shared/lib/composables/useCharacterizationUrl";
 import IncidenceTable from "./incidenceTable";
 import IncidencePlot from "./incidencePlot";
+
+const { t } = useI18n();
 
 const store = useStore();
 const darkMode = computed(() => store.getters.getSettings.darkMode);
@@ -120,12 +127,12 @@ const lastGeneratedConfig = ref(null);
 const activeResultTab = ref(0);
 watch(activeResultTab, (val) => updateUrl({ ciView: val }));
 const resultTabs = [
-  { key: "table", label: "Table" },
-  { key: "plots", label: "Plots" },
+  { key: "table", label: t("common.table") },
+  { key: "plots", label: t("strategus.characterization.views.plots") },
 ];
 
 const outcomeOptions = computed(() =>
-  (props.outcomeTable ?? []).filter((r) => r.cohortIncidence === 1)
+  (props.outcomeTable ?? []).filter((r) => r.cohortIncidence === 1),
 );
 const targetName = computed(() => props.targetRow?.cohortName ?? "");
 
@@ -134,13 +141,13 @@ watch(
   () => {
     showResults.value = false;
     fullData.value = [];
-  }
+  },
 );
 
 async function fetchIncidenceData(targetId, outcomeIds) {
   const res = await StrategusService.characterization.getIncidenceRates(
     [targetId],
-    outcomeIds
+    outcomeIds,
   );
   return res.data;
 }
@@ -187,7 +194,7 @@ const generateDisabled = computed(() => {
   if (!selectedOutcomes.value.length) return true;
   if (!lastGeneratedConfig.value) return false;
   return selectedOutcomes.value.every((id) =>
-    lastGeneratedConfig.value.selectedOutcomes.includes(id)
+    lastGeneratedConfig.value.selectedOutcomes.includes(id),
   );
 });
 
@@ -196,7 +203,7 @@ onMounted(async () => {
   const url = props.initialUrlState;
   if (url?.outcomeIds?.length && outcomeOptions.value.length) {
     const matches = outcomeOptions.value.filter((o) =>
-      url.outcomeIds.includes(o.cohortId)
+      url.outcomeIds.includes(o.cohortId),
     );
     if (matches.length) selectedOutcomes.value = matches;
   }

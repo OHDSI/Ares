@@ -1,12 +1,12 @@
 <template>
   <div class="datasources">
     <div class="section-header">
-      <h3>Data Sources</h3>
+      <h3>{{ $t("common.dataSources") }}</h3>
     </div>
 
     <div v-if="error" class="table-section error-section">
       <Message severity="error" :closable="false">
-        Unable to reach the backend. Check that the server is running.
+        {{ $t("strategus.shared.backendUnreachable") }}
       </Message>
     </div>
 
@@ -18,7 +18,13 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="filteredRows"
           :rows="10"
@@ -29,10 +35,10 @@
           <Column sortable field="cdmSourceName" :showFilterMenu="false">
             <template #header>
               <div class="col-header-with-filter">
-                <span>Full DB Name</span>
+                <span>{{ $t("strategus.dataSources.fullDbName") }}</span>
                 <FilterInput
                   :filterObj="tableFilters.cdmSourceName"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -63,10 +69,10 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>DB Name</span>
+                <span>{{ $t("strategus.dataSources.dbName") }}</span>
                 <FilterInput
                   :filterObj="tableFilters.cdmSourceAbbreviation"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -74,15 +80,18 @@
           <Column sortable field="cdmHolder" :showFilterMenu="false">
             <template #header>
               <div class="col-header-with-filter">
-                <span>DB Holder</span>
+                <span>{{ $t("strategus.dataSources.dbHolder") }}</span>
                 <FilterInput
                   :filterObj="tableFilters.cdmHolder"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
           </Column>
-          <Column header="Docs" field="sourceDocumentationReference">
+          <Column
+            :header="$t('strategus.dataSources.docs')"
+            field="sourceDocumentationReference"
+          >
             <template #body="{ data }">
               <a
                 v-if="
@@ -99,7 +108,10 @@
               <span v-else class="no-link">—</span>
             </template>
           </Column>
-          <Column header="ETL" field="cdmEtlReference">
+          <Column
+            :header="$t('strategus.dataSources.etl')"
+            field="cdmEtlReference"
+          >
             <template #body="{ data }">
               <a
                 v-if="data.cdmEtlReference && data.cdmEtlReference !== 'None'"
@@ -116,10 +128,10 @@
           <Column sortable field="sourceReleaseDate" :showFilterMenu="false">
             <template #header>
               <div class="col-header-with-filter">
-                <span>Source Release</span>
+                <span>{{ $t("strategus.dataSources.sourceRelease") }}</span>
                 <FilterInput
                   :filterObj="tableFilters.sourceReleaseDate"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -130,10 +142,10 @@
           <Column sortable field="cdmReleaseDate" :showFilterMenu="false">
             <template #header>
               <div class="col-header-with-filter">
-                <span>CDM Release</span>
+                <span>{{ $t("strategus.dataSources.cdmRelease") }}</span>
                 <FilterInput
                   :filterObj="tableFilters.cdmReleaseDate"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -144,10 +156,10 @@
           <Column sortable field="cdmVersion" :showFilterMenu="false">
             <template #header>
               <div class="col-header-with-filter">
-                <span>CDM Ver.</span>
+                <span>{{ $t("strategus.dataSources.cdmVersion") }}</span>
                 <FilterInput
                   :filterObj="tableFilters.cdmVersion"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -155,10 +167,10 @@
           <Column sortable field="vocabularyVersion" :showFilterMenu="false">
             <template #header>
               <div class="col-header-with-filter">
-                <span>Vocab Ver.</span>
+                <span>{{ $t("strategus.dataSources.vocabVersion") }}</span>
                 <FilterInput
                   :filterObj="tableFilters.vocabularyVersion"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -166,10 +178,10 @@
           <Column sortable field="databaseId" :showFilterMenu="false">
             <template #header>
               <div class="col-header-with-filter">
-                <span>DB ID</span>
+                <span>{{ $t("strategus.dataSources.dbId") }}</span>
                 <FilterInput
                   :filterObj="tableFilters.databaseId"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -177,10 +189,10 @@
           <Column sortable field="maxObsPeriodEndDate" :showFilterMenu="false">
             <template #header>
               <div class="col-header-with-filter">
-                <span>Max Obs. End</span>
+                <span>{{ $t("strategus.dataSources.maxObsEnd") }}</span>
                 <FilterInput
                   :filterObj="tableFilters.maxObsPeriodEndDate"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -192,7 +204,10 @@
       </div>
     </Transition>
 
-    <ResultsLoader :loader-state="loaderState" :text="'Loading data sources'" />
+    <ResultsLoader
+      :loader-state="loaderState"
+      :text="$t('strategus.dataSources.loadingDataSources')"
+    />
   </div>
 </template>
 

@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsOptionSpecVisitStratification({
   zeroBaseline = false,
   data = [],
@@ -40,7 +41,7 @@ export default function getEChartsOptionSpecVisitStratification({
     },
     xAxis: {
       type: "value",
-      name: "Number of Records",
+      name: t("common.numberOfRecords"),
       nameLocation: "middle",
       nameGap: 30,
       interval: 10000,

@@ -1,3 +1,5 @@
+import { t } from "@/shared/i18n";
+
 export type Domain =
   | "Condition"
   | "Drug"
@@ -22,7 +24,7 @@ interface ColorScheme {
 
 export const COLOR_SCHEMES: Record<string, ColorScheme> = {
   "okabe-ito": {
-    label: "Okabe-Ito",
+    label: t("settings.colorScheme.schemes.okabeIto"),
     palette: [
       "#0072B2",
       "#E69F00",
@@ -56,7 +58,7 @@ export const COLOR_SCHEMES: Record<string, ColorScheme> = {
     },
   },
   tableau: {
-    label: "Tableau Classic",
+    label: t("settings.colorScheme.schemes.tableauClassic"),
     palette: [
       "#4E79A7",
       "#F28E2B",
@@ -90,7 +92,7 @@ export const COLOR_SCHEMES: Record<string, ColorScheme> = {
     },
   },
   "soft-earth": {
-    label: "Soft Earth",
+    label: t("settings.colorScheme.schemes.softEarth"),
     palette: [
       "#5B7E9E",
       "#6B9A5A",
@@ -124,7 +126,7 @@ export const COLOR_SCHEMES: Record<string, ColorScheme> = {
     },
   },
   "high-contrast": {
-    label: "High Contrast",
+    label: t("settings.colorScheme.schemes.highContrast"),
     palette: [
       "#1F77B4",
       "#FF7F0E",

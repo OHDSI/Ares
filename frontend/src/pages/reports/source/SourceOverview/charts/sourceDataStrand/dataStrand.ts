@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 import { classifyDomain, domainColors } from "@/shared/lib/chartColors";
 
 export default function getEChartsDatastrand({ data = [] }) {
@@ -71,10 +72,10 @@ export default function getEChartsDatastrand({ data = [] }) {
         const cnt = params.data.count;
         const pct = params.value;
         return (
-          `Data Source: ${rel}<br/>` +
-          `Domain: ${dom}<br/>` +
-          `Percent: ${(pct * 100).toFixed(2)}%<br/>` +
-          `Number of Records: ${cnt.toLocaleString()}`
+          `${t("reports.source.dataStrands.tooltipDataSource", { value: rel })}<br/>` +
+          `${t("reports.source.dataStrands.tooltipDomain", { value: dom })}<br/>` +
+          `${t("reports.source.dataStrands.tooltipPercent", { value: (pct * 100).toFixed(2) })}<br/>` +
+          `${t("reports.source.dataStrands.tooltipRecords", { value: cnt.toLocaleString(formatLocale) })}`
         );
       },
     },
@@ -94,7 +95,7 @@ export default function getEChartsDatastrand({ data = [] }) {
     },
     xAxis: {
       type: "value",
-      name: "% of Records",
+      name: t("reports.source.dataStrands.percentOfRecords"),
       axisLabel: {
         formatter: (v) => `${(v * 100).toFixed(0)}%`,
       },

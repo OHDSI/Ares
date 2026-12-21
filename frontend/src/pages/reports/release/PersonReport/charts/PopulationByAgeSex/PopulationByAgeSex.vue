@@ -1,6 +1,6 @@
 <template>
   <Panel
-    header="Population by Age &amp; Sex"
+    :header="$t('reports.release.person.populationByAgeSex')"
     :loading="!store.getters.getData"
     class="flex flex-col"
   >
@@ -28,26 +28,34 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="store.getters.getData.personData.AGE_GENDER_DATA"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Concept ID" field="CONCEPT_ID"> </Column>
-          <Column sortable header="Sex" field="CONCEPT_NAME"> </Column>
+          <Column sortable :header="$t('common.conceptId')" field="CONCEPT_ID">
+          </Column>
+          <Column sortable :header="$t('common.sex')" field="CONCEPT_NAME">
+          </Column>
           <Column
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="AGE"
+            :header="$t('common.columnNames.AGE')"
             field="AGE"
           >
           </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="# of People"
+            :header="$t('reports.release.person.numOfPeople')"
             field="COUNT_VALUE"
           >
             <template #body="slotProps">
@@ -55,7 +63,7 @@
                 {{
                   slotProps.data.COUNT_VALUE
                     ? formatComma(slotProps.data.COUNT_VALUE)
-                    : "No data"
+                    : $t("reports.release.person.noData")
                 }}
               </div>
             </template>
@@ -69,7 +77,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

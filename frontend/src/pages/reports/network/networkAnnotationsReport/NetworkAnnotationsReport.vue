@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Network Annotations">
+  <Panel :header="$t('reports.network.annotations.title')">
     <DataTable
       size="small"
       :striped-rows="store.getters.getSettings.strippedRows"
@@ -19,13 +19,16 @@
               unstyled
               v-model="search"
               @update:modelValue="debouncedSearch"
-              placeholder="Search in Table"
+              :placeholder="$t('common.searchInTable')"
             />
           </InputGroup>
         </div>
       </template>
-      <Column field="body.title" header="Title"></Column>
-      <Column field="report_name" header="Report">
+      <Column
+        field="body.title"
+        :header="$t('reports.network.annotations.annotationTitle')"
+      ></Column>
+      <Column field="report_name" :header="$t('common.report')">
         <template #body="slotProps">
           <router-link
             class="text-blue-400 hover:underline"
@@ -39,8 +42,14 @@
           </router-link>
         </template>
       </Column>
-      <Column field="viz_name" header="Chart Name"></Column>
-      <Column field="metadata.value.source" header="Source(s)">
+      <Column
+        field="viz_name"
+        :header="$t('reports.network.annotations.chartName')"
+      ></Column>
+      <Column
+        field="metadata.value.source"
+        :header="$t('reports.network.annotations.sources')"
+      >
         <template #body="slotProps">
           <!--          <div-->
           <!--            class="source"-->
@@ -64,7 +73,10 @@
           <!--          {{ slotProps.data.metadata.value.source }}-->
         </template>
       </Column>
-      <Column field="metadata.value.source" header="Release(s)">
+      <Column
+        field="metadata.value.source"
+        :header="$t('reports.network.annotations.releases')"
+      >
         <template #body="slotProps">
           <div v-if="slotProps.data.metadata.value.release" class="source">
             <span
@@ -93,29 +105,57 @@
           <!--          {{ slotProps.data.metadata.value.source }}-->
         </template>
       </Column>
-      <Column field="metadata.value.source" header="Scope">
+      <Column
+        field="metadata.value.source"
+        :header="$t('reports.network.annotations.scope')"
+      >
         <template #body="slotProps">
           {{
             slotProps.data.metadata.type === "releaseList"
-              ? "Release"
-              : "Source"
+              ? $t("common.release")
+              : $t("common.source")
           }}
         </template>
       </Column>
-      <Column field="createdBy" header="Author"></Column>
-      <Column field="createdAt" header="Created At">
+      <Column
+        field="createdBy"
+        :header="$t('reports.network.annotations.author')"
+      ></Column>
+      <Column
+        field="createdAt"
+        :header="$t('reports.network.annotations.createdAt')"
+      >
         <template #body="slotProps">
           <span
-            >{{ new Date(slotProps.data.createdAt).toLocaleDateString() }}:
-            {{ new Date(slotProps.data.createdAt).toLocaleTimeString() }}</span
+            >{{
+              new Date(slotProps.data.createdAt).toLocaleDateString(
+                formatLocale,
+              )
+            }}:
+            {{
+              new Date(slotProps.data.createdAt).toLocaleTimeString(
+                formatLocale,
+              )
+            }}</span
           >
         </template>
       </Column>
-      <Column field="updatedAt" header="Updated At">
+      <Column
+        field="updatedAt"
+        :header="$t('reports.network.annotations.updatedAt')"
+      >
         <template #body="slotProps">
           <span
-            >{{ new Date(slotProps.data.updatedAt).toLocaleDateString() }}:
-            {{ new Date(slotProps.data.updatedAt).toLocaleTimeString() }}</span
+            >{{
+              new Date(slotProps.data.updatedAt).toLocaleDateString(
+                formatLocale,
+              )
+            }}:
+            {{
+              new Date(slotProps.data.updatedAt).toLocaleTimeString(
+                formatLocale,
+              )
+            }}</span
           >
         </template>
       </Column>
@@ -131,6 +171,7 @@
 </template>
 
 <script setup lang="ts">
+import { formatLocale } from "@/shared/i18n";
 import DataTable from "primevue/datatable";
 import Panel from "primevue/panel";
 import Column from "primevue/column";
@@ -173,7 +214,7 @@ function redirectToPage(annotation, release = null) {
         annotation.metadata.value.release?.[0] ||
         store.getters.getSources.filter(
           (source) =>
-            source.cdm_source_key === annotation.metadata.value.source[0]
+            source.cdm_source_key === annotation.metadata.value.source[0],
         )[0].releases[0].release_id,
       domain: annotation.domain_name === "NULL" ? null : annotation.domain_name,
       concept: annotation.concept_id === "NULL" ? null : annotation.concept_id,

@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 import { getCdmDomainColor } from "@/shared/lib/chartColors";
 
@@ -92,8 +93,8 @@ export function getEChartsOverview({ zeroBaseline = false, data = [] }) {
         const p = params[0];
         const date = new Date(p.value[0]);
         return `
-                Release: ${date.toLocaleDateString()}<br/>
-                # of Records: ${p.value[1].toLocaleString()}`;
+                ${t("reports.source.domainContinuity.tooltipRelease", { value: date.toLocaleDateString(formatLocale) })}<br/>
+                ${t("reports.source.domainContinuity.tooltipRecords", { value: p.value[1].toLocaleString(formatLocale) })}`;
       },
     },
     legend: { show: false },

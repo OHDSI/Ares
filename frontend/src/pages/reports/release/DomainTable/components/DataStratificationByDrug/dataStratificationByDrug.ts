@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsOptionSpecDrugTypeStratification({
   zeroBaseline = false,
   data = [],
@@ -10,7 +11,7 @@ export default function getEChartsOptionSpecDrugTypeStratification({
       }
       acc[key].SUM_RECORD_COUNT += +d.RECORD_COUNT;
       return acc;
-    }, {})
+    }, {}),
   ).sort((a, b) => b.SUM_RECORD_COUNT - a.SUM_RECORD_COUNT);
 
   return {
@@ -33,7 +34,7 @@ export default function getEChartsOptionSpecDrugTypeStratification({
     ],
     xAxis: {
       type: "value",
-      name: "Number of Records",
+      name: t("common.numberOfRecords"),
       nameLocation: "middle",
       nameGap: 30,
       nameTextStyle: { fontSize: 14 },

@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 
 export default function getEChartsOptionRecordProportionByMonth({
@@ -20,9 +21,7 @@ export default function getEChartsOptionRecordProportionByMonth({
       formatter: (params) => {
         const p = params[0];
         const date = new Date(p.data[0]);
-        return `Date: ${date.toISOString().slice(0, 7)}<br/>RPP1000: ${
-          p.data[1]
-        }`;
+        return `${t("reports.release.death.dateValue", { value: date.toISOString().slice(0, 7) })}<br/>${t("reports.release.death.rpp1000Value", { value: p.data[1] })}`;
       },
     },
     grid: {
@@ -39,7 +38,7 @@ export default function getEChartsOptionRecordProportionByMonth({
     },
     yAxis: {
       type: "value",
-      name: "Record Proportion per 1000",
+      name: t("reports.release.death.recordProportionPer1000"),
       nameLocation: "middle",
       nameGap: 50,
       nameTextStyle: {
@@ -52,7 +51,7 @@ export default function getEChartsOptionRecordProportionByMonth({
     },
     series: [
       {
-        name: "RPP1000",
+        name: t("common.columnNames.RPP1000"),
         type: "scatter",
         symbolSize: 6,
         data: parsedData.map((d) => [d.date, d.value]),

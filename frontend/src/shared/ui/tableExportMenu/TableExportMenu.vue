@@ -1,6 +1,6 @@
 <template>
   <div class="export-menu">
-    <Tooltip text="Export">
+    <Tooltip :text="$t('shared.export.export')">
       <button class="export-trigger" @click.stop="toggle">
         <i class="pi pi-copy trigger-icon" />
       </button>
@@ -10,7 +10,7 @@
       <div v-if="isOpen" class="export-panel">
         <button class="export-item" @click.stop="copyPage">
           <i class="pi pi-clone" />
-          Copy page
+          {{ $t("shared.export.copyPage") }}
         </button>
         <button
           class="export-item"
@@ -18,7 +18,7 @@
           @click.stop="copyTable"
         >
           <i class="pi pi-copy" />
-          Copy table
+          {{ $t("shared.export.copyTable") }}
         </button>
         <div class="export-sep" />
         <button
@@ -27,7 +27,7 @@
           @click.stop="saveCsv"
         >
           <i class="pi pi-download" />
-          Save as CSV
+          {{ $t("shared.export.saveCsv") }}
         </button>
       </div>
     </Transition>
@@ -84,7 +84,7 @@ function getThText(th: HTMLElement): string {
 
 function visibleThs(tr: HTMLElement): HTMLElement[] {
   return Array.from(tr.querySelectorAll<HTMLElement>("th")).filter(
-    (th) => getComputedStyle(th).display !== "none"
+    (th) => getComputedStyle(th).display !== "none",
   );
 }
 
@@ -96,7 +96,7 @@ function buildHeaderHtml(thead: HTMLElement): string {
       if (ths.length > 0 && ths.every((th) => getThText(th) === ""))
         acc.push(i);
       return acc;
-    }, [])
+    }, []),
   );
 
   let html = "<thead>";
@@ -116,7 +116,7 @@ function buildHeaderHtml(thead: HTMLElement): string {
         .filter(Boolean)
         .join(" ");
       html += `<th ${attrs} style="background-color:#c8c8c8;font-weight:bold;padding:4px 8px;text-align:center;">${getThText(
-        th
+        th,
       )}</th>`;
     });
     html += "</tr>";
@@ -180,7 +180,7 @@ async function write(tsv: string, html: string) {
 
 function visibleTds(tr: HTMLElement): HTMLElement[] {
   return Array.from(tr.querySelectorAll<HTMLElement>("td")).filter(
-    (td) => getComputedStyle(td).display !== "none"
+    (td) => getComputedStyle(td).display !== "none",
   );
 }
 
@@ -235,7 +235,7 @@ function copyTable() {
       (k, i) =>
         `<th style="background-color:#c8c8c8;font-weight:bold;padding:4px 8px;${
           i === 0 ? "text-align:left;" : "text-align:center;"
-        }">${k}</th>`
+        }">${k}</th>`,
     )
     .join("")}</tr></thead>`;
 
@@ -274,7 +274,7 @@ function saveCsv() {
   const lines = [
     keys.map(escape).join(","),
     ...props.rows.map((row) =>
-      keys.map((k) => escape(String(row[k] ?? ""))).join(",")
+      keys.map((k) => escape(String(row[k] ?? ""))).join(","),
     ),
   ].join("\n");
 
@@ -306,7 +306,9 @@ function saveCsv() {
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .export-trigger:hover {
@@ -330,7 +332,9 @@ function saveCsv() {
   border-radius: 8px;
   background: var(--p-surface-0, #fff);
   border: 1px solid var(--p-surface-200, #e2e8f0);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .dark .export-panel {
@@ -352,7 +356,9 @@ function saveCsv() {
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s;
+  transition:
+    background 0.12s,
+    color 0.12s;
 }
 
 .export-item:hover:not(:disabled) {
@@ -382,7 +388,9 @@ function saveCsv() {
 
 .export-pop-enter-active,
 .export-pop-leave-active {
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 }
 
 .export-pop-enter-from,

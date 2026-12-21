@@ -1,5 +1,9 @@
 <template>
-  <Panel header="Domain Requirements" toggleable fluid>
+  <Panel
+    :header="$t('reports.network.feasibility.domainRequirements.title')"
+    toggleable
+    fluid
+  >
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       removable-sort
@@ -16,17 +20,25 @@
           display="chip"
           option-value="value"
           option-label="text"
-          placeholder="Select domains"
+          :placeholder="$t('reports.network.feasibility.selectDomains')"
           @update:modelValue="updateBits"
         ></MultiSelect
       ></template>
-      <Column header="Data Source" field="cdm_name"></Column>
-      <Column sortable header="Person Count" field="population">
+      <Column :header="$t('common.dataSource')" field="cdm_name"></Column>
+      <Column
+        sortable
+        :header="$t('reports.network.feasibility.personCount')"
+        field="population"
+      >
         <template #body="slotProps">
           {{ formatComma(slotProps.data.population) }}
         </template>
       </Column>
-      <Column sortable header="%" field="percentage">
+      <Column
+        sortable
+        :header="$t('reports.network.feasibility.percent')"
+        field="percentage"
+      >
         <template #body="slotProps">
           {{ (slotProps.data.percentage * 100).toFixed(2) }}
         </template>
@@ -34,12 +46,13 @@
     </DataTable>
     <Divider />
     <Message :closable="false" severity="info">
-      This section uses pre-calculated data to display % of overlapping values
+      {{ $t("reports.network.feasibility.domainRequirements.info") }}
     </Message>
   </Panel>
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { computed, ref, watch, Ref } from "vue";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
@@ -57,16 +70,35 @@ interface Props {
 const props = defineProps<Props>();
 
 const store = useStore();
+const { t } = useI18n();
 
 const switchDomains = ref([]);
 const items = ref([
-  { value: "condition_occurrence", text: "Condition occurrence" },
-  { value: "drug_exposure", text: "Drug exposure" },
-  { value: "device_exposure", text: "Device exposure" },
-  { value: "measurement", text: "Measurement" },
-  { value: "death", text: "Death" },
-  { value: "procedure_occurrence", text: "Procedure occurrence" },
-  { value: "observation", text: "Observation" },
+  {
+    value: "condition_occurrence",
+    text: t("reports.network.feasibility.domains.conditionOccurrence"),
+  },
+  {
+    value: "drug_exposure",
+    text: t("reports.network.feasibility.domains.drugExposure"),
+  },
+  {
+    value: "device_exposure",
+    text: t("reports.network.feasibility.domains.deviceExposure"),
+  },
+  {
+    value: "measurement",
+    text: t("reports.network.feasibility.domains.measurement"),
+  },
+  { value: "death", text: t("reports.network.feasibility.domains.death") },
+  {
+    value: "procedure_occurrence",
+    text: t("reports.network.feasibility.domains.procedureOccurrence"),
+  },
+  {
+    value: "observation",
+    text: t("reports.network.feasibility.domains.observation"),
+  },
 ]);
 
 const domainBits: Ref<string> = ref("0000000");
@@ -95,7 +127,7 @@ const updateBits = function (): void {
     switchDomains.value.includes("measurement") ? "1" : "0",
     switchDomains.value.includes("death") ? "1" : "0",
     switchDomains.value.includes("procedure_occurrence") ? "1" : "0",
-    switchDomains.value.includes("observation") ? "1" : "0"
+    switchDomains.value.includes("observation") ? "1" : "0",
   );
 };
 

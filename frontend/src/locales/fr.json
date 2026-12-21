@@ -1,0 +1,1695 @@
+{
+  "_language": {
+    "name": "Français",
+    "formatLocale": "fr-CA"
+  },
+  "common": {
+    "all": "Tous",
+    "search": "Rechercher…",
+    "filter": "Filtrer…",
+    "searchInTable": "Rechercher dans le tableau",
+    "selectOne": "Sélectionner",
+    "domain": "Domaine",
+    "source": "Source",
+    "dataSource": "Source de données",
+    "dataSources": "Sources de données",
+    "database": "Base de données",
+    "concept": "Concept",
+    "conceptId": "ID du concept",
+    "conceptName": "Nom du concept",
+    "count": "Nombre",
+    "records": "Enregistrements",
+    "numberOfRecords": "Nombre d'enregistrements",
+    "numberOfPeople": "Nombre de personnes",
+    "sex": "Sexe",
+    "age": "Âge",
+    "race": "Race",
+    "ethnicity": "Origine ethnique",
+    "year": "Année",
+    "years": "Années",
+    "date": "Date",
+    "release": "Instantané",
+    "releaseDate": "Date de l'instantané",
+    "population": "Population",
+    "mean": "Moyenne",
+    "median": "Médiane",
+    "min": "Min.",
+    "max": "Max.",
+    "stdev": "Écart-type",
+    "total": "Total",
+    "category": "Catégorie",
+    "table": "Tableau",
+    "report": "Rapport",
+    "description": "Description",
+    "notes": "Notes",
+    "cohortId": "ID de la cohorte",
+    "cohorts": "Cohortes",
+    "yes": "Oui",
+    "no": "Non",
+    "close": "Fermer",
+    "fetching": "Récupération…",
+    "viewExportQuery": "Voir la requête d'export",
+    "notAvailable": "S. O.",
+    "belowThreshold": "< SM",
+    "pageReport": "{first} à {last} sur {totalRecords}",
+    "columnNames": {
+      "MIN_VALUE": "MIN_VALUE",
+      "P10_VALUE": "P10_VALUE",
+      "P25_VALUE": "P25_VALUE",
+      "MEDIAN_VALUE": "MEDIAN_VALUE",
+      "P75_VALUE": "P75_VALUE",
+      "P90_VALUE": "P90_VALUE",
+      "MAX_VALUE": "MAX_VALUE",
+      "CATEGORY": "CATEGORY",
+      "CONCEPT_NAME": "CONCEPT_NAME",
+      "VALUE_AS_STRING": "VALUE_AS_STRING",
+      "VALUE_AS_CONCEPT_ID": "VALUE_AS_CONCEPT_ID",
+      "NAME": "NAME",
+      "METADATA_DATETIME": "METADATA_DATETIME",
+      "METADATA_DATE": "METADATA_DATE",
+      "METADATA_CONCEPT_ID": "METADATA_CONCEPT_ID",
+      "DATE": "DATE",
+      "AGE": "AGE",
+      "RPP1000": "RPP1000"
+    }
+  },
+  "settings": {
+    "language": {
+      "label": "Langue"
+    },
+    "title": "Paramètres",
+    "sections": {
+      "account": "Compte",
+      "dataSettings": "Paramètres des données",
+      "charts": "Graphiques",
+      "appearance": "Apparence",
+      "annotations": "Annotations",
+      "developer": "Développeur"
+    },
+    "devWidget": {
+      "title": "Outils de développement",
+      "description": "Afficher le widget des outils de développement"
+    },
+    "annotationsMode": {
+      "title": "Mode d'annotations par défaut",
+      "description": "Ouvrir le panneau des annotations par défaut"
+    },
+    "notesMode": {
+      "title": "Mode de notes par défaut",
+      "description": "Ouvrir le panneau des notes par défaut"
+    },
+    "stickyNavBar": {
+      "title": "Barre de navigation fixe",
+      "description": "Garder la barre de navigation fixée en haut lors du défilement"
+    },
+    "stripedRows": {
+      "title": "Lignes alternées",
+      "description": "Afficher les lignes du tableau en couleurs alternées"
+    },
+    "darkMode": {
+      "dark": "Mode sombre",
+      "light": "Mode clair",
+      "description": "Choisir le mode de couleur"
+    },
+    "persistColumnSelection": {
+      "title": "Mémoriser la sélection des colonnes",
+      "description": "Conserver les choix de colonnes visibles d'une session à l'autre"
+    },
+    "baseline": {
+      "zero": "Axe à partir de zéro",
+      "nonZero": "Axe à partir de la valeur minimale",
+      "description": "Indique si l'axe commence à 0 ou à la valeur la plus basse"
+    },
+    "minMax": {
+      "minMax": "MIN/MAX",
+      "p10p90": "P10/P90",
+      "description": "Utiliser l'étendue Min./Max. ou P10/P90 dans les rapports concernés"
+    },
+    "drilldownView": {
+      "title": "Taille de la vue d'exploration détaillée",
+      "placeholder": "Options de la vue d'exploration détaillée",
+      "fullScreen": "Plein écran"
+    },
+    "exportNotes": "Exporter les notes",
+    "defaultSources": {
+      "title": "Sources de données par défaut",
+      "description": "Épinglez jusqu'à {max} sources chargées par défaut.",
+      "placeholder": "Sélectionner des sources…",
+      "selected": "Sélectionnées : {count}/{max}",
+      "limitReached": "Limite de sources par défaut atteinte"
+    },
+    "account": {
+      "enterName": "Entrez votre nom",
+      "logIn": "Se connecter à WebAPI",
+      "expires": "Expire le : {date}",
+      "logOut": "Se déconnecter"
+    },
+    "colorScheme": {
+      "title": "Palette de couleurs des graphiques",
+      "schemes": {
+        "okabeIto": "Okabe-Ito",
+        "tableauClassic": "Tableau classique",
+        "softEarth": "Tons de terre doux",
+        "highContrast": "Contraste élevé"
+      }
+    }
+  },
+  "reports": {
+    "network": {
+      "annotations": {
+        "annotationTitle": "Titre",
+        "author": "Auteur",
+        "chartName": "Nom du graphique",
+        "createdAt": "Créée le",
+        "releases": "Instantané(s)",
+        "scope": "Portée",
+        "sources": "Source(s)",
+        "title": "Annotations du réseau",
+        "updatedAt": "Mise à jour le"
+      },
+      "common": {
+        "latestRelease": "Dernier instantané",
+        "noData": "Aucune donnée",
+        "noDataLowercase": "aucune donnée",
+        "percentOfPeople": "% des personnes",
+        "percentOfPopulation": "% de la population",
+        "percentOfRecords": "% des enregistrements",
+        "recordProportionPer1000": "Proportion d'enregistrements pour 1 000"
+      },
+      "comparison": {
+        "addDataSource": "Ajoutez au moins une source de données pour afficher les résultats",
+        "allSourcesFailed": "Le chargement a échoué pour toutes les sources sélectionnées pour ce rapport",
+        "conceptReportTitle": "Rapport de concept du réseau",
+        "deltaCombinedHeader": "Δ (Δ %)",
+        "deltaPointsHeader": "Δ (pp)",
+        "deltaPointsValue": "{value} pp",
+        "errorSummaryItem": "{message} : {sources}",
+        "failedToLoad": "Échec du chargement",
+        "loadingData": "Chargement des données de comparaison…",
+        "metric": "Indicateur",
+        "none": "Aucun",
+        "notAvailableForReport": "Non disponible pour ce rapport",
+        "numberOfPeople": "# de personnes",
+        "percentOfPeopleObserved": "% de personnes observées",
+        "reference": "Référence",
+        "referenceTag": "(référence)",
+        "selectDomain": "Sélectionner un domaine",
+        "selectReport": "Sélectionner un rapport",
+        "selectSources": "Sélectionner des sources",
+        "sources": "Sources",
+        "summary": "Résumé",
+        "title": "Outil de comparaison du réseau",
+        "yearOfBirth": "Année de naissance"
+      },
+      "cost": {
+        "title": "Indice des coûts du réseau",
+        "totalCharge": "Montant facturé total",
+        "totalCost": "Coût total",
+        "totalPaid": "Total payé"
+      },
+      "dataQuality": {
+        "issuesByCategory": "Problèmes de qualité des données du réseau par catégorie",
+        "issuesByCdmTable": "Problèmes de qualité des données du réseau par table CDM",
+        "numberOfIssues": "Nombre de problèmes",
+        "numberOfIssuesValue": "Nombre de problèmes : {value}"
+      },
+      "dataStrand": {
+        "help": "Les volets de données sont des visualisations simples qui décrivent la composition d'une source de données selon les différentes tables de domaine du CDM. Chaque volet indique le pourcentage de la source de données constitué de données provenant d'une table de domaine donnée. À l'échelle du réseau, les volets peuvent être comparés visuellement.",
+        "title": "Volets de données"
+      },
+      "diversity": {
+        "title": "Rapport sur la diversité"
+      },
+      "drilldown": {
+        "ageAtDiagnosis": "Âge au diagnostic",
+        "ageAtFirstDiagnosis": "Âge au premier diagnostic",
+        "ageAtFirstExposure": "Âge à la première exposition",
+        "ageAtFirstOccurrence": "Âge à la première occurrence",
+        "conditionType": "Type de condition",
+        "conditionsByType": "Conditions par type",
+        "countValue": "Valeur du nombre",
+        "daysSupply": "Nombre de jours d'approvisionnement",
+        "drugType": "Type de médicament",
+        "drugsByType": "Médicaments par type",
+        "filterUnits": "Filtrer les unités",
+        "learnConditionTypes": "En savoir plus sur les types de condition.",
+        "learnDrugTypes": "En savoir plus sur les types de médicament.",
+        "learnInterpretPlot": "Apprendre à interpréter ce graphique.",
+        "learnInterpretPlotNoPeriod": "Apprendre à interpréter ce graphique",
+        "learnMeasurementTypes": "En savoir plus sur les types de mesure.",
+        "lengthOfEra": "Durée de la période",
+        "measurementType": "Type de mesure",
+        "measurementValueDistributions": "Distribution des valeurs de mesure par base de données et par unité",
+        "measurementsByType": "Mesures par type",
+        "noDataSelectConcept": "Aucune donnée disponible. Veuillez sélectionner un concept.",
+        "numberOfDays": "Nombre de jours",
+        "quantity": "Quantité",
+        "recordCountProportionByMonth": "Proportion d'enregistrements par mois",
+        "recordsByUnit": "Enregistrements par unité",
+        "reportNameUnknown": "Nom du rapport inconnu",
+        "rpp1000Help": "Proportion de personnes ayant au moins un enregistrement, pour 1 000 personnes.",
+        "unit": "Unité",
+        "unitConceptId": "ID du concept d'unité",
+        "unitType": "Type d'unité",
+        "unknown": "Inconnu",
+        "visitDuration": "Durée de la visite",
+        "visitDurationByType": "Durée des visites par type"
+      },
+      "feasibility": {
+        "desiredDomains": {
+          "conditionOccurrence": "Occurrence de condition",
+          "deviceExposure": "Exposition à un instrument médical",
+          "drugExposure": "Exposition médicamenteuse",
+          "info": "Cette section montre la disponibilité des données pour les domaines choisis.",
+          "procedureOccurrence": "Occurrence d'intervention",
+          "title": "Domaines souhaités"
+        },
+        "domainRequirements": {
+          "info": "Cette section utilise des données précalculées pour afficher le % de valeurs qui se chevauchent",
+          "title": "Exigences relatives aux domaines"
+        },
+        "domains": {
+          "conditionOccurrence": "Occurrence de condition",
+          "death": "Décès",
+          "deviceExposure": "Exposition à un instrument médical",
+          "drugExposure": "Exposition médicamenteuse",
+          "measurement": "Mesure",
+          "observation": "Observation",
+          "procedureOccurrence": "Occurrence d'intervention"
+        },
+        "filterDataSources": "Filtrer les sources de données",
+        "finalEstimation": {
+          "estimatedPopulation": "Population estimée",
+          "info": "Cette section tire ses données des sections ci-dessus. Le contenu du tableau dépend des sections utilisées dans les calculs.",
+          "percentConcepts": "% concepts",
+          "percentCumulativeObservation": "% observation cumulée",
+          "percentObserved": "% observé",
+          "percentPopulationByAge": "% population par âge",
+          "percentRequiredDomains": "% domaines requis",
+          "percentVisitTypes": "% types de visite",
+          "present": "Présent",
+          "sourcePopulation": "Population de la source",
+          "title": "Vue d'ensemble de la faisabilité par source de données"
+        },
+        "percent": "%",
+        "personCount": "Nombre de personnes",
+        "range": {
+          "ageRange": "Tranche d'âge",
+          "averageObservedPercentPopulation": "% moyen de la population observée par mois",
+          "averageObservedPopulation": "Population observée moyenne par mois",
+          "cumulativeObservationPercent": "% d'observation cumulée",
+          "info": "La colonne de durée continue affiche le % le plus bas parmi toutes les valeurs trouvées dans l'intervalle.",
+          "minimumContinuousObservation": "Observation continue minimale",
+          "observationYearRange": "Intervalle d'années d'observation",
+          "percentInAgeRange": "% dans la tranche d'âge",
+          "populationInAgeRange": "Population dans la tranche d'âge",
+          "title": "Exigences relatives aux intervalles",
+          "yearsObserved": "Années observées"
+        },
+        "requiredConcepts": {
+          "addConcepts": "Ajouter des concepts",
+          "availableConcepts": "Concepts disponibles",
+          "info": "La section Vue d'ensemble utilise, dans les estimations, le plus petit nombre de personnes parmi tous les concepts ajoutés.",
+          "issues": "Problèmes",
+          "maxPopulation": "Population max.",
+          "minPopulation": "Population min.",
+          "nonStationary": "Non stationnaire",
+          "percentWithValues": "% avec valeurs",
+          "stationary": "Stationnaire",
+          "timeSeries": "Série chronologique",
+          "timeSeriesIssues": "Problèmes de série chronologique",
+          "title": "Exigences relatives aux concepts"
+        },
+        "selectDomains": "Sélectionner des domaines",
+        "visitTypes": {
+          "filterVisitTypes": "Filtrer les types de visite",
+          "info": "Le tableau de gauche liste tous les types de visite trouvés dans les sources de données disponibles. Le tableau de droite liste toutes les sources de données correspondantes en affichant le % le plus bas parmi tous les types de visite choisis.",
+          "title": "Exigences relatives aux types de visite"
+        }
+      },
+      "overview": {
+        "averageUpdateFrequency": "Fréquence moyenne de mise à jour (jours)",
+        "dataQualityIssues": "Problèmes de qualité des données",
+        "dataSourceReleases": "Instantanés des sources de données",
+        "endObserved": "Fin de l'observation",
+        "people": "Personnes",
+        "personCount": "Nombre de personnes",
+        "startObserved": "Début de l'observation",
+        "title": "Vue d'ensemble du réseau de données",
+        "vocabularyVersion": "Version du vocabulaire"
+      },
+      "population": {
+        "ageAtFirstObservation": "Âge à la première observation",
+        "cumulativeObservation": "Observation cumulée",
+        "title": "Vue d'ensemble de la population du réseau",
+        "yearsOfObservation": "Années d'observation"
+      },
+      "tooltip": {
+        "ageValue": "Âge : {value}",
+        "categoryValue": "Catégorie : {value}",
+        "conditionTypeValue": "Type de condition : {value}",
+        "dataSourceValue": "Source de données : {value}",
+        "dateValue": "Date : {value}",
+        "domainValue": "Domaine : {value}",
+        "drugTypeValue": "Type de médicament : {value}",
+        "ethnicityValue": "Origine ethnique : {value}",
+        "maxValue": "Max. : {value}",
+        "medianValue": "Médiane : {value}",
+        "minValue": "Min. : {value}",
+        "numberOfRecordsValue": "Nombre d'enregistrements : {value}",
+        "p10Value": "P10 : {value}",
+        "p25Value": "P25 : {value}",
+        "p75Value": "P75 : {value}",
+        "p90Value": "P90 : {value}",
+        "percentOfRecordsValue": "% des enregistrements : {value} %",
+        "percentValue": "Pourcentage : {value} %",
+        "rpp1000Value": "RPP1000 : {value}",
+        "sourceValue": "Source : {value}",
+        "tableValue": "Table : {value}",
+        "unitTypeValue": "Type d'unité : {value}",
+        "yearValue": "Année : {value}"
+      },
+      "unmapped": {
+        "cdmField": "Champ du CDM",
+        "cdmTable": "Table du CDM",
+        "numberOfDataSources": "# de sources de données",
+        "numberOfRecords": "# d'enregistrements",
+        "pivotTable": "Tableau croisé dynamique",
+        "selectCdmField": "Sélectionner un champ du CDM",
+        "selectCdmTable": "Sélectionner une table du CDM",
+        "sourceValue": "Valeur source",
+        "title": "Codes sources non mappés du réseau"
+      }
+    },
+    "source": {
+      "dataQualityDelta": {
+        "title": "Delta de la qualité des données",
+        "new": "Nouvelles",
+        "existing": "Existantes",
+        "resolved": "Résolues",
+        "stable": "Stables",
+        "seriesNew": "NOUVELLES",
+        "seriesExisting": "EXISTANTES",
+        "seriesResolved": "RÉSOLUES",
+        "seriesStable": "STABLES",
+        "releaseName": "Nom de l'instantané"
+      },
+      "historicalByCategory": {
+        "title": "Historique de la qualité des données par catégorie",
+        "checkCategory": "Catégorie de vérification"
+      },
+      "shared": {
+        "cdmReleaseDate": "Date de l'instantané du CDM",
+        "checksFailed": "Vérifications échouées",
+        "dqdExecutionDate": "Date d'exécution du DQD",
+        "noData": "Aucune donnée",
+        "tooltipReleaseDate": "Date de l'instantané : {value}"
+      },
+      "historicalByDomain": {
+        "title": "Historique de la qualité des données par domaine",
+        "checkDomain": "Domaine de vérification"
+      },
+      "historicalDataQuality": {
+        "title": "Historique de la qualité des données",
+        "vocabulary": "Vocabulaire",
+        "dqExecutionDate": "Date d'exécution de la QD",
+        "passed": "# réussies",
+        "failed": "# échouées",
+        "total": "# total"
+      },
+      "domainContinuity": {
+        "tooltipRelease": "Instantané : {value}",
+        "tooltipRecords": "# d'enregistrements : {value}",
+        "title": "Continuité des domaines",
+        "help": "La continuité des domaines montre le nombre d'enregistrements dans chaque table de domaine pour plusieurs instantanés des données d'un fournisseur ou d'une source de données précis. Il ne s'agit PAS du nombre d'enregistrements survenus à des moments précis dans un CDM, mais du nombre d'enregistrements dans un instantané d'une source de données, représenté dans le temps. Cette visualisation permet de voir comment les données évoluent d'une mise à jour à l'autre pour une même source de données."
+      },
+      "sourceConcept": {
+        "tooltipDate": "Date : {value}",
+        "tooltipRpp1000": "RPP1000 : {value}",
+        "recordProportionPer1000Axis": "Proportion d'enregistrements pour 1 000",
+        "recordProportionByMonth": "Proportion d'enregistrements par mois",
+        "month": "Mois",
+        "recordProportionPer1000": "Proportion d'enregistrements pour 1 000",
+        "title": "Comparaison des instantanés de la source de données pour {name}"
+      },
+      "dataQualityIssues": {
+        "tooltipIssues": "Problèmes : {value}",
+        "issuesAxis": "# de problèmes",
+        "title": "Historique des problèmes de qualité des données",
+        "issues": "Problèmes"
+      },
+      "populationHistory": {
+        "tooltipPopulation": "Population : {value}",
+        "peopleAxis": "# de personnes",
+        "title": "Historique de la population"
+      },
+      "releaseListing": {
+        "title": "Liste des instantanés",
+        "countPerson": "Nombre de personnes",
+        "dataQualityIssues": "Problèmes de qualité des données",
+        "averageDaysBetweenReleases": "Nombre moyen de jours entre les instantanés"
+      },
+      "dataStrands": {
+        "tooltipDataSource": "Source de données : {value}",
+        "tooltipDomain": "Domaine : {value}",
+        "tooltipPercent": "Pourcentage : {value} %",
+        "tooltipRecords": "Nombre d'enregistrements : {value}",
+        "percentOfRecords": "% des enregistrements",
+        "title": "Volets de données",
+        "help": "Les volets de données sont des visualisations simples qui décrivent la composition d'une source de données selon les différentes tables de domaine du CDM. Chaque volet indique le pourcentage de la source de données constitué de données provenant d'une table de domaine donnée. À l'échelle du réseau, les volets peuvent être comparés visuellement."
+      }
+    },
+    "release": {
+      "dataQuality": {
+        "tabs": {
+          "overview": "Vue d'ensemble",
+          "metadata": "Métadonnées",
+          "results": "Résultats"
+        },
+        "metadata": {
+          "cdmSourceName": "Nom de la source CDM",
+          "licensee": "Titulaire de licence",
+          "sourceReleased": "Publication de la source",
+          "cdmVersion": "Version du CDM",
+          "dqdVersion": "Version du DQD",
+          "vocabularyVersion": "Version du vocabulaire",
+          "sourceDocumentation": "Documentation de la source",
+          "etlReference": "Référence ETL"
+        },
+        "overview": {
+          "verification": "Vérification",
+          "validation": "Validation",
+          "pass": "Réussies",
+          "fail": "Échouées",
+          "percentPass": "% réussies",
+          "plausibility": "Plausibilité",
+          "conformance": "Conformité",
+          "completeness": "Complétude",
+          "notApplicableSummary": "{notApplicable} des {passed} vérifications réussies sont non applicables, en raison de tables ou de champs vides",
+          "errorSummary": "{errors} des {failed} vérifications échouées sont des erreurs SQL",
+          "correctedPassPercent": "Pourcentage de réussite corrigé pour les non applicables et les erreurs : {percent} ({ratio})"
+        },
+        "results": {
+          "noMatchingRows": "Aucune ligne correspondante",
+          "status": "Statut",
+          "field": "Champ",
+          "check": "Vérification",
+          "subcategory": "Sous-catégorie",
+          "context": "Contexte",
+          "checkLevel": "Niveau de vérification",
+          "error": "Erreur",
+          "notApplicable": "Non applicable",
+          "percentRecordsFailed": "% d'enregistrements en échec",
+          "recordsFailed": "# d'enregistrements en échec",
+          "totalRecords": "# total d'enregistrements",
+          "executionDuration": "Durée d'exécution",
+          "delta": "Delta",
+          "level": "Niveau",
+          "none": "Aucun",
+          "checkName": "Nom de la vérification",
+          "threshold": "Seuil",
+          "conceptId": "ID du concept",
+          "unitConceptId": "ID du concept d'unité",
+          "rowsViolated": "# de lignes en violation",
+          "rowsTotal": "# total de lignes",
+          "percentRowsViolated": "% de lignes en violation",
+          "executionTime": "Temps d'exécution",
+          "errors": "Erreurs",
+          "sqlQuery": "Requête SQL",
+          "descriptionWithThreshold": "{description} (seuil {value} %)",
+          "descriptionThresholdSentence": "{description} (seuil = {value} %)."
+        }
+      },
+      "shared": {
+        "pivotTable": "Tableau croisé dynamique",
+        "compareAcrossNetwork": "Comparer dans le réseau",
+        "noData": "Aucune donnée",
+        "numberOfPeople": "# de personnes"
+      },
+      "cohorts": {
+        "cohortReport": "Rapport de cohorte",
+        "cohortsTable": "Tableau des cohortes",
+        "cohortName": "Nom de la cohorte",
+        "people": "# de personnes",
+        "reportNameUnknown": "Nom du rapport inconnu",
+        "characterization": {
+          "title": "Rapport de caractérisation de cohorte",
+          "searchCovariates": "Rechercher des covariables",
+          "covariateName": "Nom de la covariable",
+          "analysisName": "Nom de l'analyse",
+          "temporalChoices": "Choix temporels",
+          "domainName": "Nom du domaine"
+        },
+        "searchConcepts": "Rechercher des concepts",
+        "filterValues": "Filtrer les valeurs",
+        "sd": "É.-T.",
+        "indexEvent": {
+          "title": "Répartition des événements index",
+          "domainField": "Champ du domaine",
+          "vocabularyId": "ID du vocabulaire",
+          "persons": "Personnes"
+        },
+        "timeDistribution": {
+          "title": "Distribution temporelle",
+          "timeMeasure": "Mesure du temps",
+          "average": "Moyenne",
+          "tooltip": {
+            "min": "Min. : {value}",
+            "p10": "P10 : {value}",
+            "p25": "P25 : {value}",
+            "median": "Médiane : {value}",
+            "p75": "P75 : {value}",
+            "p90": "P90 : {value}",
+            "max": "Max. : {value}"
+          },
+          "timeInDays": "Temps en jours"
+        }
+      },
+      "cost": {
+        "title": "Tableau des coûts",
+        "totalCost": "Coût total",
+        "totalPaid": "Total payé",
+        "totalCharge": "Montant facturé total",
+        "amount": "{value} $",
+        "timeSeriesTitle": "Série chronologique des coûts",
+        "domainsTitle": "Domaines de coûts",
+        "populationByYearOfBirth": "Population par année de naissance",
+        "tooltipDate": "Date : {value}",
+        "tooltipDomain": "Domaine : {value}",
+        "tooltipPercent": "Pourcentage : {value} %",
+        "tooltipCost": "Coût : {value}",
+        "percentOfCost": "% du coût"
+      },
+      "performance": {
+        "achillesTitle": "Performance d'Achilles",
+        "analysisId": "ID de l'analyse",
+        "analysisName": "Nom de l'analyse",
+        "durationSeconds": "Durée (secondes)",
+        "achillesHelp": "Proportion de personnes ayant au moins un enregistrement, pour 1 000 personnes.",
+        "achillesDescription": "Ce rapport indique la durée d'exécution, en secondes, de chaque analyse lancée lors de la caractérisation Achilles.",
+        "cohortDiagnosticsTitle": "Performance de Cohort Diagnostics",
+        "taskName": "Nom de la tâche",
+        "id": "ID",
+        "parent": "Parent"
+      },
+      "metadata": {
+        "title": "Métadonnées",
+        "help": "Les métadonnées proviennent de la table METADATA.",
+        "sourceDetailsTitle": "Détails de la source CDM",
+        "sourceDetailsHelp": "Les détails de la source CDM proviennent de la table CDM_SOURCE."
+      },
+      "unmapped": {
+        "title": "Codes sources non mappés",
+        "cdmField": "Champ du CDM",
+        "selectCdmField": "Sélectionner un champ du CDM",
+        "cdmTable": "Table du CDM",
+        "selectCdmTable": "Sélectionner une table du CDM",
+        "sourceValue": "Valeur source",
+        "records": "# d'enregistrements",
+        "help": "Ce rapport repère les colonnes des tables du CDM dont les valeurs sont mappées à 0 (concept inconnu). Il fournit la liste de toutes les valeurs sources non mappées, à examiner en vue d'une éventuelle inclusion ou correction."
+      },
+      "temporal": {
+        "title": "Caractérisation temporelle",
+        "conceptId": "ID du concept",
+        "isStationary": "Stationnaire",
+        "seasonalityScore": "Score de saisonnalité"
+      },
+      "location": {
+        "title": "Rapport des emplacements",
+        "locationId": "ID de l'emplacement",
+        "locationName": "Nom de l'emplacement",
+        "percentPersons": "% de personnes"
+      },
+      "domainDensity": {
+        "title": "Densité des domaines",
+        "recordsPerPersonTitle": "Enregistrements du domaine par personne"
+      },
+      "domainTable": {
+        "title": "Tableau du domaine",
+        "conceptReport": "Rapport de concept",
+        "domainMetadata": "Métadonnées du domaine",
+        "compareAcrossNetwork": "Comparer dans le réseau",
+        "dataQualityIssues": "Des problèmes de qualité des données ont été relevés pour ce domaine",
+        "conceptIdColumn": "ID du concept",
+        "numPeople": "# de personnes",
+        "deltaNumPerson": "Delta # de personnes",
+        "pctPeople": "% de personnes",
+        "deltaPctPeople": "Delta % de personnes",
+        "recordsPerPerson": "Enregistrements par personne",
+        "deltaRecordsPerPerson": "Delta enregistrements par personne",
+        "avgDuration": "Durée moyenne",
+        "pctWithValues": "% avec valeurs",
+        "medianEraLengthDays": "Durée médiane de la période (jours)",
+        "p25EraLengthDays": "25e centile de la durée de la période (jours)",
+        "p75EraLengthDays": "75e centile de la durée de la période (jours)",
+        "noData": "Aucune donnée",
+        "noDataCapitalized": "Aucune donnée",
+        "noDataLowercase": "aucune donnée",
+        "summaryHelp": "Un résumé des concepts du domaine, incluant le pourcentage de personnes ayant au moins une occurrence du concept, le nombre total de personnes ayant au moins une occurrence du concept et le nombre moyen d'enregistrements par personne.",
+        "fontWeightHelp": "Ce tableau utilise une technique de visualisation à traitement préattentif pour mettre en évidence les valeurs des déciles supérieurs en les affichant avec des graisses de police décroissantes. Les valeurs plus foncées se situent dans les 3 déciles supérieurs de toutes les valeurs de la colonne.",
+        "stratificationByVisit": "Stratification des données du domaine par visite",
+        "numRecords": "# d'enregistrements",
+        "stratificationByVisitHelp": "Toute donnée du domaine classée sous une visite « No matching concept » signifie qu'aucune visite n'était associée à l'enregistrement du domaine.",
+        "stratificationByDrugType": "Stratification du domaine Médicament par type de médicament",
+        "networkReport": "Rapport du réseau",
+        "reportNameUnknown": "Nom du rapport inconnu",
+        "measurementValueDistributions": "Distributions des valeurs de mesure par unité",
+        "filterUnits": "Filtrer les unités",
+        "noConceptsFound": "Aucun concept trouvé",
+        "unitType": "Type d'unité",
+        "unitConceptId": "ID du concept d'unité",
+        "countValue": "Nombre",
+        "checkMeasurementAcrossNetwork": "Vérifier les distributions des valeurs de mesure dans le réseau",
+        "learnToInterpretPlot": "Apprendre à interpréter ce graphique.",
+        "learnToInterpretPlotNoPeriod": "Apprendre à interpréter ce graphique",
+        "measurementDistribution": "Distribution des mesures",
+        "ageAtFirstDiagnosis": "Âge au premier diagnostic",
+        "ageAtFirstExposure": "Âge à la première exposition",
+        "ageAtFirstOccurrence": "Âge à la première occurrence",
+        "observationByAgeAndSex": "Observation par âge et sexe",
+        "lengthOfEra": "Durée de la période",
+        "daysSupply": "Nombre de jours d'approvisionnement",
+        "numberOfDays": "Nombre de jours",
+        "conditionsByType": "Conditions par type",
+        "conditionType": "Type de condition",
+        "learnConditionTypes": "En savoir plus sur les types de condition.",
+        "drugsByType": "Médicaments par type",
+        "drugType": "Type de médicament",
+        "learnDrugTypes": "En savoir plus sur les types de médicament.",
+        "recordsByUnit": "Enregistrements par unité",
+        "measurementsByType": "Mesures par type",
+        "measurementType": "Type de mesure",
+        "learnMeasurementTypes": "En savoir plus sur les types de mesure.",
+        "pctOfCost": "% du coût",
+        "pctOfRecords": "% des enregistrements",
+        "domainValue": "Domaine : {value}",
+        "percentValue": "Pourcentage : {value} %",
+        "costValue": "Coût : {value}",
+        "recordCountProportionByMonth": "Proportion d'enregistrements par mois",
+        "rpp1000Help": "Proportion de personnes ayant au moins un enregistrement, pour 1 000 personnes.",
+        "nonStationary": "Cette série chronologique a été jugée non stationnaire par la caractérisation temporelle.",
+        "reviewAcrossReleases": "Examiner cette série chronologique dans les instantanés de la source de données.",
+        "dateValue": "Date : {value}",
+        "rpp1000Value": "RPP1000 : {value}",
+        "recordProportionPer1000": "Proportion d'enregistrements pour 1 000",
+        "quantity": "Quantité",
+        "visitDurationByType": "Durée des visites par type",
+        "recordCountProportionByAgeSexYear": "Proportion d'enregistrements par âge, sexe et année",
+        "ageDecile": "Décile d'âge",
+        "seriesValuePer1000": "{series} : {value} pour 1 000",
+        "yearValue": "Année : {value}",
+        "ageDecileValue": "Décile d'âge : {value}",
+        "boxplot": {
+          "min": "Min. : {value}",
+          "p10": "P10 : {value}",
+          "p25": "P25 : {value}",
+          "median": "Médiane : {value}",
+          "p75": "P75 : {value}",
+          "p90": "P90 : {value}",
+          "max": "Max. : {value}"
+        }
+      },
+      "death": {
+        "title": "Rapport des décès",
+        "ageAtDeath": "Âge au décès",
+        "ageAtDeathSeries": "Âge au décès",
+        "deathByType": "Décès par type",
+        "conditionType": "Type de condition",
+        "recordCountProportionByMonth": "Proportion d'enregistrements par mois",
+        "recordCountProportionByAgeSexYear": "Proportion d'enregistrements par âge, sexe et année",
+        "recordProportionPer1000Column": "Proportion d'enregistrements pour 1 000",
+        "recordProportionPer1000": "Proportion d'enregistrements pour 1 000",
+        "rpp1000Help": "Proportion de personnes ayant au moins un enregistrement, pour 1 000 personnes.",
+        "ageDecile": "Décile d'âge",
+        "month": "Mois",
+        "pctOfCost": "% du coût",
+        "domainValue": "Domaine : {value}",
+        "percentValue": "Pourcentage : {value} %",
+        "costValue": "Coût : {value}",
+        "dateValue": "Date : {value}",
+        "rpp1000Value": "RPP1000 : {value}",
+        "seriesValuePer1000": "{series} : {value} pour 1 000",
+        "yearValue": "Année : {value}",
+        "ageDecileValue": "Décile d'âge : {value}",
+        "boxplot": {
+          "min": "Min. : {value}",
+          "p10": "P10 : {value}",
+          "p25": "P25 : {value}",
+          "median": "Médiane : {value}",
+          "p75": "P75 : {value}",
+          "p90": "P90 : {value}",
+          "max": "Max. : {value}"
+        }
+      },
+      "observationPeriod": {
+        "title": "Rapport des périodes d'observation",
+        "cumulativeObservation": "Observation cumulée",
+        "observationPeriodsPerPerson": "Périodes d'observation par personne",
+        "numberOfObservationPeriods": "Nombre de périodes d'observation",
+        "observationOverTime": "Observation dans le temps",
+        "yearsOfObservationByAge": "Années d'observation par âge",
+        "yearsOfObservationBySex": "Années d'observation par sexe",
+        "ageAtFirstObservation": "Âge à la première observation",
+        "ageAtFirstObservationBySex": "Âge à la première observation par sexe",
+        "numPersons": "# de personnes",
+        "numOfPeople": "# de personnes",
+        "pctOfPeople": "% des personnes",
+        "pctOfPopulation": "% de la population",
+        "noData": "Aucune donnée",
+        "noDataLowercase": "aucune donnée",
+        "yearsOfObservation": "Années d'observation",
+        "observationByAge": "Observation par âge",
+        "observationByAgeAndSex": "Observation par âge et sexe",
+        "yearsObservationBySexSeries": "Années d'observation par sexe",
+        "dateValue": "Date : {value}",
+        "numOfPeopleValue": "# de personnes : {value}",
+        "pctOfPeopleValue": "% de personnes : {value} %",
+        "boxplot": {
+          "min": "Min. : {value}",
+          "p10": "P10 : {value}",
+          "p25": "P25 : {value}",
+          "median": "Médiane : {value}",
+          "p75": "P75 : {value}",
+          "p90": "P90 : {value}",
+          "max": "Max. : {value}"
+        }
+      },
+      "person": {
+        "title": "Rapport des personnes",
+        "populationByAgeSex": "Population par âge et sexe",
+        "populationByEthnicity": "Population par origine ethnique",
+        "populationByRace": "Population par race",
+        "populationByYearOfBirth": "Population par année de naissance",
+        "yearOfBirth": "Année de naissance",
+        "numOfPeople": "# de personnes",
+        "noData": "Aucune donnée",
+        "ageAtFirstObservation": "Âge à la première observation",
+        "male": "Masculin",
+        "female": "Féminin",
+        "pctOfPeople": "% des personnes",
+        "numPeopleValue": "# de personnes : {value}",
+        "pctPeopleValue": "% de personnes : {value} %"
+      }
+    }
+  },
+  "errors": {
+    "reportsMissingFiles": {
+      "index": "Le fichier d'index est manquant. Veuillez exécuter AresIndexer, puis réessayer"
+    },
+    "technicalError": {
+      "codeError": "Une erreur s'est produite. Veuillez signaler le problème sur GitHub en décrivant les étapes pour le reproduire",
+      "networkError": "Le serveur semble indisponible pour le moment. Veuillez vérifier votre connexion Internet et que le serveur est en marche, puis recharger la page"
+    },
+    "webApi": {
+      "notFound": "Ressource introuvable",
+      "internalServerError": "Erreur interne du serveur",
+      "forbidden": "Vous n'avez pas l'autorisation d'effectuer cette action"
+    },
+    "somethingWentWrong": "Une erreur s'est produite",
+    "seeErrorDetails": "Voir les détails de l'erreur",
+    "seeTechnicalDetails": "Voir les détails techniques",
+    "submitIssueOn": "Signaler le problème sur",
+    "details": {
+      "path": "Chemin : ",
+      "errorCode": "Code d'erreur : ",
+      "message": "Message : "
+    },
+    "duckdbFileUnavailable": "Le fichier est indisponible ou le serveur ne répond pas. Veuillez vérifier votre connexion Internet et votre dossier de données, puis réessayer",
+    "auth": {
+      "couldNotAuthenticate": "Échec de l'authentification",
+      "noAdditionalData": "Aucune donnée supplémentaire",
+      "sessionExpired": "La session a expiré. Veuillez vous reconnecter",
+      "loggedOut": "Vous avez été déconnecté"
+    }
+  },
+  "explorer": {
+    "errors": {
+      "filesNotFound": "Fichiers demandés introuvables",
+      "costNotAvailable": "Les informations de coût ne sont pas disponibles pour cette source de données",
+      "costNotAvailableDrilldown": "Les informations de coût ne sont pas disponibles pour cette source de données.",
+      "locationNotAvailable": "Les données d'emplacement ne sont pas disponibles. Veuillez exécuter la dernière version d'Achilles, puis réessayer",
+      "networkPerformanceNotFound": "Le fichier de performance du réseau est introuvable. Veuillez vérifier qu'il se trouve dans le répertoire de données, puis réessayer",
+      "recordsByDomainNotFound": "Fichier records-by-domain.csv introuvable",
+      "temporalCharacterizationNotFound": "Le fichier de caractérisation temporelle est introuvable. Veuillez vérifier qu'il se trouve dans le dossier de l'instantané courant, puis réessayer",
+      "networkCostIndexNotAvailable": "L'index des coûts du réseau n'est pas disponible. Veuillez exécuter AresIndexer, puis réessayer",
+      "noFilesFound": "Aucun fichier trouvé dans l'ensemble des sources de données",
+      "conceptFileMissing": "Le fichier de données de ce concept semble manquant."
+    },
+    "reports": {
+      "dataQuality": "Qualité des données",
+      "person": "Personne",
+      "domainTable": "Tableau du domaine",
+      "domains": "Domaines",
+      "conditions": "Conditions",
+      "conditionEras": "Périodes de condition",
+      "drugs": "Médicaments",
+      "drugEras": "Périodes d'exposition médicamenteuse",
+      "visitOccurrence": "Occurrence de visite",
+      "visitDetail": "Détail de visite",
+      "measurements": "Mesures",
+      "observations": "Observations",
+      "procedures": "Interventions",
+      "deviceExposures": "Expositions à un instrument médical",
+      "cohortTable": "Table de cohortes",
+      "cohorts": "Cohortes",
+      "dataDensity": "Densité des données",
+      "observationPeriod": "Période d'observation",
+      "costTable": "Tableau des coûts",
+      "location": "Emplacement",
+      "networkComparisonTool": "Outil de comparaison du réseau",
+      "networkAnnotationsReport": "Rapport des annotations du réseau",
+      "dataSourceFeasibility": "Faisabilité des sources de données",
+      "webApi": "Web API",
+      "networkPerformance": "Performance du réseau",
+      "dataQualityHistory": "Historique de la qualité des données",
+      "dataSourceOverview": "Vue d'ensemble de la source de données",
+      "domainContinuity": "Continuité des domaines",
+      "death": "Décès",
+      "unmappedSourceCodes": "Codes sources non mappés",
+      "metadata": "Métadonnées",
+      "temporalCharacterization": "Caractérisation temporelle",
+      "performance": "Performance",
+      "overview": "Vue d'ensemble",
+      "qualityAssessment": "Évaluation de la qualité",
+      "networkCostReport": "Rapport des coûts du réseau",
+      "populationOverview": "Vue d'ensemble de la population",
+      "networkDiversityReport": "Rapport de diversité du réseau",
+      "dataStrandReport": "Rapport des volets de données"
+    },
+    "comparison": {
+      "numPersons": "# de personnes",
+      "pctMale": "% de sexe masculin",
+      "pctFemale": "% de sexe féminin",
+      "populationByRace": "Population par race",
+      "populationByEthnicity": "Population par origine ethnique",
+      "conditionOccurrence": "Occurrence de condition",
+      "conditionEra": "Période de condition",
+      "drugExposure": "Exposition médicamenteuse",
+      "drugEras": "Périodes d'exposition médicamenteuse",
+      "visitOccurrence": "Occurrence de visite",
+      "visitDetail": "Détail de visite",
+      "measurements": "Mesures",
+      "observations": "Observations",
+      "procedureOccurrence": "Occurrence d'intervention",
+      "deviceExposure": "Exposition à un instrument médical",
+      "domainTable": "Tableau du domaine",
+      "pctPersons": "% de personnes",
+      "cohortTable": "Table de cohortes",
+      "cohortName": "Nom de la cohorte",
+      "observationPeriodsPerPerson": "Périodes d'observation par personne",
+      "numObservationPeriods": "# de périodes d'observation",
+      "numPeople": "# de personnes",
+      "pctOfPeople": "% des personnes",
+      "drug": "Médicament",
+      "visits": "Visites",
+      "procedures": "Interventions",
+      "costTable": "Tableau des coûts",
+      "totalCost": "Coût total",
+      "deathByType": "Décès par type",
+      "type": "Type",
+      "numRecords": "# d'enregistrements",
+      "temporalCharacterization": "Caractérisation temporelle",
+      "seasonalityScore": "Score de saisonnalité",
+      "isStationary": "Stationnaire",
+      "performance": "Performance",
+      "analysisName": "Nom de l'analyse",
+      "durationSeconds": "Durée (secondes)",
+      "populationByYearOfBirth": "Population par année de naissance",
+      "populationByAgeAndSex": "Population par âge et sexe",
+      "cumulativeObservation": "Observation cumulée",
+      "observedByMonth": "Observation par mois",
+      "ageAtFirstObservationBySex": "Âge à la première observation par sexe",
+      "yearsOfObservationByAge": "Années d'observation par âge",
+      "yearsOfObservationBySex": "Années d'observation selon le sexe",
+      "recordCountProportionByMonth": "Proportion d'enregistrements par mois",
+      "ageAtDeath": "Âge au décès"
+    },
+    "folders": {
+      "dataNetwork": "Réseau de données",
+      "dataSourceRelease": "Instantané de la source de données"
+    },
+    "reportCategory": "Catégorie de rapport",
+    "seasonalityComment": "Score de saisonnalité de {score}."
+  },
+  "app": {
+    "aresLogo": "Logo d'Ares"
+  },
+  "home": {
+    "tagline": "Données de santé observationnelles : exploration, caractérisation, évaluation de la qualité.",
+    "dataSourcesDescription": "Parcourir les sources de données et les rapports OMOP",
+    "characterization": "Caractérisation",
+    "characterizationDescription": "Rapports de caractérisation et de cohortes"
+  },
+  "info": {
+    "webApi": {
+      "details": "Détails de WebAPI",
+      "unavailable": "Le serveur WebAPI est indisponible pour le moment",
+      "sources": "Sources",
+      "sourceDialect": "Dialecte de la source",
+      "sourceName": "Nom de la source",
+      "sourceId": "ID source",
+      "noData": "Aucune donnée disponible",
+      "version": "Version de WebAPI",
+      "timestamp": "Horodatage",
+      "branch": "Branche",
+      "commitId": "ID du commit"
+    }
+  },
+  "widgets": {
+    "selectionEdit": {
+      "editSelection": "Modifier la sélection",
+      "selection": "Sélection",
+      "title": "Titre",
+      "enterTitle": "Saisir un titre",
+      "titleRequired": "Le titre est obligatoire",
+      "describeSelection": "Décrire cette sélection…",
+      "scope": "Portée",
+      "type": "Type",
+      "addNote": "Ajouter une note",
+      "noNotesYet": "Aucune note pour l'instant. Ajoutez-en une pour annoter cette sélection.",
+      "save": "Enregistrer",
+      "scopes": {
+        "selectedReleases": "Instantanés sélectionnés",
+        "selectedSources": "Sources sélectionnées",
+        "conceptWide": "Tout le concept"
+      }
+    },
+    "notes": {
+      "untitled": "Sans titre",
+      "noNotes": "Aucune note pour cette sélection.",
+      "delete": "Supprimer",
+      "deleteConfirm": "Voulez-vous vraiment supprimer cette note ?"
+    },
+    "chartHeader": {
+      "toggleTable": "Afficher ou masquer le tableau",
+      "toggleNotes": "Afficher ou masquer les notes",
+      "toggleAnnotations": "Afficher ou masquer les annotations"
+    },
+    "annotations": {
+      "editSelectionDetails": "Modifier les détails de la sélection",
+      "removeSelection": "Retirer la sélection",
+      "removeSelectionConfirm": "Voulez-vous vraiment retirer cette sélection ?",
+      "titleValue": "Titre : {value}",
+      "descriptionValue": "Description : {value}"
+    },
+    "confirm": {
+      "cancel": "Annuler",
+      "confirmation": "Confirmation"
+    },
+    "tableToolbar": {
+      "searchPlaceholder": "Rechercher… ou : col op valeur",
+      "columns": "Colonnes",
+      "selectColumns": "Sélectionner les colonnes",
+      "hideFilters": "Masquer les filtres",
+      "showFilters": "Afficher les filtres",
+      "clearFilters": "Effacer les filtres",
+      "exitFullscreen": "Quitter le plein écran (Échap)",
+      "fullscreen": "Plein écran"
+    },
+    "pivot": {
+      "rowAttributes": "Attributs de ligne",
+      "addRows": "Ajouter des lignes…",
+      "noRowsSelected": "Aucune ligne sélectionnée.",
+      "columnAttributes": "Attributs de colonne",
+      "addColumns": "Ajouter des colonnes…",
+      "noColumnsSelected": "Aucune colonne sélectionnée.",
+      "filter": "Filtrer…",
+      "aggregateFunction": "Fonction d'agrégation",
+      "selectFunction": "Sélectionner une fonction",
+      "aggregateValue": "Valeur agrégée",
+      "empty": "Sélectionnez au moins un attribut de ligne ou de colonne pour afficher les résultats.",
+      "library": {
+        "renderError": "Une erreur est survenue lors de l'affichage du tableau croisé dynamique.",
+        "computeError": "Une erreur est survenue lors du calcul du tableau croisé dynamique.",
+        "uiRenderError": "Une erreur est survenue lors de l'affichage de l'interface du tableau croisé dynamique.",
+        "selectAll": "Tout sélectionner",
+        "selectNone": "Ne rien sélectionner",
+        "tooMany": "(trop de valeurs à afficher)",
+        "filterResults": "Filtrer les valeurs",
+        "totals": "Totaux",
+        "vs": "c.",
+        "by": "par",
+        "apply": "Appliquer",
+        "cancel": "Annuler",
+        "only": "seulement"
+      }
+    },
+    "conceptSearch": {
+      "title": "Recherche dans le vocabulaire",
+      "searchConcepts": "Rechercher des concepts",
+      "yourQuery": "Votre requête",
+      "vocabularySource": "Source du vocabulaire",
+      "vocabularies": "Vocabulaires",
+      "search": "Rechercher",
+      "class": "Classe",
+      "conceptClass": "Classe du concept",
+      "standardConcept": "Concept standard",
+      "standardConceptPlaceholder": "Concept standard",
+      "vocabulary": "Vocabulaire",
+      "invalidReason": "Motif d'invalidité",
+      "reasons": "Motifs",
+      "domains": "Domaines",
+      "rc": "RC",
+      "drc": "DRC",
+      "pc": "PC",
+      "dpc": "DPC",
+      "status": "Statut",
+      "close": "FERMER",
+      "newConcept": "Nouveau concept",
+      "cancel": "ANNULER",
+      "load": "CHARGER",
+      "columns": {
+        "conceptId": "ID du concept",
+        "recordCount": "Nombre d'enregistrements",
+        "descendantRecordCount": "Nombre d'enregistrements (descendants inclus)",
+        "personCount": "Nombre de personnes",
+        "descendantPersonCount": "Nombre de personnes (descendants inclus)"
+      },
+      "statusHelp": {
+        "add": "Ajouter le concept",
+        "loading": "Chargement du concept en cours",
+        "notAvailable": "Concept S. O.",
+        "loaded": "Concept chargé"
+      },
+      "domainOptions": {
+        "conditionOccurrence": "Occurrence de condition",
+        "measurement": "Mesure",
+        "observation": "Observation"
+      },
+      "webApiStatus": "Le serveur WebAPI a répondu avec le code d'état {code}",
+      "alreadyLoaded": "Ce concept a déjà été chargé",
+      "notFound": "Le concept demandé est introuvable dans les sources de données",
+      "conceptLoaded": "Concept chargé",
+      "requiredField": "Champ obligatoire",
+      "digitsOnly": "Ce champ n'accepte que des chiffres"
+    },
+    "devTools": {
+      "title": "Outils de développement",
+      "sql": {
+        "name": "SQL",
+        "description": "Moniteur de requêtes",
+        "pid": "pid {pid}",
+        "waiting": "en attente : {event}",
+        "sleepRunning": "pg_sleep en cours… ({seconds} s)",
+        "runSleep": "Exécuter pg_sleep(30)",
+        "queriesMax": "{count} requêtes (max. {max})",
+        "fetchRunningFailed": "Échec de la récupération des requêtes en cours",
+        "fetchHistoryFailed": "Échec de la récupération de l'historique"
+      },
+      "duckdb": {
+        "name": "DuckDB",
+        "description": "Requêtes WASM",
+        "running": "en cours",
+        "noQueries": "Aucune requête pour l'instant",
+        "queries": "{count} requêtes"
+      },
+      "vacant": {
+        "name": "Emplacement libre",
+        "description": "à définir"
+      },
+      "logs": {
+        "name": "Journaux",
+        "description": "Sortie du serveur",
+        "clearBuffer": "Vider le tampon des journaux",
+        "noEntries": "Aucune entrée de journal",
+        "entriesMax": "{count} entrées (max. {max})",
+        "fetchFailed": "Échec de la récupération des journaux"
+      },
+      "backToDevTools": "Retour aux outils de développement",
+      "live": "En direct",
+      "history": "Historique",
+      "pausePolling": "Suspendre l'interrogation",
+      "refreshHistory": "Actualiser l'historique",
+      "clearHistory": "Effacer l'historique",
+      "noActiveQueries": "Aucune requête active",
+      "loading": "Chargement…",
+      "noHistory": "Aucun historique pour l'instant",
+      "error": "erreur",
+      "pollingEvery": "interrogation toutes les {seconds} s",
+      "updatedAt": "mis à jour à {time}",
+      "paused": "en pause",
+      "clear": "Effacer"
+    },
+    "chart": {
+      "noData": "Aucune donnée disponible"
+    },
+    "infoPanel": {
+      "conceptIdentifier": "Identifiant du concept",
+      "domainId": "ID du domaine",
+      "percentOfPeople": "% des personnes",
+      "recordsPerPerson": "Enregistrements par personne",
+      "percentWithValues": "% avec valeurs",
+      "recordsPerPersonFailed": "Enregistrements par personne",
+      "nonStationary": "Série chronologique non stationnaire",
+      "proportionBySex": "Proportion selon le sexe",
+      "numberOfPeopleInNetwork": "Nombre de personnes dans le réseau",
+      "maleCount": "{count} H",
+      "femaleCount": "{count} F"
+    }
+  },
+  "shared": {
+    "loader": {
+      "computing": "Calcul en cours…",
+      "captions": {
+        "cmon": "allez…",
+        "doSomething": "fais quelque chose !",
+        "work": "TRAVAILLE !!",
+        "anything": "…quelque chose ?",
+        "ha": "HA !",
+        "uhOh": "oh oh."
+      }
+    },
+    "columnSelector": {
+      "allColumns": "Toutes les colonnes"
+    },
+    "pillNav": {
+      "noDataForTarget": "Aucune donnée disponible pour cette cible"
+    },
+    "copy": {
+      "copied": "Copié",
+      "copy": "Copier"
+    },
+    "back": "Retour",
+    "toggleIcon": {
+      "search": "Recherche"
+    },
+    "loading": "Chargement…",
+    "export": {
+      "export": "Exporter",
+      "copyPage": "Copier la page",
+      "copyTable": "Copier le tableau",
+      "saveCsv": "Enregistrer en CSV"
+    }
+  },
+  "nav": {
+    "releaseNotes": "Voir les notes de version",
+    "webApi": "WebAPI",
+    "documentation": "Documentation",
+    "github": "GitHub",
+    "home": "Accueil",
+    "networkOverview": "Vue d'ensemble du réseau"
+  },
+  "strategus": {
+    "characterization": {
+      "filterInput": {
+        "matchMode": "Mode de correspondance",
+        "contains": "Contient",
+        "notContains": "Ne contient pas",
+        "startsWith": "Commence par",
+        "endsWith": "Se termine par",
+        "equals": "Égal à",
+        "notEquals": "Différent de",
+        "lessThan": "Inférieur à",
+        "lessOrEqual": "Inférieur ou égal à",
+        "greaterThan": "Supérieur à",
+        "greaterOrEqual": "Supérieur ou égal à"
+      },
+      "generate": "Générer",
+      "columns": {
+        "name": "Nom",
+        "subset": "Sous-ensemble",
+        "target": "Cible",
+        "id": "ID",
+        "outcome": "Résultat",
+        "outcomes": "Résultats",
+        "comparator": "Comparateur",
+        "timeAtRisk": "Période à risque",
+        "outcomeWashout": "Période de sevrage (washout) du résultat",
+        "databases": "Bases de données",
+        "xAxis": "Axe X",
+        "yAxis": "Axe Y",
+        "covariate": "Covariable",
+        "timeWindow": "Fenêtre temporelle",
+        "windowDays": "Jours de la fenêtre",
+        "subType": "Sous-type",
+        "detail": "Détail",
+        "timing": "Moment",
+        "smd": "SMD",
+        "absSmd": "{'|'}SMD{'|'}",
+        "tar": "TAR",
+        "percent": "%"
+      },
+      "outcomeSelector": {
+        "noData": "Aucune donnée"
+      },
+      "computing": "Calcul en cours…",
+      "filterQuery": {
+        "cannotParse": "Analyse impossible : « {clause} »"
+      },
+      "main": {
+        "selectTargetCohort": "Sélectionner la cohorte cible",
+        "chooseTarget": "Choisissez une cible pour explorer les résultats de caractérisation",
+        "backendUnreachable": "Impossible de joindre le serveur. Vérifiez que le serveur est en cours d'exécution.",
+        "loadingTargets": "Chargement des cibles",
+        "change": "Changer",
+        "noAnalysisResults": "Aucun résultat d'analyse disponible pour cette cible.",
+        "databasesCount": "{count} bases de données",
+        "loadingOutcomes": "Chargement des résultats"
+      },
+      "analyses": {
+        "databaseComparison": {
+          "label": "Comparaison des bases de données",
+          "description": "Comparer les covariables à la date index entre deux bases de données pour une même cohorte."
+        },
+        "cohortComparison": {
+          "label": "Comparaison des cohortes",
+          "description": "Comparer les covariables à la date index entre deux cohortes d'une même base de données."
+        },
+        "dechallengeRechallenge": {
+          "label": "Arrêt et réintroduction",
+          "description": "Voir à quelle fréquence le résultat survient juste avant l'arrêt de la cible (arrêt positif) et à quelle fréquence le résultat réapparaît peu après la reprise de la cible (réintroduction positive)."
+        },
+        "riskFactors": {
+          "label": "Facteurs de risque",
+          "description": "Voir les caractéristiques associées à la présence ou à l'absence du résultat pendant la période à risque."
+        },
+        "timeToEvent": {
+          "label": "Délai jusqu'à l'événement",
+          "description": "Voir le moment de survenue de tous les résultats par rapport à la date index de la cible, et si le résultat était le premier ou un résultat subséquent."
+        },
+        "caseSeries": {
+          "label": "Série de cas",
+          "description": "Voir les caractéristiques observées avant la date index de la cible, entre la date index de la cible et le résultat, et après le résultat, chez les patients ayant présenté le résultat pendant la période à risque."
+        },
+        "cohortIncidence": {
+          "label": "Incidence dans la cohorte"
+        }
+      },
+      "targetTable": {
+        "dbComp": "Comp. BD",
+        "cohortComp": "Comp. cohortes",
+        "dechal": "Arrêt",
+        "tte": "Délai",
+        "incidence": "Incidence"
+      },
+      "titles": {
+        "timeToEvent": "Délai jusqu'à l'événement",
+        "dechallengeRechallenge": "Arrêt / réintroduction"
+      },
+      "prompts": {
+        "selectOutcome": "Sélectionnez un résultat, puis cliquez sur Générer.",
+        "selectOutcomes": "Sélectionnez un ou plusieurs résultats, puis cliquez sur Générer.",
+        "selectComparatorDatabase": "Sélectionnez un comparateur et une base de données, puis cliquez sur Générer.",
+        "selectOutcomeDatabasesTarWashout": "Sélectionnez un résultat, une ou plusieurs bases de données, la TAR et la période de sevrage, puis cliquez sur Générer.",
+        "selectTwoDatabases": "Sélectionnez au moins 2 bases de données, puis cliquez sur Générer.",
+        "selectOutcomeDatabaseTarWashout": "Sélectionnez un résultat, une base de données, la TAR et la période de sevrage, puis cliquez sur Générer."
+      },
+      "exitFullscreen": "Quitter le plein écran (Échap)",
+      "selectDatabase": "Sélectionner une base de données",
+      "selectDatabases": "Sélectionner des bases de données",
+      "plots": {
+        "needTwoDatabases": "Au moins 2 bases de données sont nécessaires pour le graphique.",
+        "needTwoCohorts": "Exactement 2 cohortes avec des données sont nécessaires pour le graphique.",
+        "databaseTitle": "Base de données : {name}",
+        "targetValue": "Cible : {value} %",
+        "comparatorValue": "Comparateur : {value} %",
+        "targetPercent": "Cible %",
+        "comparatorPercent": "Comparateur %"
+      },
+      "windowDaysPlaceholder": "p. ex. -365 à -1",
+      "caseSeries": {
+        "preExposure": "Avant l'exposition",
+        "betweenExposureOutcome": "Entre l'exposition et le résultat",
+        "postOutcome": "Après le résultat",
+        "no": "N°",
+        "helpText": "Résumé de {n} cas : {preDays} j avant la date index de la cible (avant l'exposition), entre la cible et le résultat (pendant) et {postDays} j après le résultat (après le résultat). Observation antérieure minimale requise : {minObs} j."
+      },
+      "allDatabases": "Toutes les bases de données",
+      "riskFactors": {
+        "absSmdAtLeast": "{'|'}SMD{'|'} ≥",
+        "case": "Cas",
+        "caseCount": "Nombre de cas",
+        "casePercent": "Cas %",
+        "nonCaseCount": "Nombre de non-cas",
+        "nonCasePercent": "Non-cas %",
+        "caseMean": "Moyenne (cas)",
+        "caseStdev": "Écart-type (cas)",
+        "caseMedian": "Médiane (cas)",
+        "caseMin": "Min. (cas)",
+        "caseMax": "Max. (cas)",
+        "targetCount": "Nombre (cible)",
+        "targetMean": "Moyenne (cible)",
+        "targetStdev": "Écart-type (cible)",
+        "targetMedian": "Médiane (cible)",
+        "targetMin": "Min. (cible)",
+        "targetMax": "Max. (cible)",
+        "binaryGroupHeader": "{name} (Cas : {cases} · Non-cas : {nonCases})",
+        "continuousGroupHeader": "{name} (Cas : {cases} · Cible : {target})"
+      },
+      "views": {
+        "plots": "Graphiques",
+        "binaryTable": "Tableau binaire",
+        "binaryPlot": "Graphique binaire",
+        "continuousTable": "Tableau continu",
+        "binaryFeatures": "Caractéristiques binaires",
+        "continuousFeatures": "Caractéristiques continues"
+      },
+      "incidence": {
+        "cleanWin": "Fen. sans résultat",
+        "personsAtRisk": "Personnes à risque",
+        "personDays": "Personnes-jours",
+        "propP100p": "Prop. /100 pers.",
+        "rateP100py": "Taux /100 p.-a.",
+        "sexStratify": "Stratifier par sexe",
+        "fixedYScale": "Échelle Y fixe",
+        "facetLabel": "{outcome} (fen. sans résultat {cleanWindow}) : {tar}",
+        "ratePer100py": "{value} /100 p.-a.",
+        "ageStratified": "Stratifié par âge",
+        "sexStratified": "Stratifié par sexe",
+        "yearStratified": "Stratifié par année",
+        "persons": "Personnes"
+      },
+      "dechal": {
+        "stopInterval": "Intervalle d'arrêt",
+        "evalWindow": "Fenêtre d'éval.",
+        "numExpEras": "# de périodes d'exp.",
+        "numExposed": "# Exposés",
+        "numCases": "# Cas",
+        "numDAttempt": "# A.Tentatives",
+        "numDFail": "# A.Échecs",
+        "numDSuccess": "# A.Succès",
+        "pctDAttempt": "% A.Tentatives",
+        "pctDSuccess": "% A.Succès",
+        "pctDFail": "% A.Échecs",
+        "numRAttempt": "# R.Tentatives",
+        "numRFail": "# R.Échecs",
+        "numRSuccess": "# R.Succès",
+        "pctRAttempt": "% R.Tentatives",
+        "pctRSuccess": "% R.Succès",
+        "pctRFail": "% R.Échecs",
+        "targetSingleRecordWarning": "La cohorte cible ne comporte pas plusieurs enregistrements par personne : les tentatives de réintroduction ne peuvent pas être observées.",
+        "outcomeSingleRecordWarning": "La cohorte du résultat ne comporte pas plusieurs enregistrements par personne : les tentatives de réintroduction ne peuvent pas être observées.",
+        "fails": "Échecs",
+        "viewFailCases": "Voir les cas d'échec",
+        "failedCasesTitle": "Cas d'arrêt en échec",
+        "noFails": "Aucun échec à afficher.",
+        "chart": {
+          "dechallengeExposure": "Exposition (arrêt)",
+          "rechallengeExposure": "Exposition (réintroduction)",
+          "dechallengeOutcome": "Résultat (arrêt)",
+          "rechallengeOutcome": "Résultat (réintroduction)",
+          "tooltip": "Jour : {day}, personne : {person}",
+          "tooltipWithEvent": "Jour : {day}, personne : {person}, événement : {event}",
+          "timeFromFirstExposure": "Délai depuis la première exposition",
+          "eachLineOnePerson": "Chaque ligne représente une personne"
+        }
+      },
+      "tte": {
+        "outcomeTypeColumn": "Type de résultat",
+        "days": "Jours",
+        "numEvents": "# Événements",
+        "scale": "Échelle",
+        "timespan": "Intervalle de temps",
+        "outcomeType": "Type de résultat",
+        "tooltip": "Jour {day} : {count} événements"
+      },
+      "cohortComparison": {
+        "versus": "c. {name}",
+        "groupHeader": "{role} ({days} j avant, N={n})"
+      },
+      "notes": {
+        "binaryFeatures": "Proportion de patients ({days} j d'obs. antérieure) présentant chaque caractéristique binaire.",
+        "continuousAcrossCohorts": "Distributions des caractéristiques continues ({days} j d'obs. antérieure) selon les cohortes.",
+        "binaryByOutcome": "Proportion de patients ({days} j d'obs. antérieure) stratifiée selon le résultat pendant la période à risque.",
+        "continuousByOutcome": "Distributions des caractéristiques continues ({days} j d'obs. antérieure) stratifiées selon le résultat pendant la période à risque.",
+        "continuousAcrossDatabases": "Distributions des caractéristiques continues ({days} j d'obs. antérieure) selon les bases de données."
+      },
+      "context": {
+        "tar": "TAR : {value}",
+        "washout": "Période de sevrage : {days} j"
+      },
+      "pageReport": "{first}–{last} sur {totalRecords}",
+      "databaseComparison": {
+        "thresholdLabel": "Seuil : {value}",
+        "threshold": "Seuil {value}",
+        "groupHeader": "{name} (N={n})"
+      }
+    },
+    "shared": {
+      "backendUnreachable": "Impossible de joindre le serveur. Vérifiez que le serveur est en cours d'exécution.",
+      "cohort": "Cohorte",
+      "subjects": "Sujets",
+      "characterization": "Caractérisation",
+      "studyProtocol": "Protocole de l'étude"
+    },
+    "home": {
+      "connecting": "Connexion…"
+    },
+    "about": {
+      "studyDescription": "Description de l'étude",
+      "studyDescriptionText": "Une analyse proactive à grande échelle comprenant des diagnostics de cohortes, des taux d'incidence dans les cohortes, une caractérisation et une prédiction au niveau du patient",
+      "aboutThisTool": "À propos de cet outil",
+      "cohortDiagnostics": "Diagnostics de cohortes",
+      "patientPrediction": "Prédiction au niveau du patient"
+    },
+    "patientPrediction": {
+      "helpAndInformation": "Aide et information",
+      "target": "Cible",
+      "outcome": "Résultat"
+    },
+    "dataSources": {
+      "fullDbName": "Nom complet de la BD",
+      "dbName": "Nom de la BD",
+      "dbHolder": "Détenteur de la BD",
+      "docs": "Documentation",
+      "etl": "ETL",
+      "sourceRelease": "Instantané de la source",
+      "cdmRelease": "Instantané du CDM",
+      "cdmVersion": "Vers. du CDM",
+      "vocabVersion": "Vers. du vocab.",
+      "dbId": "ID de la BD",
+      "maxObsEnd": "Fin d'obs. max.",
+      "loadingDataSources": "Chargement des sources de données"
+    },
+    "cohortGenerator": {
+      "attrition": {
+        "beforeAnyInclusionCriteria": "Avant tout critère d'inclusion",
+        "tooltipN": "N : {n}",
+        "tooltipNumberLost": "Nombre perdu : {lost} ({percent})",
+        "tooltipRetained": "Retenus : {percent}",
+        "barLabel": "N : {n}   Perdus : {lost} ({percent})"
+      },
+      "tabs": {
+        "counts": "Effectifs des cohortes",
+        "generation": "Génération des cohortes",
+        "definition": "Définition de cohorte"
+      },
+      "cohortGeneration": {
+        "generated": "Générée?",
+        "start": "Début",
+        "end": "Fin",
+        "duration": "Durée"
+      },
+      "cohortDefinition": {
+        "selectCohort": "Sélectionner une cohorte…",
+        "loadingCohorts": "Chargement des cohortes…",
+        "noCohortsFound": "Aucune cohorte trouvée",
+        "loading": "Chargement…",
+        "subsetNotice": "Il s'agit d'une cohorte sous-ensemble, définie en appliquant des filtres supplémentaires à une cohorte parente plutôt que par ses propres critères d'entrée. La définition de la cohorte parente est présentée ci-dessous.",
+        "switchTo": "Passer à {name}",
+        "noParentDefinition": "Aucune définition parente disponible.",
+        "subsetFilters": "Filtres du sous-ensemble",
+        "noDefinition": "Aucune définition disponible.",
+        "loadingAttrition": "Chargement des données d'attrition…",
+        "selectDatabase": "Sélectionner une base de données…",
+        "mode": "Mode",
+        "rule": "Règle",
+        "dropped": "Exclus",
+        "retained": "Retenus",
+        "selectDatabaseForAttrition": "Sélectionnez une base de données pour voir l'attrition.",
+        "noInclusionRules": "Aucune règle d'inclusion définie pour cette cohorte.",
+        "selectCohortThenGenerate": "Sélectionnez une cohorte, puis cliquez sur Générer.",
+        "definition": "Définition",
+        "json": "JSON",
+        "sql": "SQL",
+        "inclusionRulesAttrition": "Règles d'inclusion et attrition"
+      }
+    },
+    "protocol": {
+      "exitFullscreen": "Quitter le plein écran (Échap)",
+      "fullscreen": "Plein écran",
+      "contents": "Table des matières",
+      "hideToc": "Masquer la table des matières",
+      "showToc": "Afficher la table des matières"
+    }
+  },
+  "primevue": {
+    "startsWith": "Commence par",
+    "contains": "Contient",
+    "notContains": "Ne contient pas",
+    "endsWith": "Se termine par",
+    "equals": "Égal à",
+    "notEquals": "Différent de",
+    "noFilter": "Aucun filtre",
+    "lt": "Inférieur à",
+    "lte": "Inférieur ou égal à",
+    "gt": "Supérieur à",
+    "gte": "Supérieur ou égal à",
+    "dateIs": "La date est",
+    "dateIsNot": "La date n'est pas",
+    "dateBefore": "La date est antérieure à",
+    "dateAfter": "La date est postérieure à",
+    "clear": "Effacer",
+    "apply": "Appliquer",
+    "matchAll": "Toutes les règles",
+    "matchAny": "Au moins une règle",
+    "addRule": "Ajouter une règle",
+    "removeRule": "Retirer la règle",
+    "accept": "Oui",
+    "reject": "Non",
+    "choose": "Choisir",
+    "upload": "Téléverser",
+    "cancel": "Annuler",
+    "completed": "Terminé",
+    "pending": "En attente",
+    "fileSizeTypes": [
+      "o",
+      "Ko",
+      "Mo",
+      "Go",
+      "To",
+      "Po",
+      "Eo",
+      "Zo",
+      "Yo"
+    ],
+    "dayNames": [
+      "dimanche",
+      "lundi",
+      "mardi",
+      "mercredi",
+      "jeudi",
+      "vendredi",
+      "samedi"
+    ],
+    "dayNamesShort": [
+      "dim.",
+      "lun.",
+      "mar.",
+      "mer.",
+      "jeu.",
+      "ven.",
+      "sam."
+    ],
+    "dayNamesMin": [
+      "D",
+      "L",
+      "Ma",
+      "Me",
+      "J",
+      "V",
+      "S"
+    ],
+    "monthNames": [
+      "janvier",
+      "février",
+      "mars",
+      "avril",
+      "mai",
+      "juin",
+      "juillet",
+      "août",
+      "septembre",
+      "octobre",
+      "novembre",
+      "décembre"
+    ],
+    "monthNamesShort": [
+      "janv.",
+      "févr.",
+      "mars",
+      "avr.",
+      "mai",
+      "juin",
+      "juill.",
+      "août",
+      "sept.",
+      "oct.",
+      "nov.",
+      "déc."
+    ],
+    "chooseYear": "Choisir l'année",
+    "chooseMonth": "Choisir le mois",
+    "chooseDate": "Choisir la date",
+    "prevDecade": "Décennie précédente",
+    "nextDecade": "Décennie suivante",
+    "prevYear": "Année précédente",
+    "nextYear": "Année suivante",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "prevHour": "Heure précédente",
+    "nextHour": "Heure suivante",
+    "prevMinute": "Minute précédente",
+    "nextMinute": "Minute suivante",
+    "prevSecond": "Seconde précédente",
+    "nextSecond": "Seconde suivante",
+    "am": "a.m.",
+    "pm": "p.m.",
+    "today": "Aujourd'hui",
+    "weekHeader": "Sem.",
+    "firstDayOfWeek": 0,
+    "showMonthAfterYear": false,
+    "dateFormat": "yy-mm-dd",
+    "weak": "Faible",
+    "medium": "Moyen",
+    "strong": "Fort",
+    "passwordPrompt": "Saisir un mot de passe",
+    "emptyFilterMessage": "Aucun résultat",
+    "searchMessage": "{0} résultats disponibles",
+    "selectionMessage": "{0} éléments sélectionnés",
+    "emptySelectionMessage": "Aucun élément sélectionné",
+    "emptySearchMessage": "Aucun résultat",
+    "emptyMessage": "Aucune option disponible",
+    "aria": {
+      "trueLabel": "Vrai",
+      "falseLabel": "Faux",
+      "nullLabel": "Non sélectionné",
+      "star": "1 étoile",
+      "stars": "{star} étoiles",
+      "selectAll": "Tous les éléments sélectionnés",
+      "unselectAll": "Tous les éléments désélectionnés",
+      "close": "Fermer",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "navigation": "Navigation",
+      "scrollTop": "Revenir en haut",
+      "moveTop": "Déplacer tout en haut",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "moveBottom": "Déplacer tout en bas",
+      "moveToTarget": "Déplacer vers la cible",
+      "moveToSource": "Déplacer vers la source",
+      "moveAllToTarget": "Tout déplacer vers la cible",
+      "moveAllToSource": "Tout déplacer vers la source",
+      "pageLabel": "Page {page}",
+      "firstPageLabel": "Première page",
+      "lastPageLabel": "Dernière page",
+      "nextPageLabel": "Page suivante",
+      "prevPageLabel": "Page précédente",
+      "rowsPerPageLabel": "Lignes par page",
+      "jumpToPageDropdownLabel": "Liste déroulante d'accès à une page",
+      "jumpToPageInputLabel": "Champ d'accès à une page",
+      "selectRow": "Ligne sélectionnée",
+      "unselectRow": "Ligne désélectionnée",
+      "expandRow": "Ligne développée",
+      "collapseRow": "Ligne réduite",
+      "showFilterMenu": "Afficher le menu de filtre",
+      "hideFilterMenu": "Masquer le menu de filtre",
+      "filterOperator": "Opérateur de filtre",
+      "filterConstraint": "Contrainte de filtre",
+      "editRow": "Modifier la ligne",
+      "saveEdit": "Enregistrer la modification",
+      "cancelEdit": "Annuler la modification",
+      "listView": "Affichage en liste",
+      "gridView": "Affichage en grille",
+      "slide": "Diapositive",
+      "slideNumber": "{slideNumber}",
+      "zoomImage": "Agrandir l'image",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière",
+      "rotateRight": "Pivoter vers la droite",
+      "rotateLeft": "Pivoter vers la gauche",
+      "listLabel": "Liste d'options"
+    }
+  }
+}

@@ -18,7 +18,7 @@
       <Tooltip
         v-for="tab in unavailableTabs"
         :key="tab.key"
-        text="No data available for this target"
+        :text="$t('shared.pillNav.noDataForTarget')"
       >
         <span class="pill pill-unavailable">{{ tab.label }}</span>
       </Tooltip>

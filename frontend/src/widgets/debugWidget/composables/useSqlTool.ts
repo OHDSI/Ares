@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 import { ref, computed, watch, onUnmounted, type Ref } from "vue";
 import { StrategusService } from "@/shared/api/aresApi/services/strategusService";
 
@@ -33,10 +34,12 @@ export function useSqlTool(intervalSec: Ref<number>) {
       const res = await StrategusService.debug.getRunningQueries();
       queries.value = res.data ?? [];
       liveError.value = null;
-      lastUpdated.value = new Date().toLocaleTimeString();
+      lastUpdated.value = new Date().toLocaleTimeString(formatLocale);
     } catch (e: unknown) {
       liveError.value =
-        e instanceof Error ? e.message : "Failed to fetch running queries";
+        e instanceof Error
+          ? e.message
+          : t("widgets.devTools.sql.fetchRunningFailed");
     }
   }
 
@@ -93,11 +96,13 @@ export function useSqlTool(intervalSec: Ref<number>) {
         }, 1000);
         history.value = [...history.value, ...entries];
         historyCursor.value = cursor;
-        lastHistoryFetch.value = new Date().toLocaleTimeString();
+        lastHistoryFetch.value = new Date().toLocaleTimeString(formatLocale);
       }
     } catch (e: unknown) {
       historyError.value =
-        e instanceof Error ? e.message : "Failed to fetch history";
+        e instanceof Error
+          ? e.message
+          : t("widgets.devTools.sql.fetchHistoryFailed");
     } finally {
       historyLoading.value = false;
     }

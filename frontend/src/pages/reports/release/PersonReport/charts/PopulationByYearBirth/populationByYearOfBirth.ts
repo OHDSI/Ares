@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 
 export default function getEChartsOptionYearOfBirth({
@@ -39,7 +40,7 @@ export default function getEChartsOptionYearOfBirth({
     ],
     xAxis: {
       type: "category",
-      name: "Year of Birth",
+      name: t("reports.release.person.yearOfBirth"),
       nameLocation: "middle",
       nameGap: 30,
       nameTextStyle: {
@@ -48,7 +49,7 @@ export default function getEChartsOptionYearOfBirth({
     },
     yAxis: {
       type: "value",
-      name: "# of People",
+      name: t("reports.release.person.numOfPeople"),
       nameLocation: "middle",
       nameRotate: 90,
       nameGap: 50,

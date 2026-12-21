@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsOptionRecordProportionByMonth({
   zeroBaseline = false,
   data = [],
@@ -18,9 +19,7 @@ export default function getEChartsOptionRecordProportionByMonth({
       formatter: (params) => {
         const p = params[0];
         const date = new Date(p.data[0]);
-        return `Date: ${date.toISOString().slice(0, 7)}<br/>RPP1000: ${
-          p.data[1]
-        }`;
+        return `${t("reports.release.domainTable.dateValue", { value: date.toISOString().slice(0, 7) })}<br/>${t("reports.release.domainTable.rpp1000Value", { value: p.data[1] })}`;
       },
     },
     grid: {
@@ -36,7 +35,7 @@ export default function getEChartsOptionRecordProportionByMonth({
     },
     yAxis: {
       type: "value",
-      name: "Record Proportion per 1000",
+      name: t("reports.release.domainTable.recordProportionPer1000"),
       nameLocation: "middle",
       nameGap: 50,
       nameTextStyle: {
@@ -46,7 +45,7 @@ export default function getEChartsOptionRecordProportionByMonth({
     },
     series: [
       {
-        name: "RPP1000",
+        name: t("common.columnNames.RPP1000"),
         type: "scatter",
         symbolSize: 6,
         data: parsedData.map((d) => [d.date, d.value]),

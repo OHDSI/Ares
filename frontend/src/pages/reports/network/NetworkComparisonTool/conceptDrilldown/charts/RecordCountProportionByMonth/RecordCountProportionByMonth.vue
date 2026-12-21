@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Record Count Proportion by Month">
+  <Panel :header="$t('reports.network.drilldown.recordCountProportionByMonth')">
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -15,21 +15,28 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Source" field="SOURCE"> </Column>
+          <Column sortable :header="$t('common.source')" field="SOURCE">
+          </Column>
 
-          <Column sortable header="Date" field="date">
+          <Column sortable :header="$t('common.date')" field="date">
             <template #body="slotProps">
               <div>
                 {{
                   slotProps.data.X_CALENDAR_MONTH
                     ? slotProps.data.X_CALENDAR_MONTH
-                    : "no data"
+                    : $t("reports.network.common.noDataLowercase")
                 }}
               </div>
             </template>
@@ -38,7 +45,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="RPP1000"
+            :header="$t('common.columnNames.RPP1000')"
             field="Y_PREVALENCE_1000PP"
           >
             <template #body="slotProps">
@@ -59,12 +66,12 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Proportion of people with at least one record per 1000 people."
+          :tooltip="$t('reports.network.drilldown.rpp1000Help')"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

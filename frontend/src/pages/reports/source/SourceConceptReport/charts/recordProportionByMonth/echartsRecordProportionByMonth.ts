@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 
 export default function getEChartsRecordProportionByMonth({
@@ -20,7 +21,7 @@ export default function getEChartsRecordProportionByMonth({
       formatter: (params) => {
         const p = params[0];
         const date = new Date(p.data[0]);
-        return `Date: ${date.toISOString().slice(0, 7)}<br/>RPP1000: ${p.data[1]}`;
+        return `${t("reports.source.sourceConcept.tooltipDate", { value: date.toISOString().slice(0, 7) })}<br/>${t("reports.source.sourceConcept.tooltipRpp1000", { value: p.data[1] })}`;
       },
     },
     grid: {
@@ -37,7 +38,7 @@ export default function getEChartsRecordProportionByMonth({
     },
     yAxis: {
       type: "value",
-      name: "Record Proportion per 1000",
+      name: t("reports.source.sourceConcept.recordProportionPer1000Axis"),
       nameLocation: "middle",
       nameGap: 50,
       nameTextStyle: {

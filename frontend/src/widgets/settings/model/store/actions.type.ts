@@ -15,3 +15,4 @@ export const CHANGE_DRILLDOWN_VIEW_OPTIONS = "changeDrilldownViewOptions";
 export const TOGGLE_PERSIST_COLUMN_SELECTION = "togglePersistColumnSelection";
 export const TOGGLE_DEV_WIDGET = "toggleDevWidget";
 export const SET_COLOR_SCHEME = "setColorScheme";
+export const SET_LANGUAGE = "setLanguage";

@@ -1,23 +1,30 @@
 <template>
-  <Panel header="Release listing">
+  <Panel :header="$t('reports.source.releaseListing.title')">
     <DataTable
       :striped-rows="store.getters.getSettings.strippedRows"
       size="small"
       :value="getTable"
       paginator
-      currentPageReportTemplate="{first} to {last} of {totalRecords}"
+      :currentPageReportTemplate="
+        $t('common.pageReport', {
+          first: '{first}',
+          last: '{last}',
+          totalRecords: '{totalRecords}',
+        })
+      "
       paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
       :rows="5"
       :rowsPerPageOptions="[5, 10, 20, 50]"
       tableStyle="min-width: 50rem"
       removable-sort
     >
-      <Column sortable field="release_name" header="Release Date"> </Column>
+      <Column sortable field="release_name" :header="$t('common.releaseDate')">
+      </Column>
       <Column
         :pt="{ headerContent: 'justify-end' }"
         sortable
         field="count_person"
-        header="Count person"
+        :header="$t('reports.source.releaseListing.countPerson')"
       >
         <template #body="slotProps">
           <div class="flex flex-row justify-end">
@@ -25,9 +32,7 @@
               class="text-blue-400 hover:underline"
               :to="getPersonLink(slotProps.data)"
               :title="slotProps.data.count_person"
-              >{{
-                formatComma(slotProps.data.count_person)
-              }}</router-link
+              >{{ formatComma(slotProps.data.count_person) }}</router-link
             >
           </div>
         </template>
@@ -36,7 +41,7 @@
         :pt="{ headerContent: 'justify-end' }"
         sortable
         field="count_data_quality_issues"
-        header="Data quality issues"
+        :header="$t('reports.source.releaseListing.dataQualityIssues')"
       >
         <template #body="slotProps">
           <div class="flex flex-row justify-end">
@@ -56,7 +61,9 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiClockOutline"
-          tooltip="Average days between releases"
+          :tooltip="
+            $t('reports.source.releaseListing.averageDaysBetweenReleases')
+          "
           :count="getDaysBetweenReleases"
         />
       </div>
@@ -107,7 +114,7 @@ const getPersonLink = function (item) {
 const getDaysBetweenReleases = computed(function () {
   if (store.getters.explorerLoaded) {
     const dates = store.getters.getSelectedSource.releases.map(
-      (value) => new Date(value.release_name)
+      (value) => new Date(value.release_name),
     );
     const numbers = [];
 

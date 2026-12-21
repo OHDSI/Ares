@@ -13,7 +13,8 @@
     "preview": "vite preview --open --port 8080",
     "build": "vite build --out-dir ../dist",
     "lint": "eslint src",
-    "lint:fix": "eslint src --fix"
+    "lint:fix": "eslint src --fix",
+    "i18n:check": "node scripts/i18n-check.mjs"
   },
   "dependencies": {
     "@codemirror/lang-json": "^6.0.2",
@@ -34,6 +35,7 @@
     "primevue": "^3.53.1",
     "vue": "^3.5.39",
     "vue-codemirror": "^6.1.1",
+    "vue-i18n": "^11.5.2",
     "vue-pivottable": "github:Mikhail-iontsev/vue-pivottable#b45de1207d0cdfd4efc758d83d49da382368496b",
     "vue-router": "^5.1.0",
     "vuedraggable": "^4.1.0",

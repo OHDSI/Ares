@@ -1,7 +1,10 @@
 <template>
   <div v-if="!store.getters.getErrors">
     <div class="flex flex-col gap-5" v-if="data">
-      <PageHeader :title="title || 'Report name unknown'"> </PageHeader>
+      <PageHeader
+        :title="title || $t('reports.network.drilldown.reportNameUnknown')"
+      >
+      </PageHeader>
       <info-panel
         v-if="metadata"
         :concept="metadata.conceptId"
@@ -54,7 +57,7 @@
       v-else
     >
       <span class="text-center text-2xl text-black dark:text-white">
-        No data available. Please select a concept.
+        {{ $t("reports.network.drilldown.noDataSelectConcept") }}
       </span>
     </div>
   </div>

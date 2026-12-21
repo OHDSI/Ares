@@ -38,6 +38,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import MultiSelect from "primevue/multiselect";
+import { t } from "@/shared/i18n";
 
 interface Props {
   modelValue: (string | number)[];
@@ -48,7 +49,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  placeholder: "All columns",
+  placeholder: () => t("shared.columnSelector.allColumns"),
   compact: false,
   minimal: false,
 });

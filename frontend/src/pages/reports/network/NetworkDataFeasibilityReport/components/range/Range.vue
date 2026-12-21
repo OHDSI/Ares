@@ -1,9 +1,13 @@
 <template>
-  <Panel toggleable header="Range Requirements" fluid>
+  <Panel
+    toggleable
+    :header="$t('reports.network.feasibility.range.title')"
+    fluid
+  >
     <div class="flex flex-col gap-5">
       <div class="flex flex-col gap-10">
         <div class="flex flex-col gap-3">
-          <h3>Age range</h3>
+          <h3>{{ $t("reports.network.feasibility.range.ageRange") }}</h3>
           <div class="flex flex-row gap-4 items-center">
             <InputText
               style="width: 5rem"
@@ -26,7 +30,9 @@
           </div>
         </div>
         <div class="flex flex-col gap-3">
-          <h3>Observation year range</h3>
+          <h3>
+            {{ $t("reports.network.feasibility.range.observationYearRange") }}
+          </h3>
           <div class="flex flex-row gap-4 items-center">
             <InputText
               style="width: 5rem"
@@ -49,7 +55,13 @@
           </div>
         </div>
         <div class="flex flex-col gap-3">
-          <h3>Minimum continuous observation</h3>
+          <h3>
+            {{
+              $t(
+                "reports.network.feasibility.range.minimumContinuousObservation",
+              )
+            }}
+          </h3>
 
           <div class="flex flex-row gap-4 items-center">
             <InputText
@@ -75,76 +87,87 @@
         :rows="10"
         :rowsPerPageOptions="[5, 10, 20, 50]"
       >
-        <Column header="Data Source" field="cdm_name"></Column>
+        <Column :header="$t('common.dataSource')" field="cdm_name"></Column>
         <Column
           sortable
-          header="Population in the Age range"
+          :header="$t('reports.network.feasibility.range.populationInAgeRange')"
           field="population_age"
         >
           <template #body="slotProps">
             {{
               slotProps.data.population_age
                 ? formatComma(slotProps.data.population_age)
-                : "No data"
+                : $t("reports.network.common.noData")
             }}
           </template>
         </Column>
         <Column
           sortable
-          header="% in the Age range"
+          :header="$t('reports.network.feasibility.range.percentInAgeRange')"
           field="population_age_percent"
         >
           <template #body="slotProps">
             {{
               slotProps.data.population_age_percent
                 ? (slotProps.data.population_age_percent * 100).toFixed(2)
-                : "No data"
+                : $t("reports.network.common.noData")
             }}
           </template>
         </Column>
         <Column
           sortable
-          header="Cumulative observation %"
+          :header="
+            $t('reports.network.feasibility.range.cumulativeObservationPercent')
+          "
           field="cumulative_duration"
         >
         </Column>
         <Column
           sortable
-          header="Average observed population per month"
+          :header="
+            $t('reports.network.feasibility.range.averageObservedPopulation')
+          "
           field="population_observed"
         >
           <template #body="slotProps">
             {{
               !isNaN(slotProps.data.population_observed)
                 ? formatComma(slotProps.data.population_observed)
-                : "No data"
+                : $t("reports.network.common.noData")
             }}
           </template>
         </Column>
         <Column
           sortable
-          header="Average observed % population per month"
+          :header="
+            $t(
+              'reports.network.feasibility.range.averageObservedPercentPopulation',
+            )
+          "
           field="average_population_percentage"
         >
           <template #body="slotProps">
             {{
               slotProps.data.average_population_percentage
                 ? (slotProps.data.average_population_percentage * 100).toFixed(
-                    2
+                    2,
                   )
-                : "No data"
+                : $t("reports.network.common.noData")
             }}
           </template>
         </Column>
-        <Column sortable header="Years observed" field="years_observed">
+        <Column
+          sortable
+          :header="$t('reports.network.feasibility.range.yearsObserved')"
+          field="years_observed"
+        >
         </Column>
       </DataTable>
     </div>
 
     <Divider />
     <Message :closable="false" severity="info">
-      The continuous duration column shows the lowest % of all values found in
-      the range.
+      {{ $t("reports.network.feasibility.range.info") }}
     </Message>
   </Panel>
 </template>
@@ -187,14 +210,14 @@ const getRangeData = computed(function () {
       cdm_name: value.source.cdm_source_abbreviation,
       data: value.data.OBSERVED_BY_MONTH.filter((filtered) => {
         const parsedYear = parseInt(
-          timeparse(filtered.MONTH_YEAR).getFullYear()
+          timeparse(filtered.MONTH_YEAR).getFullYear(),
         );
         return (
           parsedYear >= rangeYear.value[0] && parsedYear <= rangeYear.value[1]
         );
       }).reduce((prevObj, current) => {
         const parsedYear = parseInt(
-          timeparse(current.MONTH_YEAR).getFullYear()
+          timeparse(current.MONTH_YEAR).getFullYear(),
         );
         return {
           ...prevObj,
@@ -209,7 +232,7 @@ const getRangeData = computed(function () {
         };
       }, {}),
       filtered_duration: value.data.CUMULATIVE_DURATION.filter(
-        (data) => data.YEARS <= continuousObservation.value[0]
+        (data) => data.YEARS <= continuousObservation.value[0],
       ),
     }))
     .map((value) => ({
@@ -217,22 +240,22 @@ const getRangeData = computed(function () {
       population_observed: (
         Object.values(value.data).reduce(
           (prevValue, current) => prevValue + current.population / 12,
-          0
+          0,
         ) / Object.keys(value.data).length
       ).toFixed(2),
       average_population_percentage:
         Object.values(value.data).reduce(
           (prevValue, current) => prevValue + current.percent / 12,
-          0
+          0,
         ) / Object.keys(value.data).length,
       years_observed: Object.keys(value.data).length,
       cumulative_duration: Math.min(
-        ...value.filtered_duration.map((value) => value.PERCENT_PEOPLE)
+        ...value.filtered_duration.map((value) => value.PERCENT_PEOPLE),
       ),
     }));
   const personData = person.map((value) => {
     const filteredPopulationCount = value.data.AGE_GENDER_DATA.filter(
-      (data) => data.AGE >= rangeAge.value[0] && data.AGE <= rangeAge.value[1]
+      (data) => data.AGE >= rangeAge.value[0] && data.AGE <= rangeAge.value[1],
     ).reduce((prevValue, current) => prevValue + current.COUNT_VALUE, 0);
     return {
       cdm_name: value.source.cdm_source_abbreviation,
@@ -253,7 +276,7 @@ const getAgeMinMax = computed(function () {
       ...prevValue,
       ...current.data.AGE_GENDER_DATA.map((age) => age.AGE),
     ],
-    []
+    [],
   );
   return [Math.ceil(Math.min(...data)), Math.ceil(Math.max(...data))];
 });
@@ -263,10 +286,10 @@ const getYearsMinMax = computed(function () {
     (prevValue, current) => [
       ...prevValue,
       ...current.data.OBSERVED_BY_MONTH.map((year) =>
-        timeparse(year.MONTH_YEAR).getFullYear()
+        timeparse(year.MONTH_YEAR).getFullYear(),
       ),
     ],
-    []
+    [],
   );
   return [Math.ceil(Math.min(...data)), Math.ceil(Math.max(...data))];
 });
@@ -276,7 +299,7 @@ const getDurationMinMax = computed(function () {
       ...prevValue,
       ...current.data.CUMULATIVE_DURATION.map((value) => value.YEARS),
     ],
-    []
+    [],
   );
 
   return [Math.ceil(Math.min(...data)), Math.ceil(Math.max(...data))];
@@ -287,7 +310,6 @@ const emit = defineEmits(["rangeDataChanged"]);
 watch(getRangeData, () => {
   emit("rangeDataChanged", getRangeData.value);
 });
-
 
 onMounted(() => {
   rangeAge.value = getAgeMinMax.value;

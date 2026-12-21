@@ -1,8 +1,8 @@
 <template>
-  <Panel header="Data Quality Issues History">
+  <Panel :header="$t('reports.source.dataQualityIssues.title')">
     <template #icons>
       <ChartHeader
-        title="Data Quality Issues History"
+        :title="$t('reports.source.dataQualityIssues.title')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -25,16 +25,22 @@
           size="small"
           :value="data"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column field="release_name" header="Release"> </Column>
+          <Column field="release_name" :header="$t('common.release')"> </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Issues"
+            :header="$t('reports.source.dataQualityIssues.issues')"
             field="count_data_quality_issues"
           >
             <template #body="slotProps">
@@ -42,7 +48,7 @@
                 {{
                   slotProps.data.count_data_quality_issues
                     ? formatComma(slotProps.data.count_data_quality_issues)
-                    : "No data"
+                    : $t("reports.source.shared.noData")
                 }}
               </div>
             </template>
@@ -57,7 +63,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(store.getters.getQueryIndex.CDM_SOURCE[0]),

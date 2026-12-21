@@ -1,32 +1,38 @@
+import { formatLocale, t } from "@/shared/i18n";
+
 // Number formatters
 
 export function formatComma(value: number): string {
-  return isNaN(parseFloat(`${value}`)) ? "N/A" : value.toLocaleString("en-US");
+  return isNaN(parseFloat(`${value}`))
+    ? t("common.notAvailable")
+    : value.toLocaleString(formatLocale);
 }
 
 /** General-purpose percentage. Expects a fraction (0.5 -> "50.0%"). */
 export function formatPercent(value: number): string {
-  return isNaN(value) ? "N/A" : `${(value * 100).toFixed(1)}%`;
+  return isNaN(value)
+    ? t("common.notAvailable")
+    : `${(value * 100).toFixed(1)}%`;
 }
 
-/** Generic decimal, 2 places. Null/NaN -> "N/A". */
+/** Generic decimal, 2 places. Null/NaN -> t("common.notAvailable"). */
 export function formatNum(val: number | string | null | undefined): string {
-  if (val === null || val === undefined) return "N/A";
+  if (val === null || val === undefined) return t("common.notAvailable");
   if (typeof val === "string") return val;
-  return isNaN(val) ? "N/A" : val.toFixed(2);
+  return isNaN(val) ? t("common.notAvailable") : val.toFixed(2);
 }
 
 /**
  * Decimal with censoring. Negative values indicate a suppressed minimum-threshold
- * result and display as the fallback label (default "< MT"). Null/NaN -> "N/A".
+ * result and display as the fallback label (default "< MT"). Null/NaN -> t("common.notAvailable").
  */
 export function formatNumCensored(
   val: number | string | null | undefined,
-  fallback = "< MT",
+  fallback = t("common.belowThreshold"),
 ): string {
-  if (val === null || val === undefined) return "N/A";
+  if (val === null || val === undefined) return t("common.notAvailable");
   const n = typeof val === "string" ? parseFloat(val) : val;
-  if (isNaN(n)) return "N/A";
+  if (isNaN(n)) return t("common.notAvailable");
   return n >= 0 ? n.toFixed(2) : fallback;
 }
 
@@ -36,51 +42,55 @@ export function formatNumCensored(
  */
 export function formatCensored(
   val: number | null | undefined,
-  fallback = "< MT",
+  fallback = t("common.belowThreshold"),
 ): string | number {
   if (val === null || val === undefined || isNaN(val)) return fallback;
   return val >= 0 ? val : `< ${Math.abs(val)}`;
 }
 
 /**
- * Count display. Negative values -> fallback (default "< MT"). Null/NaN -> "N/A".
+ * Count display. Negative values -> fallback (default "< MT"). Null/NaN -> t("common.notAvailable").
  */
 export function formatCount(
   val: number | null | undefined,
-  fallback = "< MT",
+  fallback = t("common.belowThreshold"),
 ): string | number {
-  if (val === null || val === undefined || isNaN(val)) return "N/A";
+  if (val === null || val === undefined || isNaN(val))
+    return t("common.notAvailable");
   return val >= 0 ? val : fallback;
 }
 
-/** Percentage, 2 decimal places. Expects a fraction (0.5 -> "50.00%"). Null/NaN -> "N/A". */
+/** Percentage, 2 decimal places. Expects a fraction (0.5 -> "50.00%"). Null/NaN -> t("common.notAvailable"). */
 export function formatPct(val: number | null | undefined): string {
-  if (val === null || val === undefined || isNaN(val)) return "N/A";
+  if (val === null || val === undefined || isNaN(val))
+    return t("common.notAvailable");
   return `${(val * 100).toFixed(2)}%`;
 }
 
 /**
  * Statistical percentage with censoring. Negative values (below minimum threshold)
  * display as fallback (default "< MT"). Expects a fraction (0.5 -> "50.00 %").
- * Null/NaN -> "N/A".
+ * Null/NaN -> t("common.notAvailable").
  */
 export function formatPercentStat(
   val: number | null | undefined,
-  fallback = "< MT",
+  fallback = t("common.belowThreshold"),
 ): string {
-  if (val === null || val === undefined || isNaN(val)) return "N/A";
+  if (val === null || val === undefined || isNaN(val))
+    return t("common.notAvailable");
   return val >= 0 ? `${(val * 100).toFixed(2)} %` : fallback;
 }
 
-/** Standardized Mean Difference, 2 decimal places. Null/NaN -> "N/A". */
+/** Standardized Mean Difference, 2 decimal places. Null/NaN -> t("common.notAvailable"). */
 export function formatSmd(val: number | null | undefined): string {
-  if (val === null || val === undefined || isNaN(val)) return "N/A";
+  if (val === null || val === undefined || isNaN(val))
+    return t("common.notAvailable");
   return val.toFixed(2);
 }
 
-/** Large-number suffix formatter: 1234 -> "1.23k", 1_500_000 -> "1.50m". NaN -> "N/A". */
+/** Large-number suffix formatter: 1234 -> "1.23k", 1_500_000 -> "1.50m". NaN -> t("common.notAvailable"). */
 export function kmbFormatter(v: number): string {
-  if (isNaN(v)) return "N/A";
+  if (isNaN(v)) return t("common.notAvailable");
   if (v === 0) return "0";
   const abs = Math.abs(v);
   const ranges = [
@@ -126,7 +136,7 @@ export function formatDate(val: string | null | undefined): string {
   if (!val) return "";
   const d = new Date(val);
   if (isNaN(d.getTime())) return val;
-  return d.toLocaleDateString("en-US", {
+  return d.toLocaleDateString(formatLocale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -137,7 +147,7 @@ export function formatDateTime(val: string | null | undefined): string {
   if (!val) return "";
   const d = new Date(val);
   if (isNaN(d.getTime())) return val;
-  return d.toLocaleString("en-US", {
+  return d.toLocaleString(formatLocale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -153,7 +163,7 @@ export function formatTime(
   fallback = "—",
 ): string {
   if (!ts) return fallback;
-  return new Date(ts).toLocaleTimeString();
+  return new Date(ts).toLocaleTimeString(formatLocale);
 }
 
 /** @alias formatTime with empty-string fallback, for log entry timestamps. */

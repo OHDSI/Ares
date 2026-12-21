@@ -2,10 +2,10 @@
   <div class="flex flex-row items-center justify-between">
     <div>
       <p class="text-base font-medium leading-none">
-        Remember column selections
+        {{ $t("settings.persistColumnSelection.title") }}
       </p>
       <p class="setting-desc">
-        Save column visibility choices between sessions
+        {{ $t("settings.persistColumnSelection.description") }}
       </p>
     </div>
     <InputSwitch v-model="persistColumnSelection" />

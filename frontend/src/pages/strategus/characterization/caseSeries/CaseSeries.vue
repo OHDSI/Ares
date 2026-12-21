@@ -1,7 +1,9 @@
 <template>
   <div class="case-series">
     <div class="section">
-      <label class="field-label">Outcome</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.outcome")
+      }}</label>
       <OutcomeSelector
         v-model="selectedOutcome"
         :options="outcomeOptions"
@@ -10,7 +12,7 @@
 
       <div class="controls-row">
         <div>
-          <label class="field-label">Database</label>
+          <label class="field-label">{{ $t("common.database") }}</label>
           <Dropdown
             v-model="selectedDatabase"
             :options="availableDatabases"
@@ -20,7 +22,9 @@
           />
         </div>
         <div>
-          <label class="field-label">Time-at-risk</label>
+          <label class="field-label">{{
+            $t("strategus.characterization.columns.timeAtRisk")
+          }}</label>
           <Dropdown
             v-model="selectedTar"
             :options="tarOptions"
@@ -29,7 +33,9 @@
           />
         </div>
         <div>
-          <label class="field-label">Outcome washout</label>
+          <label class="field-label">{{
+            $t("strategus.characterization.columns.outcomeWashout")
+          }}</label>
           <Dropdown
             v-model="selectedWashout"
             :options="washoutOptions"
@@ -49,8 +55,12 @@
         targetName,
         lastGeneratedConfig.outcomeName,
         lastGeneratedConfig.selectedDatabaseName,
-        `TAR: ${lastGeneratedConfig.selectedTar}`,
-        `Washout: ${lastGeneratedConfig.selectedWashout}d`,
+        $t('strategus.characterization.context.tar', {
+          value: lastGeneratedConfig.selectedTar,
+        }),
+        $t('strategus.characterization.context.washout', {
+          days: lastGeneratedConfig.selectedWashout,
+        }),
       ]"
     />
 
@@ -68,10 +78,12 @@
       ]"
     >
       <div v-if="isFullscreen" class="section-header">
-        <h3>Case Series</h3>
+        <h3>
+          {{ $t("strategus.characterization.analyses.caseSeries.label") }}
+        </h3>
         <button
           class="fullscreen-btn"
-          title="Exit fullscreen (Esc)"
+          :title="$t('strategus.characterization.exitFullscreen')"
           @click="exitFullscreen"
         >
           <SvgIcon :path="mdiFullscreenExit" :size="18" />
@@ -102,7 +114,9 @@
     </div>
 
     <div v-else-if="!loading" class="section empty-state">
-      Select an outcome, database, TAR, and washout, then click Generate.
+      {{
+        $t("strategus.characterization.prompts.selectOutcomeDatabaseTarWashout")
+      }}
     </div>
 
     <ResultsLoader :loader-state="loaderState" />
@@ -110,6 +124,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import {
   ref,
   computed,
@@ -136,6 +151,8 @@ import SvgIcon from "@/shared/ui/svgIcon";
 import { mdiFullscreenExit } from "@mdi/js";
 import CsBinaryTable from "./csBinaryTable";
 import CsContinuousTable from "./csContinuousTable";
+
+const { t } = useI18n();
 
 const store = useStore();
 
@@ -173,8 +190,14 @@ const lastGeneratedConfig = ref(null);
 const activeResultTab = ref(0);
 watch(activeResultTab, (val) => updateUrl({ csView: val }));
 const resultTabs = [
-  { key: "binary", label: "Binary Features" },
-  { key: "continuous", label: "Continuous Features" },
+  {
+    key: "binary",
+    label: t("strategus.characterization.views.binaryFeatures"),
+  },
+  {
+    key: "continuous",
+    label: t("strategus.characterization.views.continuousFeatures"),
+  },
 ];
 
 const selectedOutcome = ref(null);
@@ -194,7 +217,7 @@ const outcomeName = computed(() => selectedOutcome.value?.cohortName ?? "");
 const selectedDatabaseName = computed(
   () =>
     availableDatabases.value.find((d) => d.id === selectedDatabase.value)
-      ?.name ?? ""
+      ?.name ?? "",
 );
 
 const availableDatabases = useAvailableDatabases(toRef(props, "targetRow"));
@@ -213,7 +236,7 @@ watch(
   () => props.targetRow,
   () => {
     showResults.value = false;
-  }
+  },
 );
 
 async function fetchBinaryCaseSeries(targetId, outcomeId, databaseId, tar) {
@@ -278,7 +301,7 @@ function pivotBinary(raw) {
     const row = map.get(key);
     const av = r.averageValue ?? 0;
     row[`sumValue_${r.type}`] =
-      av < 0 ? -Math.abs(r.sumValue ?? 0) : r.sumValue ?? 0;
+      av < 0 ? -Math.abs(r.sumValue ?? 0) : (r.sumValue ?? 0);
     row[`averageValue_${r.type}`] = av;
   }
   return [...map.values()];
@@ -372,26 +395,25 @@ async function generate() {
       (r) =>
         r.minPriorObservation === minObs &&
         r.casePostOutcomeDuration === postDur &&
-        r.casePreTargetDuration === preDur
+        r.casePreTargetDuration === preDur,
     );
     continuousRows.value = pivotedCont.filter(
       (r) =>
         r.minPriorObservation === minObs &&
         r.casePostOutcomeDuration === postDur &&
-        r.casePreTargetDuration === preDur
+        r.casePreTargetDuration === preDur,
     );
 
     binaryPhases.value = detectPhases(binaryRows.value, "sumValue");
     continuousPhases.value = detectPhases(continuousRows.value, "countValue");
 
     const N = counts[0]?.personCount ?? "?";
-    helpText.value = `Summary of ${N} cases: ${
-      preDur ?? "?"
-    }d before target index (pre-exposure), between target and outcome (during), and ${
-      postDur ?? "?"
-    }d after outcome (post-outcome). Min ${
-      minObs ?? "?"
-    }d prior observation required.`;
+    helpText.value = t("strategus.characterization.caseSeries.helpText", {
+      n: N,
+      preDays: preDur ?? "?",
+      postDays: postDur ?? "?",
+      minObs: minObs ?? "?",
+    });
 
     if (Date.now() - loadStart >= 600) {
       loaderState.value = "success";
@@ -415,8 +437,12 @@ async function generate() {
       databases: [selectedDatabaseName.value],
       ctxItems: [
         outcomeName.value,
-        `TAR: ${selectedTar.value}`,
-        `Washout: ${selectedWashout.value}d`,
+        t("strategus.characterization.context.tar", {
+          value: selectedTar.value,
+        }),
+        t("strategus.characterization.context.washout", {
+          days: selectedWashout.value,
+        }),
       ],
     });
   } catch {
@@ -450,7 +476,7 @@ onMounted(async () => {
   const url = props.initialUrlState;
   if (url?.outcomeId && outcomeOptions.value.length) {
     const match = outcomeOptions.value.find(
-      (o) => o.cohortId === url.outcomeId
+      (o) => o.cohortId === url.outcomeId,
     );
     if (match) selectedOutcome.value = match;
   }

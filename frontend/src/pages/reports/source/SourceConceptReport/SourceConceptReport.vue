@@ -1,7 +1,11 @@
 <template>
   <div class="flex flex-col gap-10" v-if="!store.getters.getErrors">
     <PageHeader
-      :title="`Data Source Release Comparison for ${store.getters.getData.conceptName}`"
+      :title="
+        $t('reports.source.sourceConcept.title', {
+          name: store.getters.getData.conceptName,
+        })
+      "
     >
       <template> <ReturnButton /> </template>
     </PageHeader>

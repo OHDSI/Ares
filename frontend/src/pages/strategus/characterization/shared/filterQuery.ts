@@ -1,3 +1,5 @@
+import { t } from "@/shared/i18n";
+
 export type FilterOperator = "=" | "!=" | "<" | ">" | "<=" | ">=" | "contains";
 
 export interface FilterClause {
@@ -28,7 +30,7 @@ function isIncompleteClause(text: string): boolean {
 }
 
 function parseClause(
-  text: string
+  text: string,
 ): { key: string; op: FilterOperator; value: string } | null {
   const m = text.trim().match(CLAUSE_RE);
   if (!m) return null;
@@ -62,7 +64,12 @@ export function parseFilterQuery(input: string): FilterParseResult {
     const parsed = parseClause(segments[i]);
     if (!parsed) {
       if (isIncompleteClause(segments[i])) return { clauses: [], error: null };
-      return { clauses: [], error: `Cannot parse: "${segments[i].trim()}"` };
+      return {
+        clauses: [],
+        error: t("strategus.characterization.filterQuery.cannotParse", {
+          clause: segments[i].trim(),
+        }),
+      };
     }
     clauses.push({ ...parsed, connector: i === 0 ? "and" : connectors[i - 1] });
   }
@@ -72,7 +79,7 @@ export function parseFilterQuery(input: string): FilterParseResult {
 
 function evaluateClause(
   row: Record<string, unknown>,
-  clause: FilterClause
+  clause: FilterClause,
 ): boolean {
   const rawVal = row[clause.key];
   if (rawVal === undefined || rawVal === null) return false;
@@ -124,7 +131,7 @@ export function normalizeName(name: string): string {
 
 export function translateClauses(
   result: FilterParseResult,
-  keyMap: Record<string, string>
+  keyMap: Record<string, string>,
 ): FilterParseResult {
   if (result.error !== null || !Object.keys(keyMap).length) return result;
   return {
@@ -135,7 +142,7 @@ export function translateClauses(
 
 export function applyFilterQuery(
   rows: Record<string, unknown>[],
-  result: FilterParseResult
+  result: FilterParseResult,
 ): Record<string, unknown>[] {
   if (result.error !== null || result.clauses.length === 0) return rows;
 
@@ -153,7 +160,7 @@ export function applyFilterQuery(
 export function applyFilterMatchMode(
   rowVal: unknown,
   filterVal: string,
-  matchMode: string
+  matchMode: string,
 ): boolean {
   if (rowVal === undefined || rowVal === null) return false;
   const rowStr = String(rowVal).toLowerCase();

@@ -1,8 +1,11 @@
 <template>
-  <Panel header="Observation over Time" :loading="!store.getters.getData">
+  <Panel
+    :header="$t('reports.release.observationPeriod.observationOverTime')"
+    :loading="!store.getters.getData"
+  >
     <template #icons>
       <ChartHeader
-        title="Observation over Time"
+        :title="$t('reports.release.observationPeriod.observationOverTime')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -25,19 +28,25 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="DATE" field="DATE">
+          <Column sortable :header="$t('common.columnNames.DATE')" field="DATE">
             <template #body="slotProps">
               <div>
                 {{
                   slotProps.data.DATE
-                    ? slotProps.data.DATE.toLocaleDateString()
-                    : "no data"
+                    ? slotProps.data.DATE.toLocaleDateString(formatLocale)
+                    : $t("reports.release.observationPeriod.noDataLowercase")
                 }}
               </div>
             </template>
@@ -45,7 +54,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="# of People"
+            :header="$t('reports.release.observationPeriod.numOfPeople')"
             field="COUNT_VALUE"
           >
             <template #body="slotProps">
@@ -62,7 +71,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="% of Population"
+            :header="$t('reports.release.observationPeriod.pctOfPopulation')"
             field="PERCENT_VALUE"
           >
             <template #body="slotProps">
@@ -85,7 +94,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(
@@ -101,6 +110,7 @@
 </template>
 
 <script setup lang="ts">
+import { formatLocale } from "@/shared/i18n";
 import { links } from "@/shared/config/links";
 import { useStore } from "vuex";
 import * as listeners from "@/pages/model/lib/listeners";

@@ -1,5 +1,8 @@
 <template>
-  <Panel header="Drug Domain Stratification by Drug Type" v-if="showChart">
+  <Panel
+    :header="$t('reports.release.domainTable.stratificationByDrugType')"
+    v-if="showChart"
+  >
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -15,19 +18,31 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Concept ID" field="CONCEPT_ID"> </Column>
-          <Column sortable header="CONCEPT_NAME" field="CONCEPT_NAME"> </Column>
+          <Column sortable :header="$t('common.conceptId')" field="CONCEPT_ID">
+          </Column>
+          <Column
+            sortable
+            :header="$t('common.columnNames.CONCEPT_NAME')"
+            field="CONCEPT_NAME"
+          >
+          </Column>
           <Column
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="# Records"
+            :header="$t('reports.release.domainTable.numRecords')"
             field="RECORD_COUNT"
           >
           </Column>
@@ -39,7 +54,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

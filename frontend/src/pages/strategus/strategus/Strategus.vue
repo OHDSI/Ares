@@ -66,7 +66,7 @@
           rel="noopener noreferrer"
           class="nav-item"
           v-tooltip.right="{
-            value: 'Study Protocol',
+            value: $t('strategus.shared.studyProtocol'),
             disabled: sidebarOpen,
             pt: {
               root: '',
@@ -76,7 +76,9 @@
           }"
         >
           <i class="pi pi-file" />
-          <span class="nav-label">Study Protocol</span>
+          <span class="nav-label">{{
+            $t("strategus.shared.studyProtocol")
+          }}</span>
         </a>
       </nav>
     </aside>
@@ -91,7 +93,11 @@
         </Transition>
       </template>
       <div v-else class="schema-loading">
-        <BlackHoleLoader state="loading" text="Connecting..." size="md" />
+        <BlackHoleLoader
+          state="loading"
+          :text="$t('strategus.home.connecting')"
+          size="md"
+        />
       </div>
     </main>
   </div>
@@ -108,6 +114,7 @@ import {
   nextTick,
 } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { useI18n } from "vue-i18n";
 import { useStore } from "vuex";
 import Dropdown from "primevue/dropdown";
 
@@ -120,6 +127,7 @@ import {
 } from "@/shared/api/aresApi/services/strategusService";
 import BlackHoleLoader from "@/shared/ui/blackHoleLoader";
 
+const { t } = useI18n();
 const router = useRouter();
 const route = useRoute();
 const store = useStore();
@@ -219,19 +227,19 @@ watch(selectedSchema, (schema) => {
 const sections = [
   {
     key: "datasources",
-    label: "Data Sources",
+    label: t("common.dataSources"),
     icon: "pi pi-database",
     component: markRaw(DataSources),
   },
   {
     key: "characterization",
-    label: "Characterization",
+    label: t("strategus.shared.characterization"),
     icon: "pi pi-chart-bar",
     component: markRaw(Characterization),
   },
   {
     key: "cohorts",
-    label: "Cohorts",
+    label: t("common.cohorts"),
     icon: "pi pi-users",
     component: markRaw(CohortGenerator),
   },

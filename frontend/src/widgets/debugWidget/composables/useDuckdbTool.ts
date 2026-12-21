@@ -1,3 +1,4 @@
+import { formatLocale } from "@/shared/i18n";
 import { ref, computed, onUnmounted, type Ref } from "vue";
 import {
   duckdbHistory,
@@ -29,7 +30,7 @@ export function useDuckdbTool(intervalSec: Ref<number>) {
     if (newEntries.length) {
       duckdbHistoryEntries.value.push(...newEntries);
       duckdbHistoryCursor.value = duckdbHistory.length;
-      duckdbLastUpdated.value = new Date().toLocaleTimeString();
+      duckdbLastUpdated.value = new Date().toLocaleTimeString(formatLocale);
     }
   }
 

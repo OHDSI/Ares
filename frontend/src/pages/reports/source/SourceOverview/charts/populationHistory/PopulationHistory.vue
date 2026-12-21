@@ -1,8 +1,8 @@
 <template>
-  <Panel header="Population History">
+  <Panel :header="$t('reports.source.populationHistory.title')">
     <template #icons>
       <ChartHeader
-        title="Population History"
+        :title="$t('reports.source.populationHistory.title')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -25,16 +25,23 @@
           size="small"
           :value="releases"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column field="dqd_execution_date" header="Date"> </Column>
+          <Column field="dqd_execution_date" :header="$t('common.date')">
+          </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Population"
+            :header="$t('common.population')"
             field="count_person"
           >
             <template #body="slotProps">
@@ -42,7 +49,7 @@
                 {{
                   slotProps.data.count_person
                     ? formatComma(slotProps.data.count_person)
-                    : "No data"
+                    : $t("reports.source.shared.noData")
                 }}
               </div>
             </template>
@@ -57,7 +64,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(store.getters.getQueryIndex.CDM_SOURCE[0]),

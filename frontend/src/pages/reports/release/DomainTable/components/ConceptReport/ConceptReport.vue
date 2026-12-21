@@ -8,7 +8,7 @@
             class="network-btn inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap"
           >
             <svg-icon type="mdi" :path="mdiCheckNetwork" />
-            <span>Network Report</span>
+            <span>{{ $t("reports.release.domainTable.networkReport") }}</span>
           </button>
         </div>
       </template>
@@ -73,19 +73,25 @@ import InfoPanel from "@/widgets/infoPanel";
 import PageHeader from "@/shared/ui/pageHeader";
 import { mdiCheckNetwork } from "@mdi/js";
 import SvgIcon from "@/shared/ui/svgIcon";
+import { useI18n } from "vue-i18n";
 
+const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const store = useStore();
 
-const title = store.getters.getData.conceptName || "Report name unknown";
+const title =
+  store.getters.getData.conceptName ||
+  t("reports.release.domainTable.reportNameUnknown");
 const conceptId = store.getters.getData.conceptId;
 
 const getPercentWithValues = computed((): string => {
   const missingData = store.getters.getData.domainSummary.filter(
-    (data) => data.CONCEPT_ID === route.params.concept
+    (data) => data.CONCEPT_ID === route.params.concept,
   )[0].PERCENT_MISSING_VALUES;
-  return missingData ? `${((1 - missingData) * 100).toFixed(2)}%` : "No data";
+  return missingData
+    ? `${((1 - missingData) * 100).toFixed(2)}%`
+    : t("reports.release.domainTable.noData");
 });
 
 const navigateToDataQuality = function () {

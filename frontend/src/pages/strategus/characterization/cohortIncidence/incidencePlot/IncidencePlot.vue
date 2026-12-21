@@ -1,30 +1,43 @@
 <template>
   <div class="plot-filters">
     <div>
-      <label class="field-label">Database</label>
+      <label class="field-label">{{ $t("common.database") }}</label>
       <MultiSelect
         v-model="plotDatabases"
         :options="uniqueDatabases"
-        placeholder="All"
+        :placeholder="$t('common.all')"
         filter
         display="chip"
         class="w-full"
       />
     </div>
     <div>
-      <label class="field-label">Outcome</label>
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.outcome")
+      }}</label>
       <MultiSelect
         v-model="plotOutcomes"
         :options="uniqueOutcomeNames"
-        placeholder="All"
+        :placeholder="$t('common.all')"
         filter
         display="chip"
         class="w-full"
       />
     </div>
     <div>
-      <label class="field-label">X-Axis</label>
-      <Dropdown v-model="plotXAxis" :options="['Age', 'Year']" class="w-full" />
+      <label class="field-label">{{
+        $t("strategus.characterization.columns.xAxis")
+      }}</label>
+      <Dropdown
+        v-model="plotXAxis"
+        :options="[
+          { label: $t('common.age'), value: 'Age' },
+          { label: $t('common.year'), value: 'Year' },
+        ]"
+        optionLabel="label"
+        optionValue="value"
+        class="w-full"
+      />
     </div>
     <div class="strat-checks">
       <div>
@@ -32,14 +45,18 @@
           v-model="plotSexStratify"
           :binary="true"
           inputId="plotSex"
-        /><label for="plotSex">Sex stratify</label>
+        /><label for="plotSex">{{
+          $t("strategus.characterization.incidence.sexStratify")
+        }}</label>
       </div>
       <div>
         <Checkbox
           v-model="plotFixedY"
           :binary="true"
           inputId="plotFixed"
-        /><label for="plotFixed">Fixed y-scale</label>
+        /><label for="plotFixed">{{
+          $t("strategus.characterization.incidence.fixedYScale")
+        }}</label>
       </div>
     </div>
   </div>
@@ -92,14 +109,14 @@ function writeCipUrl() {
 
 watch(
   [plotDatabases, plotOutcomes, plotXAxis, plotSexStratify, plotFixedY],
-  writeCipUrl
+  writeCipUrl,
 );
 
 const uniqueDatabases = computed(() =>
-  [...new Set(props.data.map((r) => r.databaseName))].sort()
+  [...new Set(props.data.map((r) => r.databaseName))].sort(),
 );
 const uniqueOutcomeNames = computed(() =>
-  [...new Set(props.data.map((r) => r.outcomeName))].sort()
+  [...new Set(props.data.map((r) => r.outcomeName))].sort(),
 );
 
 const plotData = computed(() => {
@@ -107,11 +124,11 @@ const plotData = computed(() => {
 
   if (plotXAxis.value === "Age") {
     data = data.filter(
-      (r) => r.ageGroupName !== "Any" && r.startYear === "Any"
+      (r) => r.ageGroupName !== "Any" && r.startYear === "Any",
     );
   } else {
     data = data.filter(
-      (r) => r.ageGroupName === "Any" && r.startYear !== "Any"
+      (r) => r.ageGroupName === "Any" && r.startYear !== "Any",
     );
   }
 
@@ -127,7 +144,7 @@ const plotData = computed(() => {
 });
 
 const plotChartHeight = computed(() =>
-  cohortIncidenceChartHeight(plotData.value)
+  cohortIncidenceChartHeight(plotData.value),
 );
 
 const plotChartSpec = computed(
@@ -138,7 +155,7 @@ const plotChartSpec = computed(
         plotXAxis: plotXAxis.value,
         plotSexStratify: plotSexStratify.value,
         plotFixedY: plotFixedY.value,
-      })
+      }),
 );
 
 watch(
@@ -155,7 +172,7 @@ watch(
     plotDatabases.value = [];
     plotOutcomes.value = [];
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 onMounted(async () => {

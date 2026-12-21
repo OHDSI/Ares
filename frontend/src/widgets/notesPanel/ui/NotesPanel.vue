@@ -1,7 +1,7 @@
 <template>
   <div class="notes-panel">
     <div class="notes-panel-header">
-      <span class="notes-panel-label">Notes</span>
+      <span class="notes-panel-label">{{ $t("common.notes") }}</span>
       <span class="notes-panel-count">{{ notes.length }}</span>
     </div>
     <div v-if="notes.length" class="notes-scroll">
@@ -10,7 +10,9 @@
         :key="note.id ?? note.createdAt"
         class="note-card"
       >
-        <div class="note-card-title">{{ note.title || "Untitled" }}</div>
+        <div class="note-card-title">
+          {{ note.title || $t("widgets.notes.untitled") }}
+        </div>
         <p class="note-card-desc">{{ note.description }}</p>
         <div class="note-card-meta">
           <span>{{ note.createdBy }}</span>
@@ -19,7 +21,9 @@
         </div>
       </div>
     </div>
-    <div v-else class="notes-empty">No notes for this selection.</div>
+    <div v-else class="notes-empty">
+      {{ $t("widgets.notes.noNotes") }}
+    </div>
   </div>
 </template>
 
@@ -27,6 +31,7 @@
 import { computed } from "vue";
 import { useStore } from "vuex";
 import { Note } from "@/shared/interfaces/Annotations";
+import { formatLocale } from "@/shared/i18n";
 
 interface Props {
   notes: Note[];
@@ -42,7 +47,7 @@ const notes = computed(() => {
 
 function formatDate(ts: number): string {
   if (!ts) return "";
-  return new Date(ts).toLocaleString(undefined, {
+  return new Date(ts).toLocaleString(formatLocale, {
     dateStyle: "short",
     timeStyle: "short",
   });

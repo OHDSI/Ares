@@ -1,10 +1,12 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div class="help">Help and information</div>
+  <div class="help">
+    {{ $t("strategus.patientPrediction.helpAndInformation") }}
+  </div>
   <div class="Options">
-    <Dropdown>Target</Dropdown>
-    <Dropdown>Outcome</Dropdown>
+    <Dropdown>{{ $t("strategus.patientPrediction.target") }}</Dropdown>
+    <Dropdown>{{ $t("strategus.patientPrediction.outcome") }}</Dropdown>
   </div>
 
   <div class="selected">

@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 export default function getEChartsRecordsByUnit({ data = [] }) {
   const domainCosts = data.reduce((acc, d) => {
     const CONCEPT_NAME = d?.CONCEPT_NAME;
@@ -21,15 +22,21 @@ export default function getEChartsRecordsByUnit({ data = [] }) {
     tooltip: {
       trigger: "item",
       formatter: ({ seriesName, data }) =>
-        `Domain: ${seriesName}<br/>Percent: ${(data.value * 100).toFixed(
-          2
-        )}%<br/>Cost: ${data.TOTAL_COST.toLocaleString()}`,
+        [
+          t("reports.release.domainTable.domainValue", { value: seriesName }),
+          t("reports.release.domainTable.percentValue", {
+            value: (data.value * 100).toFixed(2),
+          }),
+          t("reports.release.domainTable.costValue", {
+            value: data.TOTAL_COST.toLocaleString(formatLocale),
+          }),
+        ].join("<br/>"),
     },
     legend: {
       orient: "horizontal",
       top: "2%",
       title: {
-        text: "Domain",
+        text: t("common.domain"),
       },
       type: "scroll",
     },
@@ -42,7 +49,7 @@ export default function getEChartsRecordsByUnit({ data = [] }) {
     },
     xAxis: {
       type: "value",
-      name: "% of Records",
+      name: t("reports.release.domainTable.pctOfRecords"),
       interval: 0.04,
       nameGap: 30,
       nameLocation: "middle",

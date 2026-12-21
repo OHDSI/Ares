@@ -8,7 +8,13 @@
     v-model:filters="filters"
     :value="checks"
     paginator
-    currentPageReportTemplate="{first} to {last} of {totalRecords}"
+    :currentPageReportTemplate="
+      $t('common.pageReport', {
+        first: '{first}',
+        last: '{last}',
+        totalRecords: '{totalRecords}',
+      })
+    "
     paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
     :rows="10"
     filterDisplay="row"
@@ -32,7 +38,7 @@
             unstyled
             :value="route.query.search"
             @update:modelValue="debouncedSearch"
-            placeholder="Search in Table"
+            :placeholder="$t('common.searchInTable')"
           />
         </InputGroup>
         <ColumnSelector
@@ -43,7 +49,9 @@
         />
       </div>
     </template>
-    <template #empty> No matching rows </template>
+    <template #empty>
+      {{ $t("reports.release.dataQuality.results.noMatchingRows") }}
+    </template>
     <Column
       unstyled
       :hidden="!columnsToDisplay.includes('failed')"
@@ -52,7 +60,7 @@
       :show-filter-menu="false"
       :show-clear-button="false"
       field="failed"
-      header="Status"
+      :header="$t('reports.release.dataQuality.results.status')"
     >
       <template #body="{ data }">
         {{ data.failed }}
@@ -65,7 +73,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="statusOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         ></MultiSelect>
@@ -76,7 +84,7 @@
       :show-clear-button="false"
       :hidden="!columnsToDisplay.includes('cdmTableName')"
       sortable
-      header="Table"
+      :header="$t('common.table')"
       filterField="cdmTableName"
     >
       <template #body="{ data }">
@@ -92,7 +100,7 @@
           @change="filterCallback()"
           :options="cdmTableNamesOptions"
           :maxSelectedLabels="2"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -111,7 +119,7 @@
       sortable
       field="cdmFieldName"
       filter-field="cdmFieldName"
-      header="Field"
+      :header="$t('reports.release.dataQuality.results.field')"
       style="min-width: 12rem; text-align: end"
     >
       <template #body="{ data }">
@@ -123,7 +131,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="cdmFieldNameOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -140,7 +148,7 @@
       sortable
       filter-field="checkName"
       field="checkName"
-      header="Check"
+      :header="$t('reports.release.dataQuality.results.check')"
       style="text-align: end; min-width: 12rem"
       :pt="{ headerContent: 'justify-end' }"
     >
@@ -154,7 +162,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="checkNameOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -173,7 +181,7 @@
       sortable
       filter-field="category"
       field="category"
-      header="Category"
+      :header="$t('common.category')"
     >
       <template #body="{ data }">
         {{ data.category }}
@@ -185,7 +193,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="categoryOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -204,10 +212,14 @@
       sortable
       filter-field="subcategory"
       field="subcategory"
-      header="Subcategory"
+      :header="$t('reports.release.dataQuality.results.subcategory')"
     >
       <template #body="slotProps">
-        {{ slotProps.data.subcategory ? slotProps.data.subcategory : "None" }}
+        {{
+          slotProps.data.subcategory
+            ? slotProps.data.subcategory
+            : $t("reports.release.dataQuality.results.none")
+        }}
       </template>
       <template #filter="{ filterModel, filterCallback }">
         <MultiSelect
@@ -216,7 +228,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="subcategoryOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -235,7 +247,7 @@
       sortable
       filter-field="context"
       field="context"
-      header="Context"
+      :header="$t('reports.release.dataQuality.results.context')"
     >
       <template #body="{ data }">
         {{ data.context }}
@@ -247,7 +259,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="contextsOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -266,7 +278,7 @@
       sortable
       filter-field="checkLevel"
       field="checkLevel"
-      header="Check Level"
+      :header="$t('reports.release.dataQuality.results.checkLevel')"
     >
       <template #filter="{ filterModel, filterCallback }">
         <MultiSelect
@@ -275,7 +287,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="checkLevelOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -294,7 +306,7 @@
       sortable
       filter-field="notesValue"
       field="notesValue"
-      header="Notes"
+      :header="$t('common.notes')"
     >
       <template #filter="{ filterModel, filterCallback }">
         <MultiSelect
@@ -303,7 +315,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="notesValueOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -322,7 +334,7 @@
       sortable
       filter-field="isError"
       field="isError"
-      header="Error"
+      :header="$t('reports.release.dataQuality.results.error')"
     >
       <template #filter="{ filterModel, filterCallback }">
         <MultiSelect
@@ -331,7 +343,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="isErrorOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -350,7 +362,7 @@
       sortable
       filter-field="notApplicable"
       field="notApplicable"
-      header="Not Applicable"
+      :header="$t('reports.release.dataQuality.results.notApplicable')"
     >
       <template #filter="{ filterModel, filterCallback }">
         <MultiSelect
@@ -359,7 +371,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="notApplicableOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -376,7 +388,7 @@
       :hidden="!columnsToDisplay.includes('checkDescription')"
       sortable
       field="checkDescription"
-      header="Description"
+      :header="$t('common.description')"
     >
       <template #body="slotProps">
         {{ renderDescription(slotProps.data) }}
@@ -388,7 +400,7 @@
       :hidden="!columnsToDisplay.includes('pctViolatedRows')"
       sortable
       field="pctViolatedRows"
-      header="% Records Failed"
+      :header="$t('reports.release.dataQuality.results.percentRecordsFailed')"
     >
       <template #body="slotProps">
         <div class="text-right">
@@ -402,7 +414,7 @@
       :hidden="!columnsToDisplay.includes('numViolatedRows')"
       sortable
       field="numViolatedRows"
-      header="# Records Failed"
+      :header="$t('reports.release.dataQuality.results.recordsFailed')"
     >
       <template #body="slotProps">
         {{ formatComma(slotProps.data.numViolatedRows) }}
@@ -414,7 +426,7 @@
       :hidden="!columnsToDisplay.includes('numDenominatorRows')"
       sortable
       field="numDenominatorRows"
-      header="# Total Records"
+      :header="$t('reports.release.dataQuality.results.totalRecords')"
     >
       <template #body="slotProps">
         <div class="text-right">
@@ -428,7 +440,7 @@
       :hidden="!columnsToDisplay.includes('executionTime')"
       sortable
       field="executionTime"
-      header="Execution Duration"
+      :header="$t('reports.release.dataQuality.results.executionDuration')"
     >
     </Column>
     <Column
@@ -451,7 +463,7 @@
           v-model="filterModel.value"
           @change="filterCallback()"
           :options="deltaOptions"
-          placeholder="Select One"
+          :placeholder="$t('common.selectOne')"
           class="p-column-filter w-full"
           style="min-width: 12rem"
         >
@@ -484,41 +496,64 @@
           <tbody>
             <tr>
               <td>
-                <h3 class="font-bold" cols="2">Check Name</h3>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.checkName") }}
+                </h3>
               </td>
               <td>
                 <p>{{ slotProps.data.checkName }}</p>
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold">Description</h3></td>
+              <td>
+                <h3 class="font-bold">{{ $t("common.description") }}</h3>
+              </td>
               <td>
                 <div>
-                  {{ slotProps.data.checkDescription }} (threshold
-                  {{ slotProps.data.thresholdValue }}%)
+                  {{
+                    $t(
+                      "reports.release.dataQuality.results.descriptionWithThreshold",
+                      {
+                        description: slotProps.data.checkDescription,
+                        value: slotProps.data.thresholdValue,
+                      },
+                    )
+                  }}
                 </div>
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold" cols="2">Threshold</h3></td>
+              <td>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.threshold") }}
+                </h3>
+              </td>
               <td>
                 <p>{{ slotProps.data.thresholdValue }}</p>
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold" cols="2">Notes</h3></td>
+              <td>
+                <h3 class="font-bold" cols="2">{{ $t("common.notes") }}</h3>
+              </td>
               <td>
                 <p>{{ slotProps.data.notesValue }}</p>
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold" cols="2">Check Level</h3></td>
+              <td>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.checkLevel") }}
+                </h3>
+              </td>
               <td>
                 <p>{{ slotProps.data.checkLevel }}</p>
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold" cols="2">Table</h3></td>
+              <td>
+                <h3 class="font-bold" cols="2">{{ $t("common.table") }}</h3>
+              </td>
               <td>
                 <p>
                   <a
@@ -533,7 +568,9 @@
             </tr>
             <tr>
               <td>
-                <h3 class="font-bold" cols="2">Field</h3>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.field") }}
+                </h3>
               </td>
               <td>
                 <p>{{ slotProps.data.cdmFieldName }}</p>
@@ -541,7 +578,9 @@
             </tr>
             <tr>
               <td>
-                <h3 class="font-bold" cols="2">Concept Id</h3>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.conceptId") }}
+                </h3>
               </td>
               <td>
                 <p>
@@ -557,47 +596,75 @@
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold" cols="2">Unit Concept Id</h3></td>
+              <td>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.unitConceptId") }}
+                </h3>
+              </td>
               <td>
                 <p>{{ slotProps.data.UNIT_conceptId }}</p>
               </td>
             </tr>
             <tr>
               <td>
-                <h3 class="font-bold" cols="2"># Rows Violated</h3>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.rowsViolated") }}
+                </h3>
               </td>
               <td>
                 <p>{{ slotProps.data.numViolatedRows }}</p>
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold" cols="2"># Rows Total</h3></td>
+              <td>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.rowsTotal") }}
+                </h3>
+              </td>
               <td>
                 <p>{{ slotProps.data.numDenominatorRows }}</p>
               </td>
             </tr>
             <tr>
               <td>
-                <h3 class="font-bold" cols="2">% Rows Violated</h3>
+                <h3 class="font-bold" cols="2">
+                  {{
+                    $t(
+                      "reports.release.dataQuality.results.percentRowsViolated",
+                    )
+                  }}
+                </h3>
               </td>
               <td>
                 <p>{{ (slotProps.data.pctViolatedRows * 100).toFixed(2) }} %</p>
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold" cols="2">Execution Time</h3></td>
+              <td>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.executionTime") }}
+                </h3>
+              </td>
               <td>
                 <p>{{ slotProps.data.executionTime }}</p>
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold" cols="2">Errors</h3></td>
+              <td>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.errors") }}
+                </h3>
+              </td>
               <td>
                 <p>{{ slotProps.data.ERROR }}</p>
               </td>
             </tr>
             <tr>
-              <td><h3 class="font-bold" cols="2">SQL Query</h3></td>
+              <td>
+                <h3 class="font-bold" cols="2">
+                  {{ $t("reports.release.dataQuality.results.sqlQuery") }}
+                </h3>
+              </td>
               <td>
                 <Codemirror
                   :model-value="slotProps.data.queryText"
@@ -614,6 +681,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { links } from "@/shared/config/links";
 import { useStore } from "vuex";
 import { computed, onBeforeMount, Ref, ref, watch } from "vue";
@@ -638,6 +706,7 @@ import { UPDATE_COLUMN_SELECTION } from "@/widgets/settings/model/store/actions.
 import { formatComma } from "@/shared/lib/formatters";
 import { getValuesArray } from "@/shared/lib/utils";
 
+const { t } = useI18n();
 const store = useStore();
 const route = useRoute();
 const router = useRouter();
@@ -710,119 +779,119 @@ const expanded = ref([]);
 
 const headers = ref({
   failed: {
-    label: "Status",
+    label: t("reports.release.dataQuality.results.status"),
     sortable: true,
     key: "failed",
     show: true,
     default: true,
   },
   delta: {
-    label: "Delta",
+    label: t("reports.release.dataQuality.results.delta"),
     sortable: true,
     key: "delta",
     show: true,
     default: true,
   },
   cdmTableName: {
-    label: "Table",
+    label: t("common.table"),
     sortable: true,
     key: "cdmTableName",
     show: true,
     default: true,
   },
   isError: {
-    label: "Error",
+    label: t("reports.release.dataQuality.results.error"),
     sortable: true,
     key: "isError",
     show: false,
     default: false,
   },
   notApplicable: {
-    label: "Not Applicable",
+    label: t("reports.release.dataQuality.results.notApplicable"),
     sortable: true,
     key: "notApplicable",
     show: false,
     default: false,
   },
   cdmFieldName: {
-    label: "Field",
+    label: t("reports.release.dataQuality.results.field"),
     sortable: true,
     key: "cdmFieldName",
     show: false,
     default: false,
   },
   checkName: {
-    label: "Check",
+    label: t("reports.release.dataQuality.results.check"),
     sortable: true,
     key: "checkName",
     show: false,
     default: false,
   },
   category: {
-    label: "Category",
+    label: t("common.category"),
     sortable: true,
     key: "category",
     show: false,
     default: false,
   },
   subcategory: {
-    label: "Subcategory",
+    label: t("reports.release.dataQuality.results.subcategory"),
     sortable: true,
     key: "subcategory",
     show: false,
     default: false,
   },
   context: {
-    label: "Context",
+    label: t("reports.release.dataQuality.results.context"),
     sortable: true,
     key: "context",
     show: false,
     default: false,
   },
   checkLevel: {
-    label: "Level",
+    label: t("reports.release.dataQuality.results.level"),
     sortable: true,
     key: "checkLevel",
     show: false,
     default: false,
   },
   notesValue: {
-    label: "Notes",
+    label: t("common.notes"),
     sortable: true,
     key: "notesValue",
     show: false,
     default: false,
   },
   checkDescription: {
-    label: "Description",
+    label: t("common.description"),
     sortable: true,
     key: "checkDescription",
     show: true,
     default: true,
   },
   pctViolatedRows: {
-    label: "% Records Failed",
+    label: t("reports.release.dataQuality.results.percentRecordsFailed"),
     sortable: true,
     key: "pctViolatedRows",
     show: true,
     default: true,
   },
   numViolatedRows: {
-    label: "# Records Failed",
+    label: t("reports.release.dataQuality.results.recordsFailed"),
     sortable: true,
     key: "numViolatedRows",
     show: true,
     default: true,
   },
   numDenominatorRows: {
-    label: "# Total Records",
+    label: t("reports.release.dataQuality.results.totalRecords"),
     sortable: true,
     key: "numDenominatorRows",
     show: false,
     default: false,
   },
   executionTime: {
-    label: "Execution Duration",
+    label: t("reports.release.dataQuality.results.executionDuration"),
     sortable: true,
     key: "executionTime",
     show: false,
@@ -860,11 +929,16 @@ const getConceptDrilldown = function (item) {
   };
 };
 const renderDescription = function (d) {
-  let thresholdMessage = "";
   if (d.thresholdValue != undefined) {
-    thresholdMessage = " (Threshold=" + d.thresholdValue + "%).";
+    return t(
+      "reports.release.dataQuality.results.descriptionThresholdSentence",
+      {
+        description: d.checkDescription,
+        value: d.thresholdValue,
+      },
+    );
   }
-  return d.checkDescription + thresholdMessage;
+  return d.checkDescription;
 };
 const renderPercentPassed = function (d): string | number {
   return d.pctViolatedRows ? (d.pctViolatedRows * 100).toFixed(2) : 0;

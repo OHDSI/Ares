@@ -9,7 +9,7 @@
       type="mdi"
       :path="mdiArrowLeft"
     ></svg-icon>
-    <span class="uppercase text-white text-base">Back</span>
+    <span class="uppercase text-white text-base">{{ $t("shared.back") }}</span>
   </Button>
 </template>
 

@@ -3,30 +3,35 @@
     <template #header>
       <div>
         <h2 class="text-xs font-semibold uppercase tracking-widest opacity-50">
-          Settings
+          {{ $t("settings.title") }}
         </h2>
       </div>
     </template>
     <div class="settings-content">
       <div class="section-card">
-        <span class="section-label">Account</span>
+        <span class="section-label">{{ $t("settings.sections.account") }}</span>
         <UserAccount />
       </div>
 
       <div class="section-card">
-        <span class="section-label">Data settings</span>
+        <span class="section-label">{{
+          $t("settings.sections.dataSettings")
+        }}</span>
         <FavoriteSources class="w-full" />
       </div>
 
       <div class="section-card">
-        <span class="section-label">Charts</span>
+        <span class="section-label">{{ $t("settings.sections.charts") }}</span>
         <ToggleBaseLine />
         <ToggleMinMax />
         <ColorSchemeSelector />
       </div>
 
       <div class="section-card">
-        <span class="section-label">Appearance</span>
+        <span class="section-label">{{
+          $t("settings.sections.appearance")
+        }}</span>
+        <LanguageSelector />
         <ToggleDarkMode />
         <StickyNavBar />
         <TableStrippedRowsToggle />
@@ -35,13 +40,17 @@
       </div>
 
       <div class="section-card">
-        <span class="section-label">Annotations</span>
+        <span class="section-label">{{
+          $t("settings.sections.annotations")
+        }}</span>
         <ToggleDefaultAnnotatonsMode />
         <ToggleDefaultNotesMode />
       </div>
 
       <div class="section-card">
-        <span class="section-label">Developer</span>
+        <span class="section-label">{{
+          $t("settings.sections.developer")
+        }}</span>
         <ToggleDevWidget />
       </div>
     </div>
@@ -56,6 +65,7 @@ export default {
 
 <script setup lang="ts">
 import ToggleDarkMode from "./components/toggleDarkMode";
+import LanguageSelector from "./components/languageSelector";
 import ToggleBaseLine from "./components/toggleBaseLine";
 import ToggleMinMax from "./components/toggleMinMax";
 import ToggleDefaultAnnotatonsMode from "./components/toggleDefaultAnnotationsMode";

@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Race">
+  <Panel :header="$t('common.race')">
     <Echarts
       id="viz-race"
       :data="data"

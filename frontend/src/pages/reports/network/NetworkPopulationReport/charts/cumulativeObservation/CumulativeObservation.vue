@@ -1,5 +1,5 @@
 <template>
-  <Panel header="Cumulative Observation">
+  <Panel :header="$t('reports.network.population.cumulativeObservation')">
     <template #icons>
       <ChartHeader table-toggle @table-toggled="toggleTable" />
     </template>
@@ -15,18 +15,29 @@
           size="small"
           :value="data"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column field="DATA_SOURCE_KEY" header="Source"> </Column>
+          <Column field="DATA_SOURCE_KEY" :header="$t('common.source')">
+          </Column>
 
-          <Column field="YEARS" header="Years of Observation"> </Column>
+          <Column
+            field="YEARS"
+            :header="$t('reports.network.population.yearsOfObservation')"
+          >
+          </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="% of Population"
+            :header="$t('reports.network.common.percentOfPopulation')"
             field="PERCENT_PEOPLE"
           >
             <template #body="slotProps">
@@ -34,7 +45,7 @@
                 {{
                   slotProps.data.PERCENT_PEOPLE
                     ? formatPercent(slotProps.data.PERCENT_PEOPLE)
-                    : "No data"
+                    : $t("reports.network.common.noData")
                 }}
               </div>
             </template>
@@ -48,7 +59,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

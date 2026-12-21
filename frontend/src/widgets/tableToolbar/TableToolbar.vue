@@ -15,7 +15,7 @@
         <InputText
           :model-value="search"
           unstyled
-          placeholder="Search... or : col op value"
+          :placeholder="$t('widgets.tableToolbar.searchPlaceholder')"
           class="rounded-r-lg"
           @update:model-value="$emit('update:search', $event)"
           @keydown="handleKeyDown"
@@ -39,16 +39,22 @@
     <slot />
 
     <div class="toolbar-actions">
-      <Tooltip text="Columns">
+      <Tooltip :text="$t('widgets.tableToolbar.columns')">
         <ColumnSelector
           :model-value="columns"
           :options="columnOptions"
-          placeholder="Select columns"
+          :placeholder="$t('widgets.tableToolbar.selectColumns')"
           minimal
           @update:model-value="$emit('update:columns', $event)"
         />
       </Tooltip>
-      <Tooltip :text="showFilters ? 'Hide filters' : 'Show filters'">
+      <Tooltip
+        :text="
+          showFilters
+            ? $t('widgets.tableToolbar.hideFilters')
+            : $t('widgets.tableToolbar.showFilters')
+        "
+      >
         <Button
           :icon="showFilters ? 'pi pi-filter-slash' : 'pi pi-filter'"
           :severity="showFilters ? 'primary' : 'secondary'"
@@ -60,7 +66,7 @@
       </Tooltip>
       <Transition name="clear-btn">
         <span v-if="hasActiveFilters" class="clear-btn-wrap">
-          <Tooltip text="Clear filters">
+          <Tooltip :text="$t('widgets.tableToolbar.clearFilters')">
             <button class="toolbar-icon-btn" @click="$emit('clear-filters')">
               <i class="pi pi-times-circle" />
             </button>
@@ -72,7 +78,13 @@
         :rows="rows"
         :filename="filename"
       />
-      <Tooltip :text="fullscreen ? 'Exit fullscreen (Esc)' : 'Fullscreen'">
+      <Tooltip
+        :text="
+          fullscreen
+            ? $t('widgets.tableToolbar.exitFullscreen')
+            : $t('widgets.tableToolbar.fullscreen')
+        "
+      >
         <button
           class="toolbar-icon-btn"
           @click="$emit('update:fullscreen', !fullscreen)"
@@ -186,7 +198,7 @@ const filteredSuggestions = computed(() => {
       lower === ""
         ? props.searchSuggestions
         : props.searchSuggestions.filter((s) =>
-            s.toLowerCase().startsWith(lower)
+            s.toLowerCase().startsWith(lower),
           );
     return list.slice(0, 10);
   }
@@ -213,14 +225,14 @@ const filteredSuggestions = computed(() => {
 });
 
 const showSuggestions = computed(
-  () => inputFocused.value && filteredSuggestions.value.length > 0
+  () => inputFocused.value && filteredSuggestions.value.length > 0,
 );
 
 watch(
   () => props.search,
   () => {
     hoveredIdx.value = -1;
-  }
+  },
 );
 
 function applySuggestion(s: string) {
@@ -246,7 +258,7 @@ function handleKeyDown(e: KeyboardEvent) {
     e.preventDefault();
     hoveredIdx.value = Math.min(
       hoveredIdx.value + 1,
-      filteredSuggestions.value.length - 1
+      filteredSuggestions.value.length - 1,
     );
   } else if (e.key === "ArrowUp") {
     e.preventDefault();
@@ -358,12 +370,16 @@ function handleKeyDown(e: KeyboardEvent) {
 }
 
 .clear-btn-enter-active {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 0.2s ease, max-width 0.22s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease,
+    max-width 0.22s ease;
 }
 
 .clear-btn-leave-active {
-  transition: transform 0.18s cubic-bezier(0.4, 0, 1, 1), opacity 0.15s ease-in,
+  transition:
+    transform 0.18s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.15s ease-in,
     max-width 0.2s ease-in;
 }
 
@@ -386,7 +402,9 @@ function handleKeyDown(e: KeyboardEvent) {
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .toolbar-icon-btn:hover {

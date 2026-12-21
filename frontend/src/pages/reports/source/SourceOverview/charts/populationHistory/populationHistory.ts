@@ -1,3 +1,4 @@
+import { t, formatLocale } from "@/shared/i18n";
 import { kmbFormatter } from "@/shared/lib/formatters";
 
 export default function getEChartsPopulationByRelease({
@@ -21,12 +22,12 @@ export default function getEChartsPopulationByRelease({
         const yyyy = date.getUTCFullYear();
         const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
         const dd = String(date.getUTCDate()).padStart(2, "0");
-        return `Release date: ${yyyy}-${mm}-${dd}<br/>Population: ${pop.toLocaleString()}`;
+        return `${t("reports.source.shared.tooltipReleaseDate", { value: `${yyyy}-${mm}-${dd}` })}<br/>${t("reports.source.populationHistory.tooltipPopulation", { value: pop.toLocaleString(formatLocale) })}`;
       },
     },
     xAxis: {
       type: "time",
-      name: "Release",
+      name: t("common.release"),
       nameLocation: "middle",
       nameGap: 30,
       axisLabel: {
@@ -43,7 +44,7 @@ export default function getEChartsPopulationByRelease({
     },
     yAxis: {
       type: "value",
-      name: "# People",
+      name: t("reports.source.populationHistory.peopleAxis"),
       nameLocation: "middle",
       nameRotate: 90,
       nameGap: 50,
@@ -63,7 +64,7 @@ export default function getEChartsPopulationByRelease({
     },
     series: [
       {
-        name: "Population",
+        name: t("common.population"),
         type: "line",
         data: seriesData,
         showSymbol: true,

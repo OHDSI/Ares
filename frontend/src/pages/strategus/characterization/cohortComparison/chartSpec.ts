@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 import { classifyDomain, domainColors } from "../shared/domainColors";
 
 export function scatterChartSpec({
@@ -62,7 +63,9 @@ export function scatterChartSpec({
       { type: "slider", xAxisIndex: 0, filterMode: "none", bottom: 10 },
     ],
     title: {
-      text: `Database: ${selectedDatabaseName}`,
+      text: t("strategus.characterization.plots.databaseTitle", {
+        name: selectedDatabaseName,
+      }),
       left: "center",
       top: 30,
       textStyle: { fontSize: 14 },
@@ -76,13 +79,18 @@ export function scatterChartSpec({
       formatter: (params) => {
         if ((params as any).seriesName === "x = y") return "";
         const [x, y, name] = (params as any).data;
-        return `<strong>${name}</strong><br/>Target: ${(x * 100).toFixed(
-          1
-        )}%<br/>Comparator: ${(y * 100).toFixed(1)}%`;
+        return `<strong>${name}</strong><br/>${t(
+          "strategus.characterization.plots.targetValue",
+          {
+            value: (x * 100).toFixed(1),
+          },
+        )}<br/>${t("strategus.characterization.plots.comparatorValue", {
+          value: (y * 100).toFixed(1),
+        })}`;
       },
     },
     xAxis: {
-      name: "Target %",
+      name: t("strategus.characterization.plots.targetPercent"),
       nameLocation: "center",
       nameGap: 30,
       min: 0,
@@ -90,7 +98,7 @@ export function scatterChartSpec({
       axisLabel: { formatter: (v) => `${(v * 100).toFixed(0)}%` },
     },
     yAxis: {
-      name: "Comparator %",
+      name: t("strategus.characterization.plots.comparatorPercent"),
       nameLocation: "center",
       nameGap: 40,
       min: 0,

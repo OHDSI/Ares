@@ -1,7 +1,9 @@
 <template>
   <div class="fav-wrap">
-    <span class="field-label">Default data sources</span>
-    <p class="field-desc">Pin up to 20 sources that load by default.</p>
+    <span class="field-label">{{ $t("settings.defaultSources.title") }}</span>
+    <p class="field-desc">
+      {{ $t("settings.defaultSources.description", { max: 20 }) }}
+    </p>
     <TreeSelect
       unstyled
       style="width: 100%"
@@ -10,10 +12,15 @@
       :meta-key-selection="false"
       selectionMode="checkbox"
       @node-select="onNodeSelect"
-      placeholder="Select sources…"
+      :placeholder="$t('settings.defaultSources.placeholder')"
     />
     <p :class="['count-label', { 'over-limit': countLeafSelections === 20 }]">
-      Selected: {{ countLeafSelections }}/20
+      {{
+        $t("settings.defaultSources.selected", {
+          count: countLeafSelections,
+          max: 20,
+        })
+      }}
     </p>
   </div>
 </template>
@@ -21,11 +28,13 @@
 <script setup lang="ts">
 import TreeSelect from "primevue/treeselect";
 import { useStore } from "vuex";
+import { useI18n } from "vue-i18n";
 import { computed, onBeforeMount, ref, watch } from "vue";
 import { UPDATE_DEFAULT_SOURCES } from "@/widgets/settings/model/store/actions.type";
 import { ADD_ALERT } from "@/widgets/snackbar/model/store/actions.type";
 
 const store = useStore();
+const { t } = useI18n();
 
 const countLeafSelections = computed(() => {
   return Object.keys(selectedDefaultSources.value).filter(
@@ -39,7 +48,7 @@ const onNodeSelect = (node) => {
     if (overLimit > 0) {
       store.dispatch(ADD_ALERT, {
         status: "",
-        message: "Reached default sources limit",
+        message: t("settings.defaultSources.limitReached"),
       });
       const extraElements = node.children.slice(-overLimit);
       for (const extraElement in extraElements) {
@@ -55,7 +64,7 @@ const onNodeSelect = (node) => {
     if (countLeafSelections.value >= 21) {
       store.dispatch(ADD_ALERT, {
         status: "",
-        message: "Reached default sources limit",
+        message: t("settings.defaultSources.limitReached"),
       });
       delete selectedDefaultSources.value[node.key];
     }

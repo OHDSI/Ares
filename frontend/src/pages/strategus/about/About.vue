@@ -1,20 +1,21 @@
 <template>
   <div class="intro">
-    <h3>Study description</h3>
+    <h3>{{ $t("strategus.about.studyDescription") }}</h3>
     <p>
-      A large-scale proactive analysis containing cohort diagnostics,cohort
-      incidence rates, characterization and patient-level prediction
+      {{ $t("strategus.about.studyDescriptionText") }}
     </p>
   </div>
 
-  <div class="about"><h5>About this tool</h5></div>
+  <div class="about">
+    <h5>{{ $t("strategus.about.aboutThisTool") }}</h5>
+  </div>
 
   <div class="cards">
-    <div>Data Sources</div>
-    <div>Cohorts</div>
-    <div>Characterization</div>
-    <div>Cohort Diagnostics</div>
-    <div>Patient Prediction</div>
+    <div>{{ $t("common.dataSources") }}</div>
+    <div>{{ $t("common.cohorts") }}</div>
+    <div>{{ $t("strategus.shared.characterization") }}</div>
+    <div>{{ $t("strategus.about.cohortDiagnostics") }}</div>
+    <div>{{ $t("strategus.about.patientPrediction") }}</div>
 
     <!-- Each card is a link to a specific module description on the OHDSI shiny modules site    -->
   </div>

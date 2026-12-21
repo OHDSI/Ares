@@ -1,8 +1,12 @@
 <template>
-  <Panel header="Data Quality Delta" elevation="2" class="ma-4">
+  <Panel
+    :header="$t('reports.source.dataQualityDelta.title')"
+    elevation="2"
+    class="ma-4"
+  >
     <template #icons>
       <ChartHeader
-        title="Historical Data Quality by Category"
+        :title="$t('reports.source.historicalByCategory.title')"
         table-toggle
         @table-toggled="toggleTable"
       />
@@ -19,16 +23,38 @@
           size="small"
           :value="data"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column field="release" header="Release"> </Column>
-          <Column field="NEW" header="New"> </Column>
-          <Column field="EXISTING" header="Existing"> </Column>
-          <Column field="RESOLVED" header="Resolved"> </Column>
-          <Column field="STABLE" header="Stable"> </Column>
+          <Column field="release" :header="$t('common.release')"> </Column>
+          <Column
+            field="NEW"
+            :header="$t('reports.source.dataQualityDelta.new')"
+          >
+          </Column>
+          <Column
+            field="EXISTING"
+            :header="$t('reports.source.dataQualityDelta.existing')"
+          >
+          </Column>
+          <Column
+            field="RESOLVED"
+            :header="$t('reports.source.dataQualityDelta.resolved')"
+          >
+          </Column>
+          <Column
+            field="STABLE"
+            :header="$t('reports.source.dataQualityDelta.stable')"
+          >
+          </Column>
         </DataTable>
       </div>
     </CollapseTransition>

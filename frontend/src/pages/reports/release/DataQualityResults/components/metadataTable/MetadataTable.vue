@@ -3,35 +3,49 @@
     <table class="border-separate border-spacing-y-5 border-spacing-x-10">
       <tbody>
         <tr>
-          <td class="font-bold">CDM Source Name</td>
+          <td class="font-bold">
+            {{ $t("reports.release.dataQuality.metadata.cdmSourceName") }}
+          </td>
           <td>{{ store.getters.getData.cdmSourceName }}</td>
         </tr>
         <tr>
-          <td class="font-bold">Description</td>
+          <td class="font-bold">{{ $t("common.description") }}</td>
           <td>{{ store.getters.getData.sourceDescription }}</td>
         </tr>
         <tr>
-          <td class="font-bold">Licensee</td>
+          <td class="font-bold">
+            {{ $t("reports.release.dataQuality.metadata.licensee") }}
+          </td>
           <td>{{ store.getters.getData.cdmHolder }}</td>
         </tr>
         <tr>
-          <td class="font-bold">Source Released</td>
+          <td class="font-bold">
+            {{ $t("reports.release.dataQuality.metadata.sourceReleased") }}
+          </td>
           <td>{{ store.getters.getData.sourceReleaseDate }}</td>
         </tr>
         <tr>
-          <td class="font-bold">CDM Version</td>
+          <td class="font-bold">
+            {{ $t("reports.release.dataQuality.metadata.cdmVersion") }}
+          </td>
           <td>{{ store.getters.getData.cdmVersion }}</td>
         </tr>
         <tr>
-          <td class="font-bold">DQD Version</td>
+          <td class="font-bold">
+            {{ $t("reports.release.dataQuality.metadata.dqdVersion") }}
+          </td>
           <td>{{ store.getters.getData.dqdVersion }}</td>
         </tr>
         <tr>
-          <td class="font-bold">Vocabulary Version</td>
+          <td class="font-bold">
+            {{ $t("reports.release.dataQuality.metadata.vocabularyVersion") }}
+          </td>
           <td>{{ store.getters.getData.vocabularyVersion }}</td>
         </tr>
         <tr>
-          <td class="font-bold">Source Documentation</td>
+          <td class="font-bold">
+            {{ $t("reports.release.dataQuality.metadata.sourceDocumentation") }}
+          </td>
           <td class="flex flex-row gap-2">
             <span>
               {{ store.getters.getData.sourceDocumentationReference }}
@@ -51,7 +65,9 @@
           </td>
         </tr>
         <tr>
-          <td class="font-bold">ETL Reference</td>
+          <td class="font-bold">
+            {{ $t("reports.release.dataQuality.metadata.etlReference") }}
+          </td>
           <td class="flex flex-row gap-2">
             <span> {{ store.getters.getData.cdmEtlReference }} </span>
             <a :href="store.getters.getData.cdmEtlReference" target="_blank">

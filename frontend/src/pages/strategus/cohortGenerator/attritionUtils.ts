@@ -1,3 +1,5 @@
+import { t } from "@/shared/i18n";
+
 export interface AttritionRow {
   ruleName: string;
   personCount: number;
@@ -19,26 +21,30 @@ interface InclusionStat {
 }
 
 // modeId 1 = Subject/Person level, modeId 0 = Record/Entry level
-export const MODE_OPTIONS = [
-  { label: "Subjects", value: 1 },
-  { label: "Records", value: 0 },
-];
+export function getModeOptions() {
+  return [
+    { label: t("strategus.shared.subjects"), value: 1 },
+    { label: t("common.records"), value: 0 },
+  ];
+}
 
 export function computeAttrition(
   rules: InclusionRule[],
   stats: InclusionStat[],
   modeId: number,
-  databaseName: string
+  databaseName: string,
 ): AttritionRow[] {
   const filtered = stats.filter(
-    (r) => r.modeId === modeId && r.databaseName === databaseName
+    (r) => r.modeId === modeId && r.databaseName === databaseName,
   );
 
   const total = filtered.reduce((s, r) => s + r.personCount, 0);
 
   const rows: AttritionRow[] = [
     {
-      ruleName: "Before any inclusion criteria",
+      ruleName: t(
+        "strategus.cohortGenerator.attrition.beforeAnyInclusionCriteria",
+      ),
       personCount: total,
       dropCount: 0,
       dropPercent: "0.00%",

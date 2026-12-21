@@ -11,7 +11,13 @@
         :rows="20"
         :rowsPerPageOptions="[10, 20, 50]"
         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         scrollable
         scrollHeight="flex"
         dataKey="rowKey"
@@ -24,10 +30,10 @@
         >
           <template #header>
             <div class="col-header-with-filter">
-              <span>Cohort ID</span>
+              <span>{{ $t("common.cohortId") }}</span>
               <FilterInput
                 :filterObj="tableFilters.cohortId"
-                placeholder="Search..."
+                :placeholder="$t('common.search')"
               />
             </div>
           </template>
@@ -35,10 +41,10 @@
         <Column sortable field="cohortName" :showFilterMenu="false">
           <template #header>
             <div class="col-header-with-filter">
-              <span>Cohort</span>
+              <span>{{ $t("strategus.shared.cohort") }}</span>
               <FilterInput
                 :filterObj="tableFilters.cohortName"
-                placeholder="Search..."
+                :placeholder="$t('common.search')"
               />
             </div>
           </template>
@@ -46,10 +52,10 @@
         <Column sortable field="databaseName" :showFilterMenu="false">
           <template #header>
             <div class="col-header-with-filter">
-              <span>Database</span>
+              <span>{{ $t("common.database") }}</span>
               <FilterInput
                 :filterObj="tableFilters.databaseName"
-                placeholder="Search..."
+                :placeholder="$t('common.search')"
               />
             </div>
           </template>
@@ -57,7 +63,7 @@
         <Column sortable field="cohortSubjects" :showFilterMenu="false">
           <template #header>
             <div class="col-header-with-filter">
-              <span>Subjects</span>
+              <span>{{ $t("strategus.shared.subjects") }}</span>
               <FilterInput
                 :filterObj="tableFilters.cohortSubjects"
                 type="numeric"
@@ -71,7 +77,7 @@
         <Column sortable field="cohortEntries" :showFilterMenu="false">
           <template #header>
             <div class="col-header-with-filter">
-              <span>Records</span>
+              <span>{{ $t("common.records") }}</span>
               <FilterInput
                 :filterObj="tableFilters.cohortEntries"
                 type="numeric"

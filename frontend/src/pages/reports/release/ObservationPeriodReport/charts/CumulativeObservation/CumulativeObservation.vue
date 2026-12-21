@@ -1,8 +1,10 @@
 <template>
-  <Panel header="Cumulative Observation">
+  <Panel
+    :header="$t('reports.release.observationPeriod.cumulativeObservation')"
+  >
     <template #icons>
       <ChartHeader
-        title="Cumulative Observation"
+        :title="$t('reports.release.observationPeriod.cumulativeObservation')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -25,17 +27,23 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Years" field="YEARS"></Column>
+          <Column sortable :header="$t('common.years')" field="YEARS"></Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="% of Population"
+            :header="$t('reports.release.observationPeriod.pctOfPopulation')"
             field="PERCENT_PEOPLE"
           >
             <template #body="slotProps">
@@ -58,7 +66,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

@@ -1,8 +1,8 @@
 <template>
-  <Panel header="Record Count Proportion by Month">
+  <Panel :header="$t('reports.release.death.recordCountProportionByMonth')">
     <template #icons>
       <ChartHeader
-        title="Record Count Proportion by Month"
+        :title="$t('reports.release.death.recordCountProportionByMonth')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -25,19 +25,30 @@
           removable-sort
           size="small"
           paginator
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           :value="data"
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Month" field="X_CALENDAR_MONTH"> </Column>
+          <Column
+            sortable
+            :header="$t('reports.release.death.month')"
+            field="X_CALENDAR_MONTH"
+          >
+          </Column>
 
           <Column
             style="text-align: end"
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="Record Proportion Per 1000"
+            :header="$t('reports.release.death.recordProportionPer1000Column')"
             field="Y_PREVALENCE_1000PP"
           >
           </Column>
@@ -49,12 +60,12 @@
       <div class="flex flex-row gap-2">
         <ChartActionIcon
           :icon="mdiHelpCircle"
-          tooltip="Proportion of people with at least one record per 1000 people."
+          :tooltip="$t('reports.release.death.rpp1000Help')"
         />
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

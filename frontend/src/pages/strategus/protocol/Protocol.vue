@@ -9,11 +9,15 @@
     ]"
   >
     <div class="section-header">
-      <h3>Study Protocol</h3>
+      <h3>{{ $t("strategus.shared.studyProtocol") }}</h3>
       <button
         class="fullscreen-btn"
         @click="toggleFullscreen"
-        :title="fullscreen ? 'Exit fullscreen (Esc)' : 'Fullscreen'"
+        :title="
+          fullscreen
+            ? $t('strategus.protocol.exitFullscreen')
+            : $t('strategus.protocol.fullscreen')
+        "
       >
         <svg-icon
           :path="fullscreen ? mdiFullscreenExit : mdiFullscreen"
@@ -30,11 +34,11 @@
         >
           <div class="toc-inner">
             <span class="toc-title">
-              Contents
+              {{ $t("strategus.protocol.contents") }}
               <button
                 class="toc-toggle-btn"
                 @click="tocVisible = false"
-                title="Hide table of contents"
+                :title="$t('strategus.protocol.hideToc')"
               >
                 <svg-icon :path="mdiChevronLeft" :size="16" />
               </button>
@@ -63,10 +67,10 @@
           v-if="toc.length && !tocVisible"
           class="toc-show-btn"
           @click="tocVisible = true"
-          title="Show table of contents"
+          :title="$t('strategus.protocol.showToc')"
         >
           <svg-icon :path="mdiChevronRight" :size="16" />
-          Contents
+          {{ $t("strategus.protocol.contents") }}
         </button>
         <div v-html="rendered" />
       </div>
@@ -195,7 +199,7 @@ function setupObserver() {
         if (first) activeId.value = first.id;
       }
     },
-    { root: bodyRef.value, rootMargin: "0px 0px -60% 0px", threshold: 0 }
+    { root: bodyRef.value, rootMargin: "0px 0px -60% 0px", threshold: 0 },
   );
 
   for (const h of headings) {
@@ -246,7 +250,7 @@ watch(activeId, async (id) => {
 });
 
 const layoutHeight = computed(() =>
-  fullscreen.value ? "calc(100vh - 4.5rem)" : "calc(100vh - 16.4rem)"
+  fullscreen.value ? "calc(100vh - 4.5rem)" : "calc(100vh - 16.4rem)",
 );
 </script>
 
@@ -314,7 +318,9 @@ const layoutHeight = computed(() =>
   color: var(--color-text-subtle);
   padding: 4px;
   border-radius: 4px;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .fullscreen-btn:hover {
@@ -363,7 +369,8 @@ const layoutHeight = computed(() =>
   color: var(--color-text-body);
   font-size: 0.9375rem;
   /* Spring restore when sibling transition class is removed */
-  transition: border-top-left-radius 0.28s cubic-bezier(0.34, 1.4, 0.64, 1),
+  transition:
+    border-top-left-radius 0.28s cubic-bezier(0.34, 1.4, 0.64, 1),
     border-bottom-left-radius 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
@@ -376,7 +383,8 @@ const layoutHeight = computed(() =>
 .toc-merge-enter-active ~ .doc-body {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
-  transition: border-top-left-radius 0.1s ease,
+  transition:
+    border-top-left-radius 0.1s ease,
     border-bottom-left-radius 0.1s ease;
 }
 
@@ -387,8 +395,10 @@ const layoutHeight = computed(() =>
 }
 
 .toc-merge-leave-active {
-  transition: width 0.38s cubic-bezier(0.4, 0, 0.85, 1) 0.12s,
-    margin-right 0.18s ease, border-top-right-radius 0.16s ease,
+  transition:
+    width 0.38s cubic-bezier(0.4, 0, 0.85, 1) 0.12s,
+    margin-right 0.18s ease,
+    border-top-right-radius 0.16s ease,
     border-bottom-right-radius 0.16s ease;
 }
 
@@ -401,7 +411,8 @@ const layoutHeight = computed(() =>
 
 /* ---- TOC enter (showing) ---------------------------------------- */
 .toc-merge-enter-active {
-  transition: width 0.5s cubic-bezier(0.34, 1.25, 0.64, 1),
+  transition:
+    width 0.5s cubic-bezier(0.34, 1.25, 0.64, 1),
     margin-right 0.5s cubic-bezier(0.34, 1.25, 0.64, 1),
     border-top-right-radius 0.5s cubic-bezier(0.34, 1.25, 0.64, 1),
     border-bottom-right-radius 0.5s cubic-bezier(0.34, 1.25, 0.64, 1);
@@ -440,7 +451,9 @@ const layoutHeight = computed(() =>
   padding: 2px 4px;
   border-radius: 4px;
   flex-shrink: 0;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .toc-toggle-btn:hover {
@@ -463,7 +476,9 @@ const layoutHeight = computed(() =>
   padding: 0.25rem 0.4rem;
   border-radius: 4px;
   margin-bottom: 0.75rem;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .toc-show-btn:hover {
@@ -490,7 +505,9 @@ const layoutHeight = computed(() =>
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color 0.12s ease, background 0.12s ease;
+  transition:
+    color 0.12s ease,
+    background 0.12s ease;
 }
 
 .toc-item a:hover {

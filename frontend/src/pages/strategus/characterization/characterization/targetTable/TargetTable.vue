@@ -21,10 +21,10 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Target</span>
+          <span>{{ $t("strategus.characterization.columns.target") }}</span>
           <FilterInput
             :filterObj="tableFilters.parentName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -37,10 +37,10 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Subset</span>
+          <span>{{ $t("strategus.characterization.columns.subset") }}</span>
           <FilterInput
             :filterObj="tableFilters.cohortName"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -53,10 +53,10 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>ID</span>
+          <span>{{ $t("strategus.characterization.columns.id") }}</span>
           <FilterInput
             :filterObj="tableFilters.cohortId"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
           />
         </div>
       </template>
@@ -69,13 +69,13 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>DB Comp</span>
+          <span>{{ $t("strategus.characterization.targetTable.dbComp") }}</span>
           <Dropdown
             v-model="dropdownFilters.databaseComparator"
             :options="boolOptions"
             optionLabel="label"
             optionValue="value"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             showClear
             class="filter-dropdown"
             @click.stop
@@ -100,13 +100,15 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Cohort Comp</span>
+          <span>{{
+            $t("strategus.characterization.targetTable.cohortComp")
+          }}</span>
           <Dropdown
             v-model="dropdownFilters.cohortComparator"
             :options="boolOptions"
             optionLabel="label"
             optionValue="value"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             showClear
             class="filter-dropdown"
             @click.stop
@@ -131,13 +133,13 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Dechal</span>
+          <span>{{ $t("strategus.characterization.targetTable.dechal") }}</span>
           <Dropdown
             v-model="dropdownFilters.dechalRechal"
             :options="boolOptions"
             optionLabel="label"
             optionValue="value"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             showClear
             class="filter-dropdown"
             @click.stop
@@ -162,13 +164,15 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Risk Factors</span>
+          <span>{{
+            $t("strategus.characterization.analyses.riskFactors.label")
+          }}</span>
           <Dropdown
             v-model="dropdownFilters.riskFactors"
             :options="boolOptions"
             optionLabel="label"
             optionValue="value"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             showClear
             class="filter-dropdown"
             @click.stop
@@ -193,13 +197,13 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>TTE</span>
+          <span>{{ $t("strategus.characterization.targetTable.tte") }}</span>
           <Dropdown
             v-model="dropdownFilters.timeToEvent"
             :options="boolOptions"
             optionLabel="label"
             optionValue="value"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             showClear
             class="filter-dropdown"
             @click.stop
@@ -224,13 +228,15 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Case Series</span>
+          <span>{{
+            $t("strategus.characterization.analyses.caseSeries.label")
+          }}</span>
           <Dropdown
             v-model="dropdownFilters.caseSeries"
             :options="boolOptions"
             optionLabel="label"
             optionValue="value"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             showClear
             class="filter-dropdown"
             @click.stop
@@ -255,13 +261,15 @@
     >
       <template #header>
         <div class="col-header-with-filter">
-          <span>Incidence</span>
+          <span>{{
+            $t("strategus.characterization.targetTable.incidence")
+          }}</span>
           <Dropdown
             v-model="dropdownFilters.cohortIncidence"
             :options="boolOptions"
             optionLabel="label"
             optionValue="value"
-            placeholder="All"
+            :placeholder="$t('common.all')"
             showClear
             class="filter-dropdown"
             @click.stop
@@ -287,6 +295,7 @@ import { useStore } from "vuex";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
 import Dropdown from "primevue/dropdown";
+import { useI18n } from "vue-i18n";
 import FilterInput from "../../shared/filterInput";
 import { useTableFilter } from "../../shared/useTableFilter";
 
@@ -299,6 +308,7 @@ const emit = defineEmits<{
   (e: "update:selection", val: any): void;
 }>();
 
+const { t } = useI18n();
 const store = useStore();
 
 const localSelection = computed({
@@ -309,8 +319,8 @@ const localSelection = computed({
 const tableRef = ref(null);
 
 const boolOptions = [
-  { label: "Yes", value: 1 },
-  { label: "No", value: 0 },
+  { label: t("common.yes"), value: 1 },
+  { label: t("common.no"), value: 0 },
 ];
 
 const tableFilters = ref({

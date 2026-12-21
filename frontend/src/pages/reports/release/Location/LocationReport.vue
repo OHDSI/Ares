@@ -1,23 +1,34 @@
 <template>
   <div class="flex flex-col gap-10">
-    <Panel header="Location Report">
+    <Panel :header="$t('reports.release.location.title')">
       <DataTable
         :striped-rows="store.getters.getSettings.strippedRows"
         removable-sort
         size="small"
         paginator
-        currentPageReportTemplate="{first} to {last} of {totalRecords}"
+        :currentPageReportTemplate="
+          $t('common.pageReport', {
+            first: '{first}',
+            last: '{last}',
+            totalRecords: '{totalRecords}',
+          })
+        "
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         :value="data"
         :rows="5"
         :rowsPerPageOptions="[5, 10, 20, 50]"
       >
-        <Column sortable header="Location ID" field="LOCATION_ID"> </Column>
+        <Column
+          sortable
+          :header="$t('reports.release.location.locationId')"
+          field="LOCATION_ID"
+        >
+        </Column>
         <Column
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           sortable
-          header="Location Name"
+          :header="$t('reports.release.location.locationName')"
           field="LOCATION_NAME"
         >
         </Column>
@@ -25,7 +36,7 @@
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           sortable
-          header="# of People"
+          :header="$t('reports.release.shared.numberOfPeople')"
           field="COUNT_PERSONS"
         >
           <template #body="slotProps">
@@ -33,7 +44,7 @@
               parseInt(slotProps.data.COUNT_PERSONS) &&
               !isNaN(parseInt(slotProps.data.COUNT_PERSONS))
                 ? formatComma(slotProps.data.COUNT_PERSONS)
-                : "No data"
+                : $t("reports.release.shared.noData")
             }}
           </template>
         </Column>
@@ -41,7 +52,7 @@
           style="text-align: end"
           :pt="{ headerContent: 'justify-end' }"
           sortable
-          header="% Persons"
+          :header="$t('reports.release.location.percentPersons')"
           field="PERCENT_PERSONS"
         >
           <template #body="slotProps">

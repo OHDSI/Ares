@@ -1,10 +1,11 @@
+import { t, formatLocale } from "@/shared/i18n";
 export default function getEChartsRecordsByUnitFaceted({ data = [] }) {
   const grouped = {};
   const allConcepts = new Set();
   const allSources = new Set();
 
   data.forEach((d) => {
-    const source = d.SOURCE || "Unknown";
+    const source = d.SOURCE || t("reports.network.drilldown.unknown");
     const concept = d.CONCEPT_NAME;
     const count = +d.COUNT_VALUE;
 
@@ -22,7 +23,7 @@ export default function getEChartsRecordsByUnitFaceted({ data = [] }) {
   yCategories.forEach((source) => {
     totalsBySource[source] = Object.values(grouped[source]).reduce(
       (sum, v) => sum + v,
-      0
+      0,
     );
   });
 
@@ -50,10 +51,14 @@ export default function getEChartsRecordsByUnitFaceted({ data = [] }) {
       trigger: "item",
       formatter: ({ seriesName, data }) => {
         return [
-          `Unit type: ${seriesName}`,
-          `Source: ${data.SOURCE}`,
-          `Number of Records: ${data.COUNT_VALUE.toLocaleString()}`,
-          `Percent: ${(data.PERCENT * 100).toFixed(2)}%`,
+          t("reports.network.tooltip.unitTypeValue", { value: seriesName }),
+          t("reports.network.tooltip.sourceValue", { value: data.SOURCE }),
+          t("reports.network.tooltip.numberOfRecordsValue", {
+            value: data.COUNT_VALUE.toLocaleString(formatLocale),
+          }),
+          t("reports.network.tooltip.percentValue", {
+            value: (data.PERCENT * 100).toFixed(2),
+          }),
         ].join("<br/>");
       },
     },
@@ -71,7 +76,7 @@ export default function getEChartsRecordsByUnitFaceted({ data = [] }) {
     },
     xAxis: {
       type: "value",
-      name: "% of Records",
+      name: t("reports.network.common.percentOfRecords"),
       nameLocation: "middle",
       nameGap: 30,
       axisLabel: {

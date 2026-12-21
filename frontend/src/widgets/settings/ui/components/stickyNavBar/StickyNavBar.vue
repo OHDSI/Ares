@@ -1,9 +1,11 @@
 <template>
   <div class="flex flex-row items-center justify-between">
     <div>
-      <p class="text-base font-medium leading-none">Sticky navigation bar</p>
+      <p class="text-base font-medium leading-none">
+        {{ $t("settings.stickyNavBar.title") }}
+      </p>
       <p class="setting-desc">
-        Keep the navigation bar fixed at the top while scrolling
+        {{ $t("settings.stickyNavBar.description") }}
       </p>
     </div>
     <InputSwitch v-model="stickyNavBar" />

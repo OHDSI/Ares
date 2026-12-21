@@ -1,8 +1,10 @@
 <template>
-  <Panel header="Age at First Observation">
+  <Panel
+    :header="$t('reports.release.observationPeriod.ageAtFirstObservation')"
+  >
     <template #icons>
       <ChartHeader
-        title="Age at First Observation"
+        :title="$t('reports.release.observationPeriod.ageAtFirstObservation')"
         :notes-count="notes.length"
         :annotations-count="annotations.length"
         @annotations-mode-toggled="toggleAnnotationsMode"
@@ -22,7 +24,13 @@
       <div v-if="showTable" class="p-4">
         <DataTable
           :striped-rows="store.getters.getSettings.strippedRows"
-          currentPageReportTemplate="{first} to {last} of {totalRecords}"
+          :currentPageReportTemplate="
+            $t('common.pageReport', {
+              first: '{first}',
+              last: '{last}',
+              totalRecords: '{totalRecords}',
+            })
+          "
           paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
           removable-sort
           size="small"
@@ -31,11 +39,12 @@
           :rows="5"
           :rowsPerPageOptions="[5, 10, 20, 50]"
         >
-          <Column sortable header="Age" field="INTERVAL_INDEX"> </Column>
+          <Column sortable :header="$t('common.age')" field="INTERVAL_INDEX">
+          </Column>
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="# Persons"
+            :header="$t('reports.release.observationPeriod.numPersons')"
             field="COUNT_VALUE"
           >
             <template #body="slotProps">
@@ -43,7 +52,7 @@
                 {{
                   slotProps.data.COUNT_VALUE
                     ? formatComma(slotProps.data.COUNT_VALUE)
-                    : "No data"
+                    : $t("reports.release.observationPeriod.noData")
                 }}
               </div>
             </template>
@@ -51,7 +60,7 @@
           <Column
             :pt="{ headerContent: 'justify-end' }"
             sortable
-            header="% of Population"
+            :header="$t('reports.release.observationPeriod.pctOfPopulation')"
             field="PERCENT_VALUE"
           >
             <template #body="slotProps">
@@ -59,7 +68,7 @@
                 {{
                   slotProps.data.PERCENT_VALUE
                     ? formatPercent(slotProps.data.PERCENT_VALUE)
-                    : "No data"
+                    : $t("reports.release.observationPeriod.noData")
                 }}
               </div>
             </template>
@@ -73,7 +82,7 @@
         <ChartActionIcon
           v-if="store.getters.getQueryIndex"
           :icon="mdiCodeBraces"
-          tooltip="View Export Query"
+          :tooltip="$t('common.viewExportQuery')"
           @iconClicked="
             openNewTab(
               links.getSqlQueryLink(

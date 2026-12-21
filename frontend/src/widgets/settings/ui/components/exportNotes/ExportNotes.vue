@@ -1,6 +1,6 @@
 <template>
   <Button size="block" severity="secondary" @click="exportFiles">
-    Export Notes
+    {{ $t("settings.exportNotes") }}
   </Button>
 </template>
 

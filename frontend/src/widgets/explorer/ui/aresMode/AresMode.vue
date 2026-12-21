@@ -11,18 +11,18 @@
         :model-value="store.getters.getSelectedFolder"
         @update:modelValue="changeFolder"
         :options="config.folders"
-        optionLabel="name"
+        optionLabel="label"
       >
         <template #option="{ option }">
           <div class="flex items-center gap-2">
             <SvgIcon type="mdi" :path="option.icon" />
-            <span>{{ option.name }}</span>
+            <span>{{ option.label }}</span>
           </div>
         </template>
       </Dropdown>
-      <label class="font-light text-surface-500" for="folder"
-        >Report category</label
-      >
+      <label class="font-light text-surface-500" for="folder">{{
+        $t("explorer.reportCategory")
+      }}</label>
     </FloatLabel>
 
     <div v-if="showSourceSelector" key="source" class="explorer-dropdown-group">
@@ -35,9 +35,9 @@
           :options="store.getters.getSources"
           optionLabel="cdm_source_abbreviation"
         />
-        <label class="left-3 font-light text-surface-500" for="source"
-          >Source</label
-        >
+        <label class="left-3 font-light text-surface-500" for="source">{{
+          $t("common.source")
+        }}</label>
       </FloatLabel>
     </div>
 
@@ -58,7 +58,7 @@
         <label
           class="relative left-3 top-0 font-light text-surface-500"
           for="release"
-          >Release</label
+          >{{ $t("common.release") }}</label
         >
       </FloatLabel>
     </div>
@@ -82,25 +82,27 @@
             </div>
           </template>
         </CascadeSelect>
-        <label class="font-light text-surface-500" for="report">Report</label>
+        <label class="font-light text-surface-500" for="report">{{
+          $t("common.report")
+        }}</label>
       </FloatLabel>
     </div>
 
     <div v-if="conceptParam" key="concept" class="explorer-dropdown-group">
       <FloatLabel>
         <InputText inputId="concept" :value="String(conceptParam)" readonly />
-        <label class="font-light text-surface-500" for="concept"
-          >Concept ID</label
-        >
+        <label class="font-light text-surface-500" for="concept">{{
+          $t("common.conceptId")
+        }}</label>
       </FloatLabel>
     </div>
 
     <div v-if="cohortParam" key="cohort" class="explorer-dropdown-group">
       <FloatLabel>
         <InputText inputId="cohort" :value="String(cohortParam)" readonly />
-        <label class="font-light text-surface-500" for="cohort"
-          >Cohort ID</label
-        >
+        <label class="font-light text-surface-500" for="cohort">{{
+          $t("common.cohortId")
+        }}</label>
       </FloatLabel>
     </div>
   </TransitionGroup>
@@ -125,6 +127,7 @@ import type {
 interface FolderOption {
   key: string;
   name: string;
+  label: string;
   icon: string;
 }
 
@@ -178,10 +181,10 @@ function changeFolder(folder: FolderOption): void {
     store.getters.getSelectedRelease;
 
   const defaultSourceKey = Object.keys(settings.defaultSources ?? {}).find(
-    (key) => sources.some((s: Source) => s.cdm_source_key === key)
+    (key) => sources.some((s: Source) => s.cdm_source_key === key),
   );
   const defaultSource: Source | undefined = sources.find(
-    (s: Source) => s.cdm_source_key === defaultSourceKey
+    (s: Source) => s.cdm_source_key === defaultSourceKey,
   );
   const fallbackSource: Source = selectedSource ?? sources[0];
 
@@ -195,8 +198,8 @@ function changeFolder(folder: FolderOption): void {
     if (defaultSource && !selectedRelease) {
       const release = defaultSource.releases.find((r) =>
         settings.defaultSources[defaultSource.cdm_source_key].includes(
-          r.release_id
-        )
+          r.release_id,
+        ),
       )?.release_id;
       router.push({
         name: folder.key,
@@ -237,7 +240,10 @@ function changeReport(report: ReportOption): void {
 
 .explorer-dropdown-enter-active,
 .explorer-dropdown-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease, max-width 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    max-width 0.2s ease;
   overflow: hidden;
   max-width: 400px;
 }

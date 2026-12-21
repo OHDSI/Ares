@@ -4,29 +4,55 @@
       <thead>
         <tr>
           <td></td>
-          <td colspan="4" class="header text-center">Verification</td>
-          <td colspan="4" class="header text-center">Validation</td>
-          <td colspan="4" class="header text-center">Total</td>
+          <td colspan="4" class="header text-center">
+            {{ $t("reports.release.dataQuality.overview.verification") }}
+          </td>
+          <td colspan="4" class="header text-center">
+            {{ $t("reports.release.dataQuality.overview.validation") }}
+          </td>
+          <td colspan="4" class="header text-center">
+            {{ $t("common.total") }}
+          </td>
         </tr>
         <tr>
           <td></td>
-          <td class="subheader text-center">Pass</td>
-          <td class="subheader text-center">Fail</td>
-          <td class="subheader text-center">Total</td>
-          <td class="subheader text-center">% Pass</td>
-          <td class="subheader text-center">Pass</td>
-          <td class="subheader text-center">Fail</td>
-          <td class="subheader text-center">Total</td>
-          <td class="subheader text-center">% Pass</td>
-          <td class="subheader text-center">Pass</td>
-          <td class="subheader text-center">Fail</td>
-          <td class="subheader text-center">Total</td>
-          <td class="subheader text-center">% Pass</td>
+          <td class="subheader text-center">
+            {{ $t("reports.release.dataQuality.overview.pass") }}
+          </td>
+          <td class="subheader text-center">
+            {{ $t("reports.release.dataQuality.overview.fail") }}
+          </td>
+          <td class="subheader text-center">{{ $t("common.total") }}</td>
+          <td class="subheader text-center">
+            {{ $t("reports.release.dataQuality.overview.percentPass") }}
+          </td>
+          <td class="subheader text-center">
+            {{ $t("reports.release.dataQuality.overview.pass") }}
+          </td>
+          <td class="subheader text-center">
+            {{ $t("reports.release.dataQuality.overview.fail") }}
+          </td>
+          <td class="subheader text-center">{{ $t("common.total") }}</td>
+          <td class="subheader text-center">
+            {{ $t("reports.release.dataQuality.overview.percentPass") }}
+          </td>
+          <td class="subheader text-center">
+            {{ $t("reports.release.dataQuality.overview.pass") }}
+          </td>
+          <td class="subheader text-center">
+            {{ $t("reports.release.dataQuality.overview.fail") }}
+          </td>
+          <td class="subheader text-center">{{ $t("common.total") }}</td>
+          <td class="subheader text-center">
+            {{ $t("reports.release.dataQuality.overview.percentPass") }}
+          </td>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="text-left header">Plausibility</td>
+          <td class="text-left header">
+            {{ $t("reports.release.dataQuality.overview.plausibility") }}
+          </td>
           <td>
             {{ data.Verification.Plausibility.Pass }}
           </td>
@@ -82,7 +108,9 @@
           </td>
         </tr>
         <tr>
-          <td class="text-left header">Conformance</td>
+          <td class="text-left header">
+            {{ $t("reports.release.dataQuality.overview.conformance") }}
+          </td>
           <td>
             {{ data.Verification.Conformance.Pass }}
           </td>
@@ -138,7 +166,9 @@
           </td>
         </tr>
         <tr>
-          <td class="text-left header">Completeness</td>
+          <td class="text-left header">
+            {{ $t("reports.release.dataQuality.overview.completeness") }}
+          </td>
           <td>
             {{ data.Verification.Completeness.Pass }}
           </td>
@@ -194,7 +224,7 @@
           </td>
         </tr>
         <tr>
-          <td class="text-left header">Total</td>
+          <td class="text-left header">{{ $t("common.total") }}</td>
           <td>
             {{ data.Verification.Total.Pass }}
           </td>
@@ -241,7 +271,7 @@
           <td>
             {{
               ((data.Total.Total.Pass / data.Total.Total.Total) * 100).toFixed(
-                1
+                1,
               )
             }}%
           </td>
@@ -250,27 +280,48 @@
     </table>
     <Message v-if="data.version === 2" :closable="false" severity="info">
       <div class="flex flex-col gap-1">
-        <p class="font-light">
-          <span class="font-bold">{{ data.AllNotApplicable }}</span> out of
-          <span class="font-bold">{{ data.Total.Total.Pass }}</span> passed
-          checks are Not Applicable, due to empty tables or fields
-        </p>
-        <p class="font-light">
-          <span class="font-bold">{{ data.AllIsError }}</span> out of
-          <span class="font-bold">{{ data.Total.Total.Fail }}</span> failed
-          checks are SQL errors
-        </p>
-        <p class="font-light">
-          Corrected pass percentage for NA and Errors:
-          <span class="font-bold"
-            >{{ data.correctedPassPercent.toFixed(1) }}%</span
-          >
-          (<span class="font-bold"
-            >{{ data.Total.Total.Pass - data.AllNotApplicable }}/{{
-              data.Total.Total.Total - data.AllNotApplicable - data.AllIsError
-            }}</span
-          >)
-        </p>
+        <i18n-t
+          keypath="reports.release.dataQuality.overview.notApplicableSummary"
+          tag="p"
+          class="font-light"
+        >
+          <template #notApplicable>
+            <span class="font-bold">{{ data.AllNotApplicable }}</span>
+          </template>
+          <template #passed>
+            <span class="font-bold">{{ data.Total.Total.Pass }}</span>
+          </template>
+        </i18n-t>
+        <i18n-t
+          keypath="reports.release.dataQuality.overview.errorSummary"
+          tag="p"
+          class="font-light"
+        >
+          <template #errors>
+            <span class="font-bold">{{ data.AllIsError }}</span>
+          </template>
+          <template #failed>
+            <span class="font-bold">{{ data.Total.Total.Fail }}</span>
+          </template>
+        </i18n-t>
+        <i18n-t
+          keypath="reports.release.dataQuality.overview.correctedPassPercent"
+          tag="p"
+          class="font-light"
+        >
+          <template #percent>
+            <span class="font-bold"
+              >{{ data.correctedPassPercent.toFixed(1) }}%</span
+            >
+          </template>
+          <template #ratio>
+            <span class="font-bold"
+              >{{ data.Total.Total.Pass - data.AllNotApplicable }}/{{
+                data.Total.Total.Total - data.AllNotApplicable - data.AllIsError
+              }}</span
+            >
+          </template>
+        </i18n-t>
       </div>
     </Message>
     <!--    <v-toolbar density="compact" class="mt-6">-->

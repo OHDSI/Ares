@@ -4,7 +4,7 @@
       <button
         class="panel-back-btn"
         @click.stop="$emit('back')"
-        title="Back to Dev Tools"
+        :title="$t('widgets.devTools.backToDevTools')"
       >
         <i class="pi pi-angle-left" />
       </button>
@@ -19,7 +19,7 @@
             class="panel-title-dot"
             :class="hasSql ? 'dot-active' : 'dot-idle'"
           />
-          Live
+          {{ $t("widgets.devTools.live") }}
           <span v-if="queries.length" class="tab-count">{{
             queries.length
           }}</span>
@@ -29,7 +29,7 @@
           :class="{ 'panel-tab--active': activeTab === 'history' }"
           @click.stop="activeTab = 'history'"
         >
-          History
+          {{ $t("widgets.devTools.history") }}
           <span v-if="history.length" class="tab-count tab-count--dim">{{
             history.length
           }}</span>
@@ -42,7 +42,7 @@
             class="panel-btn"
             :class="{ 'is-paused': paused }"
             @click.stop="paused = !paused"
-            title="Pause polling"
+            :title="$t('widgets.devTools.pausePolling')"
           >
             <i :class="paused ? 'pi pi-play' : 'pi pi-pause'" />
           </button>
@@ -51,14 +51,14 @@
           <button
             class="panel-btn"
             @click.stop="fetchHistory"
-            title="Refresh history"
+            :title="$t('widgets.devTools.refreshHistory')"
           >
             <i class="pi pi-refresh" />
           </button>
           <button
             class="panel-btn"
             @click.stop="clearHistory"
-            title="Clear history"
+            :title="$t('widgets.devTools.clearHistory')"
           >
             <i class="pi pi-trash" />
           </button>
@@ -66,7 +66,7 @@
         <button
           class="panel-btn panel-btn--close"
           @click.stop="$emit('close')"
-          title="Close"
+          :title="$t('common.close')"
         >
           <i class="pi pi-times" />
         </button>
@@ -77,7 +77,7 @@
       <div v-if="liveError" class="panel-error">{{ liveError }}</div>
       <div v-else-if="!queries.length" class="panel-empty">
         <i class="pi pi-info-circle panel-empty-icon" />
-        <span>No active queries</span>
+        <span>{{ $t("widgets.devTools.noActiveQueries") }}</span>
       </div>
       <div v-else class="query-list">
         <div
@@ -87,7 +87,9 @@
           :class="{ 'query-item--waiting': q.waitEventType }"
         >
           <div class="query-meta">
-            <span class="meta-pid">pid {{ q.pid }}</span>
+            <span class="meta-pid">{{
+              $t("widgets.devTools.sql.pid", { pid: q.pid })
+            }}</span>
             <span
               class="meta-duration"
               :class="durationClass(q.durationSeconds)"
@@ -98,7 +100,11 @@
               {{ extractContext(q.query) }}
             </span>
             <span v-if="q.waitEventType" class="meta-wait">
-              waiting: {{ q.waitEvent || q.waitEventType }}
+              {{
+                $t("widgets.devTools.sql.waiting", {
+                  event: q.waitEvent || q.waitEventType,
+                })
+              }}
             </span>
           </div>
           <Codemirror
@@ -114,11 +120,11 @@
     <div v-else-if="activeTab === 'history'" class="panel-body">
       <div v-if="historyError" class="panel-error">{{ historyError }}</div>
       <div v-else-if="historyLoading" class="panel-empty">
-        <span>Loading…</span>
+        <span>{{ $t("widgets.devTools.loading") }}</span>
       </div>
       <div v-else-if="!history.length" class="panel-empty">
         <i class="pi pi-clock panel-empty-icon" />
-        <span>No history yet</span>
+        <span>{{ $t("widgets.devTools.noHistory") }}</span>
       </div>
       <div v-else class="query-list">
         <div
@@ -136,7 +142,9 @@
               {{ formatDurationMs(q.durationMs) }}
             </span>
             <span v-if="q.context" class="meta-context">{{ q.context }}</span>
-            <span v-if="q.error" class="meta-error-badge">error</span>
+            <span v-if="q.error" class="meta-error-badge">{{
+              $t("widgets.devTools.error")
+            }}</span>
           </div>
           <div v-if="q.error" class="query-error-msg">{{ q.error }}</div>
           <pre class="query-sql query-sql--pre">{{ formatSql(q.sql) }}</pre>
@@ -148,9 +156,13 @@
       <template v-if="activeTab === 'live'">
         <span class="footer-info">
           {{
-            `polling every ${intervalSec}s${
-              lastUpdated ? ` · updated ${lastUpdated}` : ""
-            }`
+            [
+              $t("widgets.devTools.pollingEvery", { seconds: intervalSec }),
+              lastUpdated &&
+                $t("widgets.devTools.updatedAt", { time: lastUpdated }),
+            ]
+              .filter(Boolean)
+              .join(" · ")
           }}
         </span>
         <button
@@ -161,19 +173,25 @@
         >
           {{
             slowRunning
-              ? `pg_sleep running… (${slowSecs}s)`
-              : "Run pg_sleep(30)"
+              ? $t("widgets.devTools.sql.sleepRunning", { seconds: slowSecs })
+              : $t("widgets.devTools.sql.runSleep")
           }}
         </button>
       </template>
       <template v-else>
         <span class="footer-info">
           {{
-            `polling every ${intervalSec}s · ${
-              history.length
-            } queries (max 200)${
-              lastHistoryFetch ? ` · updated ${lastHistoryFetch}` : ""
-            }`
+            [
+              $t("widgets.devTools.pollingEvery", { seconds: intervalSec }),
+              $t("widgets.devTools.sql.queriesMax", {
+                count: history.length,
+                max: 200,
+              }),
+              lastHistoryFetch &&
+                $t("widgets.devTools.updatedAt", { time: lastHistoryFetch }),
+            ]
+              .filter(Boolean)
+              .join(" · ")
           }}
         </span>
       </template>

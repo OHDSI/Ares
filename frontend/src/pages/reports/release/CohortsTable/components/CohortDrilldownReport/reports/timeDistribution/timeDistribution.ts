@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n";
 export default function getEChartsOptionCohortTimeDistribution({
   zeroBaseline = false,
   data = [],
@@ -26,20 +27,34 @@ export default function getEChartsOptionCohortTimeDistribution({
       formatter: function (params) {
         const d = data[params.dataIndex];
         return [
-          `Min: ${d.min_value}`,
-          `P10: ${d.p_10_value}`,
-          `P25: ${d.p_25_value}`,
-          `Median: ${d.median_value}`,
-          `P75: ${d.p_75_value}`,
-          `P90: ${d.p_90_value}`,
-          `Max: ${d.max_value}`,
+          t("reports.release.cohorts.timeDistribution.tooltip.min", {
+            value: d.min_value,
+          }),
+          t("reports.release.cohorts.timeDistribution.tooltip.p10", {
+            value: d.p_10_value,
+          }),
+          t("reports.release.cohorts.timeDistribution.tooltip.p25", {
+            value: d.p_25_value,
+          }),
+          t("reports.release.cohorts.timeDistribution.tooltip.median", {
+            value: d.median_value,
+          }),
+          t("reports.release.cohorts.timeDistribution.tooltip.p75", {
+            value: d.p_75_value,
+          }),
+          t("reports.release.cohorts.timeDistribution.tooltip.p90", {
+            value: d.p_90_value,
+          }),
+          t("reports.release.cohorts.timeDistribution.tooltip.max", {
+            value: d.max_value,
+          }),
         ].join("<br/>");
       },
     },
     grid: { left: "2%", right: "2%", top: "2%", bottom: "15%" },
     xAxis: {
       type: "value",
-      name: "Time in Days",
+      name: t("reports.release.cohorts.timeDistribution.timeInDays"),
       nameLocation: "middle",
       nameGap: 30,
       nameTextStyle: { fontSize: 14 },

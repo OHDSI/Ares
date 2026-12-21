@@ -1,8 +1,11 @@
 <template>
   <div>
     <p class="table-note" v-if="covRef.length">
-      Fraction of patients ({{ covRef[0]?.minPriorObservation }}d prior obs.)
-      with each binary feature.
+      {{
+        $t("strategus.characterization.notes.binaryFeatures", {
+          days: covRef[0]?.minPriorObservation,
+        })
+      }}
     </p>
     <TableToolbar
       v-model:search="search"
@@ -43,11 +46,13 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Covariate</span>
+                <span>{{
+                  $t("strategus.characterization.columns.covariate")
+                }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.covariateName"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -61,12 +66,12 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Domain</span>
+                <span>{{ $t("common.domain") }}</span>
                 <Dropdown
                   v-if="showFilters"
                   v-model="dropdownFilters.domain"
                   :options="domainOptions"
-                  placeholder="All"
+                  :placeholder="$t('common.all')"
                   showClear
                   class="filter-dropdown"
                   @click.stop
@@ -83,11 +88,11 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Concept</span>
+                <span>{{ $t("common.concept") }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.concept"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -101,12 +106,14 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Time Window</span>
+                <span>{{
+                  $t("strategus.characterization.columns.timeWindow")
+                }}</span>
                 <Dropdown
                   v-if="showFilters"
                   v-model="dropdownFilters.timeWindow"
                   :options="timeWindowOptions"
-                  placeholder="All"
+                  :placeholder="$t('common.all')"
                   showClear
                   class="filter-dropdown"
                   @click.stop
@@ -123,11 +130,13 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Window Days</span>
+                <span>{{
+                  $t("strategus.characterization.columns.windowDays")
+                }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.windowDays"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                   type="numeric"
                 />
               </div>
@@ -142,12 +151,14 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Sub-type</span>
+                <span>{{
+                  $t("strategus.characterization.columns.subType")
+                }}</span>
                 <Dropdown
                   v-if="showFilters"
                   v-model="dropdownFilters.subType"
                   :options="subTypeOptions"
-                  placeholder="All"
+                  :placeholder="$t('common.all')"
                   showClear
                   class="filter-dropdown"
                   @click.stop
@@ -164,11 +175,13 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>Detail</span>
+                <span>{{
+                  $t("strategus.characterization.columns.detail")
+                }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.detail"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -182,11 +195,11 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>ID</span>
+                <span>{{ $t("strategus.characterization.columns.id") }}</span>
                 <FilterInput
                   v-if="showFilters"
                   :filterObj="tableFilters.covariateId"
-                  placeholder="Search..."
+                  :placeholder="$t('common.search')"
                 />
               </div>
             </template>
@@ -194,7 +207,12 @@
           <Column
             v-for="ref in covRef"
             :key="'hdr-' + ref.id"
-            :header="`${ref.databaseName} (N=${ref.n})`"
+            :header="
+              $t('strategus.characterization.databaseComparison.groupHeader', {
+                name: ref.databaseName,
+                n: ref.n,
+              })
+            "
             :hidden="groupHidden"
             :colspan="groupColspan"
             :pt="dbHeaderPt(ref.id)"
@@ -208,7 +226,7 @@
           >
             <template #header>
               <div class="col-header-with-filter">
-                <span>SMD</span>
+                <span>{{ $t("strategus.characterization.columns.smd") }}</span>
                 <FilterInput
                   v-if="tableFilters.SMD"
                   :filterObj="tableFilters.SMD"
@@ -223,7 +241,7 @@
             <Column
               :hidden="!selectedColumns.includes('counts')"
               :pt="{ ...dbSubPt(ref.id), headerContent: 'justify-end' }"
-              header="Count"
+              :header="$t('common.count')"
               :sortField="'sumValue_' + ref.id"
               sortable
             />
@@ -278,7 +296,7 @@
           <InputText
             v-model="filterModel.value"
             @input="filterCallback()"
-            placeholder="Search..."
+            :placeholder="$t('common.search')"
             size="small"
           />
         </template>
@@ -336,7 +354,7 @@
             <InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
             />
           </template>
@@ -358,7 +376,7 @@
             <InputText
               v-model="filterModel.value"
               @input="filterCallback()"
-              placeholder="Filter..."
+              :placeholder="$t('common.filter')"
               size="small"
             />
           </template>
@@ -378,7 +396,7 @@
           <InputText
             v-model="filterModel.value"
             @input="filterCallback()"
-            placeholder="Filter..."
+            :placeholder="$t('common.filter')"
             size="small"
           />
         </template>
@@ -388,6 +406,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ref, computed, watch, onMounted, nextTick } from "vue";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
@@ -409,6 +428,8 @@ import {
   COVARIATE_FILTER_KEYS,
 } from "../../shared/useDynamicColumnKeys";
 import { useTableUrlState } from "@/shared/lib/composables/useTableUrlState";
+
+const { t } = useI18n();
 
 interface CovRefEntry {
   id: string;
@@ -433,17 +454,26 @@ const STORAGE_KEY = "char:databaseComparison:binary";
 const urlState = useTableUrlState(STORAGE_KEY);
 
 const columnOptions = [
-  { label: "Covariate", key: "covariateName" },
-  { label: "Domain", key: "domain" },
-  { label: "Concept", key: "concept" },
-  { label: "Time Window", key: "timeWindow" },
-  { label: "Window Days", key: "windowDays" },
-  { label: "Sub-type", key: "subType" },
-  { label: "Detail", key: "detail" },
-  { label: "ID", key: "covariateId" },
-  { label: "Count", key: "counts" },
-  { label: "%", key: "pct" },
-  { label: "SMD", key: "SMD" },
+  {
+    label: t("strategus.characterization.columns.covariate"),
+    key: "covariateName",
+  },
+  { label: t("common.domain"), key: "domain" },
+  { label: t("common.concept"), key: "concept" },
+  {
+    label: t("strategus.characterization.columns.timeWindow"),
+    key: "timeWindow",
+  },
+  {
+    label: t("strategus.characterization.columns.windowDays"),
+    key: "windowDays",
+  },
+  { label: t("strategus.characterization.columns.subType"), key: "subType" },
+  { label: t("strategus.characterization.columns.detail"), key: "detail" },
+  { label: t("strategus.characterization.columns.id"), key: "covariateId" },
+  { label: t("common.count"), key: "counts" },
+  { label: t("strategus.characterization.columns.percent"), key: "pct" },
+  { label: t("strategus.characterization.columns.smd"), key: "SMD" },
 ];
 
 const DEFAULT_COLUMNS = ["covariateName", "counts", "pct", "SMD"];
@@ -453,8 +483,8 @@ const selectedColumns = ref<string[]>(
   _urlCols?.length
     ? _urlCols
     : store.getters.getSettings.columnSelection?.[STORAGE_KEY]?.length
-    ? store.getters.getSettings.columnSelection[STORAGE_KEY]
-    : DEFAULT_COLUMNS
+      ? store.getters.getSettings.columnSelection[STORAGE_KEY]
+      : DEFAULT_COLUMNS,
 );
 
 let _tableReady = false;
@@ -518,14 +548,14 @@ const domainOptions = computed(
   () =>
     [
       ...new Set(props.data.map((r: any) => r.domain).filter(Boolean)),
-    ].sort() as string[]
+    ].sort() as string[],
 );
 
 const subTypeOptions = computed(
   () =>
     [
       ...new Set(props.data.map((r: any) => r.subType).filter(Boolean)),
-    ].sort() as string[]
+    ].sort() as string[],
 );
 
 const { filteredRows, applyNow, searchError, hasActiveFilters, clearFilters } =
@@ -535,7 +565,7 @@ const { filteredRows, applyNow, searchError, hasActiveFilters, clearFilters } =
     tableFilters,
     search,
     keyMap,
-    tableRef
+    tableRef,
   );
 
 function writeFiltersToUrl() {
@@ -604,7 +634,7 @@ watch(
     tableFilters.value = base;
     applyNow();
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const groupColspan = computed(() => {
@@ -617,7 +647,7 @@ const groupColspan = computed(() => {
 const groupHidden = computed(
   () =>
     !selectedColumns.value.includes("counts") &&
-    !selectedColumns.value.includes("pct")
+    !selectedColumns.value.includes("pct"),
 );
 
 const dbIndexMap = computed(() => {

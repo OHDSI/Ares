@@ -1,7 +1,10 @@
 <template>
   <Transition name="bh-fade">
     <div v-if="loaderState !== 'idle'" class="section">
-      <BlackHoleLoader :state="loaderState" :text="text" />
+      <BlackHoleLoader
+        :state="loaderState"
+        :text="text ?? $t('strategus.characterization.computing')"
+      />
     </div>
   </Transition>
 </template>
@@ -17,7 +20,7 @@ defineProps({
   },
   text: {
     type: String,
-    default: "Computing...",
+    default: undefined,
   },
 });
 </script>
@@ -26,7 +29,9 @@ defineProps({
 @import "../styles.css";
 
 .bh-fade-enter-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .bh-fade-enter-from {

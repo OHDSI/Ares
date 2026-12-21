@@ -4,7 +4,7 @@
     :pt="{
       root: { class: 'min-w-[1000px] max-w-[1500px]' },
     }"
-    header="Vocabulary Search"
+    :header="$t('widgets.conceptSearch.title')"
     unstyled
     modal
     v-model:visible="displayForm"
@@ -16,9 +16,9 @@
             <InputText
               class="flex-grow"
               v-model="query"
-              title="Search concepts"
-              label="Search concepts"
-              placeholder="Your query"
+              :title="$t('widgets.conceptSearch.searchConcepts')"
+              :label="$t('widgets.conceptSearch.searchConcepts')"
+              :placeholder="$t('widgets.conceptSearch.yourQuery')"
               @keyup.enter="searchApi"
             ></InputText>
             <Dropdown
@@ -26,7 +26,7 @@
               :options="apiSources"
               option-label="sourceKey"
               option-value="sourceKey"
-              placeholder="Vocabulary source"
+              :placeholder="$t('widgets.conceptSearch.vocabularySource')"
             >
             </Dropdown>
             <MultiSelect
@@ -36,7 +36,7 @@
               :options="availableVocabs"
               option-label="VOCABULARY_ID"
               option-value="VOCABULARY_ID"
-              placeholder="Vocabularies"
+              :placeholder="$t('widgets.conceptSearch.vocabularies')"
             >
             </MultiSelect>
             <ColumnSelector
@@ -46,9 +46,9 @@
             />
 
             <Button color="primary" class="search-btn" @click="searchApi"
-              ><span class="uppercase font-light text-white px-2"
-                >Search</span
-              ></Button
+              ><span class="uppercase font-light text-white px-2">{{
+                $t("widgets.conceptSearch.search")
+              }}</span></Button
             >
           </div>
           <div>
@@ -62,7 +62,13 @@
               removable-sort
               size="small"
               paginator
-              currentPageReportTemplate="{first} to {last} of {totalRecords}"
+              :currentPageReportTemplate="
+                $t('common.pageReport', {
+                  first: '{first}',
+                  last: '{last}',
+                  totalRecords: '{totalRecords}',
+                })
+              "
               paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
               :value="searchData"
               :rows="10"
@@ -70,25 +76,25 @@
             >
               <template #empty>
                 <div class="flex justify-center">
-                  <span class="">No data available</span>
+                  <span class="">{{ $t("info.webApi.noData") }}</span>
                 </div>
               </template>
               <Column
                 :hidden="!selectedHeaders.includes('CONCEPT_ID')"
                 sortable
-                header="Concept ID"
+                :header="$t('common.conceptId')"
                 field="CONCEPT_ID"
               ></Column>
               <Column
                 :hidden="!selectedHeaders.includes('CONCEPT_NAME')"
                 sortable
-                header="Concept Name"
+                :header="$t('common.conceptName')"
                 field="CONCEPT_NAME"
               ></Column>
               <Column
                 :hidden="!selectedHeaders.includes('CONCEPT_CLASS_ID')"
                 sortable
-                header="Class"
+                :header="$t('widgets.conceptSearch.class')"
                 field="CONCEPT_CLASS_ID"
                 filter-field="CONCEPT_CLASS_ID"
                 :show-filter-menu="false"
@@ -100,7 +106,7 @@
                     filter
                     v-model="filterModel.value"
                     @change="filterCallback()"
-                    placeholder="Concept Class"
+                    :placeholder="$t('widgets.conceptSearch.conceptClass')"
                     :options="concept_class_options"
                     class="p-column-filter w-full"
                   >
@@ -115,7 +121,7 @@
                 :show-clear-button="false"
                 :hidden="!selectedHeaders.includes('STANDARD_CONCEPT_CAPTION')"
                 sortable
-                header="Standard Concept"
+                :header="$t('widgets.conceptSearch.standardConcept')"
                 field="STANDARD_CONCEPT_CAPTION"
               >
                 <template #filter="{ filterModel, filterCallback }">
@@ -125,7 +131,9 @@
                     v-model="filterModel.value"
                     @change="filterCallback()"
                     :options="standard_concept_options"
-                    placeholder="Standard concept"
+                    :placeholder="
+                      $t('widgets.conceptSearch.standardConceptPlaceholder')
+                    "
                     class="p-column-filter w-full"
                   >
                     <template #option="slotProps">
@@ -139,7 +147,7 @@
                 :show-clear-button="false"
                 :hidden="!selectedHeaders.includes('VOCABULARY_ID')"
                 sortable
-                header="Vocabulary"
+                :header="$t('widgets.conceptSearch.vocabulary')"
                 field="VOCABULARY_ID"
               >
                 <template #filter="{ filterModel, filterCallback }">
@@ -149,7 +157,7 @@
                     v-model="filterModel.value"
                     @change="filterCallback()"
                     :options="vocabulary_options"
-                    placeholder="Vocabularies"
+                    :placeholder="$t('widgets.conceptSearch.vocabularies')"
                     class="p-column-filter w-full"
                   >
                     <template #option="slotProps">
@@ -163,7 +171,7 @@
                 :show-clear-button="false"
                 :hidden="!selectedHeaders.includes('INVALID_REASON_CAPTION')"
                 sortable
-                header="Invalid Reason"
+                :header="$t('widgets.conceptSearch.invalidReason')"
                 field="INVALID_REASON_CAPTION"
               >
                 <template #filter="{ filterModel, filterCallback }">
@@ -172,7 +180,7 @@
                     filter
                     v-model="filterModel.value"
                     @change="filterCallback()"
-                    placeholder="Reasons"
+                    :placeholder="$t('widgets.conceptSearch.reasons')"
                     :options="invalid_reason_options"
                     class="p-column-filter w-full"
                   >
@@ -187,7 +195,7 @@
                 :show-clear-button="false"
                 :hidden="!selectedHeaders.includes('DOMAIN_ID')"
                 sortable
-                header="Domain"
+                :header="$t('common.domain')"
                 field="DOMAIN_ID"
               >
                 <template #filter="{ filterModel, filterCallback }">
@@ -197,7 +205,7 @@
                     v-model="filterModel.value"
                     @change="filterCallback()"
                     :options="domain_options"
-                    placeholder="Domains"
+                    :placeholder="$t('widgets.conceptSearch.domains')"
                     class="p-column-filter w-full"
                   >
                     <template #option="slotProps">
@@ -210,7 +218,7 @@
                 :pt="{ headerContent: 'justify-end' }"
                 :hidden="!selectedHeaders.includes('record_count')"
                 sortable
-                header="RC"
+                :header="$t('widgets.conceptSearch.rc')"
                 field="record_count"
               >
                 <template #body="slotProps">
@@ -223,7 +231,7 @@
                 :pt="{ headerContent: 'justify-end' }"
                 :hidden="!selectedHeaders.includes('desc_record_count')"
                 sortable
-                header="DRC"
+                :header="$t('widgets.conceptSearch.drc')"
                 field="desc_record_count"
               >
                 <template #body="slotProps">
@@ -236,7 +244,7 @@
                 :pt="{ headerContent: 'justify-end' }"
                 :hidden="!selectedHeaders.includes('person_count')"
                 sortable
-                header="PC"
+                :header="$t('widgets.conceptSearch.pc')"
                 field="person_count"
               >
                 <template #body="slotProps">
@@ -249,7 +257,7 @@
                 :pt="{ headerContent: 'justify-end' }"
                 :hidden="!selectedHeaders.includes('desc_person_count')"
                 sortable
-                header="DPC"
+                :header="$t('widgets.conceptSearch.dpc')"
                 field="desc_person_count"
               >
                 <template #body="slotProps">
@@ -267,7 +275,7 @@
                   <div
                     class="flex items-center content-center align-middle gap-1"
                   >
-                    <span>Status</span>
+                    <span>{{ $t("widgets.conceptSearch.status") }}</span>
                     <i
                       class="pi pi-question-circle"
                       v-tooltip.top="{
@@ -335,9 +343,9 @@
         </div>
       </div>
       <div class="absolute bottom-0 right-0">
-        <Button text severity="danger" size="large" @click="close"
-          >CLOSE</Button
-        >
+        <Button text severity="danger" size="large" @click="close">{{
+          $t("widgets.conceptSearch.close")
+        }}</Button>
       </div>
     </div>
   </Dialog>
@@ -348,7 +356,7 @@
     }"
     modal
     v-model:visible="displayForm"
-    header="New Concept"
+    :header="$t('widgets.conceptSearch.newConcept')"
   >
     <div class="p-3">
       <div class="flex flex-col gap-5">
@@ -356,7 +364,7 @@
           v-model.number="editedItem.CONCEPT_ID"
           :rules="[rules.required, rules.concept]"
           prepend-icon="mdi-chart-timeline-variant-shimmer"
-          label="Concept ID"
+          :label="$t('common.conceptId')"
           density="compact"
           variant="outlined"
           :success-messages="successMessage"
@@ -366,7 +374,7 @@
         <Dropdown
           v-model="editedItem.DOMAIN_ID"
           :rules="[rules.required]"
-          label="Domain"
+          :label="$t('common.domain')"
           option-label="title"
           prepend-icon="mdi-folder"
           density="compact"
@@ -377,15 +385,19 @@
         </Dropdown>
       </div>
       <div class="flex flex-row justify-between relative bottom-0">
-        <Button text severity="danger" size="large" @click="displayForm = false"
-          >CANCEL</Button
+        <Button
+          text
+          severity="danger"
+          size="large"
+          @click="displayForm = false"
+          >{{ $t("widgets.conceptSearch.cancel") }}</Button
         >
         <Button
           text
           severity="info"
           size="large"
           @click="saveChanges(editedItem)"
-          >LOAD</Button
+          >{{ $t("widgets.conceptSearch.load") }}</Button
         >
       </div>
     </div>
@@ -407,6 +419,7 @@ import ColumnSelector from "@/shared/ui/columnSelector";
 
 import { ref, onBeforeMount, watch, Ref, nextTick } from "vue";
 import { computed } from "vue";
+import { useI18n } from "vue-i18n";
 import InputText from "primevue/inputtext";
 import Dropdown from "primevue/dropdown";
 import Button from "primevue/button";
@@ -450,11 +463,7 @@ const concept_class_options = computed(() => {
 });
 
 const standard_concept_options = computed(() => {
-  return getValuesArray(
-    searchData.value,
-    "STANDARD_CONCEPT_CAPTION",
-    true
-  );
+  return getValuesArray(searchData.value, "STANDARD_CONCEPT_CAPTION", true);
 });
 
 const vocabulary_options = computed(() => {
@@ -462,71 +471,69 @@ const vocabulary_options = computed(() => {
 });
 
 const invalid_reason_options = computed(() => {
-  return getValuesArray(
-    searchData.value,
-    "INVALID_REASON_CAPTION",
-    true
-  );
+  return getValuesArray(searchData.value, "INVALID_REASON_CAPTION", true);
 });
 
 const domain_options = computed(() => {
   return getValuesArray(searchData.value, "DOMAIN_ID", true);
 });
 
+const { t } = useI18n();
+
 const headers = ref({
   CONCEPT_ID: {
-    label: "Concept Id",
+    label: t("widgets.conceptSearch.columns.conceptId"),
     key: "CONCEPT_ID",
     show: true,
   },
   CONCEPT_NAME: {
-    label: "Concept Name",
+    label: t("common.conceptName"),
     key: "CONCEPT_NAME",
     show: true,
   },
   CONCEPT_CLASS_ID: {
-    label: "Class",
+    label: t("widgets.conceptSearch.class"),
     key: "CONCEPT_CLASS_ID",
     show: false,
   },
   STANDARD_CONCEPT_CAPTION: {
-    label: "Standard Concept",
+    label: t("widgets.conceptSearch.standardConcept"),
     key: "STANDARD_CONCEPT_CAPTION",
     show: true,
   },
   VOCABULARY_ID: {
-    label: "Vocabulary",
+    label: t("widgets.conceptSearch.vocabulary"),
     key: "VOCABULARY_ID",
     show: false,
   },
   INVALID_REASON_CAPTION: {
-    label: "Invalid Reason",
+    label: t("widgets.conceptSearch.invalidReason"),
     key: "INVALID_REASON_CAPTION",
     show: false,
   },
   DOMAIN_ID: {
-    label: "Domain",
+    label: t("common.domain"),
     key: "DOMAIN_ID",
     show: false,
   },
 
   record_count: {
-    label: "Record count",
+    label: t("widgets.conceptSearch.columns.recordCount"),
     key: "record_count",
     show: true,
   },
   desc_record_count: {
-    label: "Descendant record count",
+    label: t("widgets.conceptSearch.columns.descendantRecordCount"),
     key: "desc_record_count",
     show: true,
   },
   person_count: {
-    label: "Person count",
+    label: t("widgets.conceptSearch.columns.personCount"),
     key: "person_count",
     show: true,
   },
   desc_person_count: {
-    label: "Descendant person count",
+    label: t("widgets.conceptSearch.columns.descendantPersonCount"),
     key: "desc_person_count",
     show: true,
   },
@@ -539,10 +546,10 @@ const getHeaders = computed(() => {
 });
 
 const tooltipValue =
-  "<div><i class='pi pi-plus text-primary-500'></i> - <span>Add concept</span></div> " +
-  "<div><i class='pi pi-spin pi-spinner'></i> - <span>Concept is loading</span></div> " +
-  "<div><i class='pi pi-times text-red-500 '></i> - <span>Concept N/A</span></div> " +
-  "<div><i class='pi pi-check  text-green-500'></i> - <span>Concept is loaded</span></div>";
+  `<div><i class='pi pi-plus text-primary-500'></i> - <span>${t("widgets.conceptSearch.statusHelp.add")}</span></div> ` +
+  `<div><i class='pi pi-spin pi-spinner'></i> - <span>${t("widgets.conceptSearch.statusHelp.loading")}</span></div> ` +
+  `<div><i class='pi pi-times text-red-500 '></i> - <span>${t("widgets.conceptSearch.statusHelp.notAvailable")}</span></div> ` +
+  `<div><i class='pi pi-check  text-green-500'></i> - <span>${t("widgets.conceptSearch.statusHelp.loaded")}</span></div>`;
 
 const displayForm = computed({
   get: function () {
@@ -554,12 +561,21 @@ const displayForm = computed({
 });
 
 const domains: Ref<DataTableHeader[]> = ref([
-  { title: "Condition occurrence", key: "Condition" },
-  { title: "Drug Exposure", key: "Drug" },
-  { title: "Device Exposure", key: "Device" },
-  { title: "Measurement", key: "Measurement" },
-  { title: "Procedure Occurrence", key: "Procedure" },
-  { title: "Observation", key: "Observation" },
+  {
+    title: t("widgets.conceptSearch.domainOptions.conditionOccurrence"),
+    key: "Condition",
+  },
+  { title: t("explorer.comparison.drugExposure"), key: "Drug" },
+  { title: t("explorer.comparison.deviceExposure"), key: "Device" },
+  {
+    title: t("widgets.conceptSearch.domainOptions.measurement"),
+    key: "Measurement",
+  },
+  { title: t("explorer.comparison.procedureOccurrence"), key: "Procedure" },
+  {
+    title: t("widgets.conceptSearch.domainOptions.observation"),
+    key: "Observation",
+  },
 ]);
 
 const loadedConcepts = ref({});
@@ -614,7 +630,9 @@ async function fetchVocabularies() {
     const error = store.getters.getApiData?.error;
     if (error) {
       store.dispatch(ADD_ALERT, {
-        message: `WebAPI server replied with status code ${error.response.status}`,
+        message: t("widgets.conceptSearch.webApiStatus", {
+          code: error.response.status,
+        }),
         status: errorMessages.webApiErrors[error.response.status],
       });
       return;
@@ -662,7 +680,9 @@ const searchApi = async function () {
       const error = store.getters.getApiData?.error;
       if (error) {
         store.dispatch(ADD_ALERT, {
-          message: `WebAPI server replied with status code ${error.response.status}`,
+          message: t("widgets.conceptSearch.webApiStatus", {
+            code: error.response.status,
+          }),
           status: errorMessages.webApiErrors[error.response.status],
         });
       } else {
@@ -676,7 +696,7 @@ const searchApi = async function () {
             recordCount = response.data;
             const flattenedRecordCount = recordCount.reduce(
               (acc, obj) => ({ ...acc, ...obj }),
-              {}
+              {},
             );
             searchData.value = data.map((val) => {
               const concept = flattenedRecordCount[val.CONCEPT_ID];
@@ -700,7 +720,7 @@ const searchApi = async function () {
 };
 const saveChanges = async (item) => {
   if (props.addedConcepts[item.CONCEPT_ID] === "Loaded") {
-    errors.value = "This concept has already been loaded";
+    errors.value = t("widgets.conceptSearch.alreadyLoaded");
     return;
   }
   if (!webapiEnabled || !authenticated.value) {
@@ -733,7 +753,7 @@ const saveChanges = async (item) => {
   const conceptData = toRaw(store.getters.getData.concept) || {};
 
   if (!Object.keys(conceptData).length) {
-    errors.value = "Requested concept is not found across data sources";
+    errors.value = t("widgets.conceptSearch.notFound");
     missingConcepts.value = { ...missingConcepts.value, [conceptId]: true };
     if (!props.multiSelection) {
       loadedConcepts.value = {};
@@ -742,7 +762,7 @@ const saveChanges = async (item) => {
     loadedConcepts.value = props.multiSelection
       ? { ...loadedConcepts.value, [conceptId]: "Loaded" }
       : { [conceptId]: "Loaded" };
-    successMessage.value = ["Concept loaded"];
+    successMessage.value = [t("widgets.conceptSearch.conceptLoaded")];
   }
 };
 
@@ -769,7 +789,7 @@ watch(vocabularySource, () => {
 });
 
 watch(editedItem, (): void => {
-  emit("inputChanged", editedItem);
+  emit("inputChanged", editedItem.value);
 });
 watch(loadedConcepts, (): void => {
   emit("save", loadedConcepts.value);
@@ -780,10 +800,10 @@ watch(missingConcepts, (): void => {
 });
 
 const rules = {
-  required: (value) => !!value || "Required field",
+  required: (value) => !!value || t("widgets.conceptSearch.requiredField"),
   concept: (value) => {
     const pattern = /^\d+$/;
-    return pattern.test(value) || "The field is digits only";
+    return pattern.test(value) || t("widgets.conceptSearch.digitsOnly");
   },
 };
 const apiSources = ref([]);

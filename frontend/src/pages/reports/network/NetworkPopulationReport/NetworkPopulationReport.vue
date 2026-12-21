@@ -1,6 +1,6 @@
 <template>
   <div v-if="!store.getters.getErrors" class="flex flex-col gap-10">
-    <PageHeader title="Network Population Overview" />
+    <PageHeader :title="$t('reports.network.population.title')" />
     <div class="flex flex-col gap-5">
       <AgeAtFirstObservation />
       <CumulativeObservation />
