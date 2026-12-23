@@ -11,7 +11,7 @@ export default function networkDataDensityReport(data) {
     processedData = densityTotal.reduce(
       (prevValue, current) => [
         ...prevValue,
-        ...current.data.map((value) => ({
+        ...(current.data ?? []).map((value) => ({
           ...value,
           cdm_source_key: current.source.cdm_source_key,
           cdm_release_key: current.source.releases[0]?.release_id,

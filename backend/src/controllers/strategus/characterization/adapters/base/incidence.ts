@@ -13,6 +13,19 @@ import type {
 } from "#types/index.js";
 import type { NamedParams } from "#types/index.js";
 
+const OVERALL_STRATUM = "Any";
+
+function stratumFilter(
+  column: string,
+  param: string,
+  value: string | null | undefined,
+): string {
+  const matches = `LOWER(${column}) = LOWER(@${param})`;
+  return value?.toLowerCase() === OVERALL_STRATUM.toLowerCase()
+    ? `AND (${matches} OR ${column} IS NULL)`
+    : `AND ${matches}`;
+}
+
 export async function getIncidenceRates({
   schema,
   ciTablePrefix = "ci_",
@@ -52,19 +65,19 @@ export async function getIncidenceRates({
   );
   const subgroupClause = addOptionalClause(
     subgroupName !== null && subgroupName !== undefined,
-    `AND LOWER(i.subgroup_name) = LOWER(@subgroupName)`,
+    stratumFilter("i.subgroup_name", "subgroupName", subgroupName),
   );
   if (subgroupName !== null && subgroupName !== undefined)
     params["subgroupName"] = subgroupName;
   const ageGroupClause = addOptionalClause(
     ageGroupName !== null && ageGroupName !== undefined,
-    `AND LOWER(i.age_group_name) = LOWER(@ageGroupName)`,
+    stratumFilter("i.age_group_name", "ageGroupName", ageGroupName),
   );
   if (ageGroupName !== null && ageGroupName !== undefined)
     params["ageGroupName"] = ageGroupName;
   const genderClause = addOptionalClause(
     genderName !== null && genderName !== undefined,
-    `AND LOWER(i.gender_name) = LOWER(@genderName)`,
+    stratumFilter("i.gender_name", "genderName", genderName),
   );
   if (genderName !== null && genderName !== undefined)
     params["genderName"] = genderName;
@@ -165,7 +178,8 @@ export async function getIncidenceRates({
       }
       for (const key of Object.keys(r) as (keyof IncidenceRateResult)[]) {
         if (r[key] === null || r[key] === undefined)
-          (r as unknown as Record<string, unknown>)[key as string] = "Any";
+          (r as unknown as Record<string, unknown>)[key as string] =
+            OVERALL_STRATUM;
       }
       (r as unknown as Record<string, unknown>)["tar"] =
         `( ${r.tarStartWith} + ${r.tarStartOffset} ) - ( ${r.tarEndWith} + ${r.tarEndOffset} )`;

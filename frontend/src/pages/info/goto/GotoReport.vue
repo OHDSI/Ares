@@ -17,6 +17,12 @@
         </li>
       </ul>
     </div>
+    <div v-else-if="failed" class="flex flex-col gap-3 items-center">
+      <p>This report could not be opened. It may not exist or have no data.</p>
+      <router-link class="underline" replace :to="{ name: 'home' }">
+        Go to the home page
+      </router-link>
+    </div>
     <BlackHoleLoader
       v-else
       :escalate="true"
@@ -41,14 +47,29 @@ import BlackHoleLoader from "@/shared/ui/blackHoleLoader";
 const route = useRoute();
 const router = useRouter();
 const store = useStore();
-const { getDefaultSourceRelease } = useDefaultSource();
+const { getDefaultSource, getDefaultSourceRelease } = useDefaultSource();
 
 const reportRouteName = route.params.reportRouteName as string;
 const domain = route.query.domain as string | undefined;
-const extraParams = domain ? { domain } : {};
+const concept = route.query.concept as string | undefined;
+const extraParams = {
+  ...(domain && { domain }),
+  ...(concept && { concept }),
+};
 
 const unresolvedSource = ref<string | null>(null);
 const sourceChoices = ref<Source[]>([]);
+const failed = ref(false);
+
+function redirect(location: RouteLocationRaw): void {
+  try {
+    router.resolve(location);
+  } catch {
+    failed.value = true;
+    return;
+  }
+  router.replace(location);
+}
 
 function reportLocation(
   source: Source,
@@ -81,7 +102,7 @@ onMounted(async () => {
   // we never set — passing cdm/release would land them in the wrong slot
   // positionally, silently swapping on the next reload of the resulting URL.
   if (isNetworkReport() || reportRouteName === "networkComparisonTool") {
-    router.replace({ name: reportRouteName });
+    redirect({ name: reportRouteName });
     return;
   }
 
@@ -91,9 +112,13 @@ onMounted(async () => {
   if (requested) {
     const matches = matchSources(sources, requested);
     if (matches.length === 1) {
-      router.replace(
+      redirect(
         reportLocation(matches[0], route.query.release as string | undefined),
       );
+      return;
+    }
+    if (!sources.length) {
+      failed.value = true;
       return;
     }
     sourceChoices.value = matches.length > 0 ? matches : sources;
@@ -101,8 +126,8 @@ onMounted(async () => {
     return;
   }
 
-  const defaults = getDefaultSourceRelease();
-  router.replace({
+  const defaults = getDefaultSourceRelease() ?? getDefaultSource();
+  redirect({
     name: reportRouteName,
     params: { ...extraParams, ...(defaults ?? {}) },
   });

@@ -28,6 +28,7 @@ export function useCharacterizationJob() {
   const steps = ref<JobStep[]>([]);
   const progress = ref(0);
   let timer: ReturnType<typeof setInterval> | null = null;
+  let currentRun = 0;
 
   function stop(): void {
     if (timer) {
@@ -36,20 +37,31 @@ export function useCharacterizationJob() {
     }
   }
 
-  async function run<T>(start: () => Promise<JobStartResponse>): Promise<T> {
+  function cancel(): void {
+    currentRun++;
     stop();
+  }
+
+  function run<T>(start: () => Promise<JobStartResponse>): Promise<T> {
+    cancel();
+    const runId = currentRun;
+    const isCurrent = () => runId === currentRun;
     steps.value = [];
     progress.value = 0;
 
-    const startRes = await start();
-    const jobId = startRes.data.jobId;
-
     return new Promise<T>((resolve, reject) => {
-      const poll = async (): Promise<void> => {
+      const fail = (error: unknown): void => {
+        if (!isCurrent()) return;
+        stop();
+        reject(error);
+      };
+
+      const poll = async (jobId: string): Promise<void> => {
         try {
           const res = (await StrategusService.characterization.getJobStatus(
             jobId,
           )) as JobStatusResponse;
+          if (!isCurrent()) return;
           const job = res.data;
           steps.value = job.steps;
           progress.value = job.progress;
@@ -57,20 +69,22 @@ export function useCharacterizationJob() {
             stop();
             resolve(job.result as T);
           } else if (job.status === "error") {
-            stop();
-            reject(new Error(job.error ?? "Job failed"));
+            fail(new Error(job.error ?? "Job failed"));
           }
         } catch (e) {
-          stop();
-          reject(e);
+          fail(e);
         }
       };
-      timer = setInterval(poll, POLL_INTERVAL_MS);
-      poll();
+
+      start().then(({ data: { jobId } }) => {
+        if (!isCurrent()) return;
+        timer = setInterval(() => poll(jobId), POLL_INTERVAL_MS);
+        poll(jobId);
+      }, fail);
     });
   }
 
-  onUnmounted(stop);
+  onUnmounted(cancel);
 
   return { steps, progress, run };
 }

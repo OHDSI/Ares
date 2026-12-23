@@ -460,6 +460,7 @@ export interface AiAnnotationMatch {
   description: string;
   reportName: string | null;
   domainName: string | null;
+  conceptId: string | null;
   chartName: string;
   createdBy: string;
   createdAt: number;
@@ -475,6 +476,7 @@ interface AiAnnotationRow extends Record<string, unknown> {
   chart_name: string;
   report_name: string;
   domain_name: string | null;
+  concept_id: unknown;
   scopeValue: string | null;
 }
 
@@ -550,7 +552,8 @@ export const searchAnnotationsForAi = async (
         am.scope_value AS scopeValue,
         c.chart_name,
         c.report_name,
-        c.domain_name
+        c.domain_name,
+        c.concept_id
       FROM charts c
       JOIN annotations a ON c.id = a.viz_id
       LEFT JOIN annotations_body ab ON a.id = ab.annotation_id
@@ -573,6 +576,7 @@ export const searchAnnotationsForAi = async (
         description: row.bodyDescription ?? "",
         reportName: row.report_name ?? null,
         domainName: row.domain_name ?? null,
+        conceptId: Number(row.concept_id) > 0 ? String(row.concept_id) : null,
         chartName: row.chart_name,
         createdBy: row.created_by,
         createdAt: toMs(row.created_at),

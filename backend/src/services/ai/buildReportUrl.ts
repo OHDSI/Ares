@@ -7,6 +7,7 @@ export interface BuildReportUrlParams {
   cdm?: string | undefined;
   /** Exact release_id — skips default-release resolution in /goto entirely. */
   release?: string | undefined;
+  concept?: string | undefined;
   /** Strategus cohort_definition_id of the selected target — deep-links into Characterization.vue's target selection. */
   targetId?: number | undefined;
   /** Strategus analysis tab key (e.g. "riskFactors", "dechalRechal", "timeToEvent", "cohortIncidence") — matches ANALYSIS_DEFS keys in Characterization.vue. */
@@ -86,6 +87,7 @@ export function buildReportUrl(
 
   const queryParams: Record<string, string> = { ...entry.query };
   if (params.cdm) queryParams["cdm"] = params.cdm;
+  if (params.concept) queryParams["concept"] = params.concept;
   if (params.release) queryParams["release"] = params.release;
   if (!params.cdm && params.sourceHint)
     queryParams["source"] = params.sourceHint;

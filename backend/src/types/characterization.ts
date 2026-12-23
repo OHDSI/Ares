@@ -125,6 +125,7 @@ export interface BinaryRiskFactorResult {
   nonCaseAverage: number;
   SMD: number;
   absSMD: number;
+  suppressedCaseCount?: number;
 }
 
 export interface ContinuousRiskFactorResult {

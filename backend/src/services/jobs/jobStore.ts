@@ -13,7 +13,7 @@ export interface Job {
   steps: JobStep[];
   result?: unknown;
   error?: string;
-  createdAt: number;
+  finishedAt?: number;
 }
 
 const jobs = new Map<string, Job>();
@@ -22,7 +22,7 @@ const JOB_TTL_MS = 5 * 60 * 1000;
 function sweep(): void {
   const now = Date.now();
   for (const [id, job] of jobs) {
-    if (job.status !== "running" && now - job.createdAt > JOB_TTL_MS) {
+    if (job.finishedAt !== undefined && now - job.finishedAt > JOB_TTL_MS) {
       jobs.delete(id);
     }
   }
@@ -34,7 +34,6 @@ export function createJob(stepLabels: string[]): Job {
     id: randomUUID(),
     status: "running",
     steps: stepLabels.map((label) => ({ label, status: "pending" })),
-    createdAt: Date.now(),
   };
   jobs.set(job.id, job);
   return job;
@@ -51,6 +50,7 @@ export function completeJob(id: string, result: unknown): void {
     if (step.status !== "error") step.status = "done";
   }
   job.status = "done";
+  job.finishedAt = Date.now();
   job.result = result;
 }
 
@@ -61,5 +61,6 @@ export function failJob(id: string, error: string): void {
     if (step.status === "running") step.status = "error";
   }
   job.status = "error";
+  job.finishedAt = Date.now();
   job.error = error;
 }

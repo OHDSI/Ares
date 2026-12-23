@@ -33,7 +33,7 @@ export function useDefaultSource() {
 
   function getDefaultSourceRelease(): {
     cdm: string;
-    release: string | undefined;
+    release: string;
   } | null {
     const settings = store.getters.getSettings;
     const sources: Source[] = store.getters.getSources;
@@ -50,17 +50,21 @@ export function useDefaultSource() {
     const fallbackSource: Source = selectedSource ?? sources[0];
 
     if (defaultSource && !selectedRelease) {
-      const release = defaultSource.releases.find((r) =>
-        settings.defaultSources[defaultSource.cdm_source_key].includes(
-          r.release_id,
-        ),
-      )?.release_id;
-      return { cdm: defaultSource.cdm_source_key, release };
+      const release =
+        defaultSource.releases.find((r) =>
+          settings.defaultSources[defaultSource.cdm_source_key].includes(
+            r.release_id,
+          ),
+        ) ?? defaultSource.releases[0];
+      if (!release) return null;
+      return { cdm: defaultSource.cdm_source_key, release: release.release_id };
     }
 
+    const fallbackRelease = fallbackSource.releases[0];
+    if (!fallbackRelease) return null;
     return {
       cdm: fallbackSource.cdm_source_key,
-      release: fallbackSource.releases[0].release_id,
+      release: fallbackRelease.release_id,
     };
   }
 

@@ -1,7 +1,10 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import dbInstance from "#config/duckdbConnection.js";
-import { searchAnnotationsForAi } from "#controllers/annotations.js";
+import {
+  searchAnnotationsForAi,
+  type AiAnnotationMatch,
+} from "#controllers/annotations.js";
 import logger from "#utils/logger.js";
 import { matchRegistry, reportRegistry } from "#services/ai/reportRegistry.js";
 import { buildReportUrl } from "#services/ai/buildReportUrl.js";
@@ -445,19 +448,26 @@ export function createMcpServer(): McpServer {
     },
   );
 
-  function buildAnnotationUrl(
-    reportName: string | null,
-    scope: { source?: string[]; release?: string[] } | null,
-  ): string | null {
+  function buildAnnotationUrl({
+    reportName,
+    domainName,
+    conceptId,
+    scope,
+  }: AiAnnotationMatch): string | null {
     if (!reportName || !scope?.source?.[0]) return null;
     const entry = reportRegistry.find(
-      (e) => e.source === "classic" && e.routeName === reportName,
+      (e) =>
+        e.source === "classic" &&
+        e.routeName === reportName &&
+        (!e.query?.["domain"] ||
+          e.query["domain"] === domainName?.toLowerCase()),
     );
     if (!entry) return null;
     try {
       return buildReportUrl(entry.id, {
         cdm: scope.source[0],
         release: scope.release?.[0],
+        concept: entry.query?.["domain"] ? (conceptId ?? undefined) : undefined,
       });
     } catch (error) {
       logger.error(
@@ -511,7 +521,7 @@ export function createMcpServer(): McpServer {
               createdBy: a.createdBy,
               createdAt: a.createdAt,
               scope: a.scope,
-              url: buildAnnotationUrl(a.reportName, a.scope),
+              url: buildAnnotationUrl(a),
             })),
           });
         } catch (error) {

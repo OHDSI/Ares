@@ -583,18 +583,23 @@ function processBinaryRiskFactorFeatures({
   }
 
   const caseFeatIndex = new Map<string, Map<string, Row>>();
+  const suppressedCaseCounts = new Map<string, number>();
   for (const r of caseFeatures) {
-    if ((r["sumValue"] as number) < 0) continue;
     const pKey = `${r["databaseId"]}|${r["minPriorObservation"]}|${r["outcomeWashoutDays"]}|${r["riskWindowStart"]}|${r["riskWindowEnd"]}|${r["startAnchor"]}|${r["endAnchor"]}`;
+    const covariateKey = `${r["targetCohortId"]}|${r["outcomeCohortId"]}|${r["covariateId"]}`;
+    if ((r["sumValue"] as number) < 0) {
+      suppressedCaseCounts.set(
+        `${pKey}|${covariateKey}`,
+        Math.abs(r["sumValue"] as number),
+      );
+      continue;
+    }
     let inner = caseFeatIndex.get(pKey);
     if (!inner) {
       inner = new Map();
       caseFeatIndex.set(pKey, inner);
     }
-    inner.set(
-      `${r["targetCohortId"]}|${r["outcomeCohortId"]}|${r["covariateId"]}`,
-      r,
-    );
+    inner.set(covariateKey, r);
   }
 
   const targetFeatIndex = new Map<string, Row[]>();
@@ -631,8 +636,10 @@ function processBinaryRiskFactorFeatures({
     const targetFeats = targetFeatIndex.get(tcKey) ?? [];
 
     for (const t of targetFeats) {
-      const c = caseFeatMap.get(
-        `${t["targetCohortId"]}|${t["outcomeCohortId"]}|${t["covariateId"]}`,
+      const covariateKey = `${t["targetCohortId"]}|${t["outcomeCohortId"]}|${t["covariateId"]}`;
+      const c = caseFeatMap.get(covariateKey);
+      const suppressedCaseCount = suppressedCaseCounts.get(
+        `${pKey}|${covariateKey}`,
       );
 
       const cc_val = (c?.["sumValue"] as number) ?? 0;
@@ -697,6 +704,9 @@ function processBinaryRiskFactorFeatures({
         nonCaseAverage: nca,
         SMD: smd,
         absSMD: Math.abs(smd),
+        ...(!c && suppressedCaseCount !== undefined
+          ? { suppressedCaseCount }
+          : {}),
       });
     }
   }

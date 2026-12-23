@@ -19,24 +19,20 @@ export type MatchResult<T> =
 function matchCandidates<T>(
   items: T[],
   name: string,
-  getName: (item: T) => string,
+  ...getNames: ((item: T) => string)[]
 ): MatchResult<T> {
   const needle = name.trim().toLowerCase();
   if (!needle) return { kind: "none" };
-  const exact = items.find((item) => getName(item).toLowerCase() === needle);
-  if (exact) return { kind: "found", item: exact };
-  const partial = items.filter((item) =>
-    getName(item).toLowerCase().includes(needle),
-  );
-  if (partial.length === 0) return { kind: "none" };
-  if (partial.length === 1) return { kind: "found", item: partial[0]! };
-  return { kind: "ambiguous", candidates: partial };
-}
-
-function firstMatch<T>(...attempts: (() => MatchResult<T>)[]): MatchResult<T> {
-  for (const attempt of attempts) {
-    const result = attempt();
-    if (result.kind !== "none") return result;
+  for (const getName of getNames) {
+    const exact = items.find((item) => getName(item).toLowerCase() === needle);
+    if (exact) return { kind: "found", item: exact };
+  }
+  for (const getName of getNames) {
+    const partial = items.filter((item) =>
+      getName(item).toLowerCase().includes(needle),
+    );
+    if (partial.length === 1) return { kind: "found", item: partial[0]! };
+    if (partial.length > 1) return { kind: "ambiguous", candidates: partial };
   }
   return { kind: "none" };
 }
@@ -65,9 +61,11 @@ export async function resolveDataSource(
   name: string,
 ): Promise<MatchResult<DataSource>> {
   const rows = await getDatasources({ schema });
-  return firstMatch(
-    () => matchCandidates(rows, name, (r) => r.cdmSourceName),
-    () => matchCandidates(rows, name, (r) => r.cdmSourceAbbreviation),
+  return matchCandidates(
+    rows,
+    name,
+    (r) => r.cdmSourceName,
+    (r) => r.cdmSourceAbbreviation,
   );
 }
 
@@ -85,9 +83,11 @@ export async function resolveSchema(
   release: string,
 ): Promise<MatchResult<Pick<DbListEntry, "schemaName" | "dbName">>> {
   const rows = await listReleases();
-  return firstMatch(
-    () => matchCandidates(rows, release, (r) => r.schemaName),
-    () => matchCandidates(rows, release, (r) => r.dbName),
+  return matchCandidates(
+    rows,
+    release,
+    (r) => r.schemaName,
+    (r) => r.dbName,
   );
 }
 

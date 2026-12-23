@@ -426,7 +426,11 @@ async function fetchTargetTable() {
   }
 }
 
+let latestOutcomeFetch = 0;
+
 async function fetchOutcomeTable(targetId) {
+  const fetchId = ++latestOutcomeFetch;
+  const isLatest = () => fetchId === latestOutcomeFetch;
   loadingOutcomes.value = true;
   showContent.value = false;
   outcomeLoaderState.value = "loading";
@@ -461,18 +465,21 @@ async function fetchOutcomeTable(targetId) {
         console.warn("Failed to fetch outcome data availability:", e);
       }
     }
+    if (!isLatest()) return;
     outcomeTable.value = outcomes;
     if (Date.now() - loadStart >= 600) {
       outcomeLoaderState.value = "success";
       await new Promise((r) => setTimeout(r, 1100));
+      if (!isLatest()) return;
     }
     outcomeLoaderState.value = "idle";
     await new Promise((r) => setTimeout(r, 220));
+    if (!isLatest()) return;
     showContent.value = true;
   } catch {
-    outcomeLoaderState.value = "error";
+    if (isLatest()) outcomeLoaderState.value = "error";
   } finally {
-    loadingOutcomes.value = false;
+    if (isLatest()) loadingOutcomes.value = false;
   }
 }
 

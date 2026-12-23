@@ -52,6 +52,7 @@ import {
 } from "#services/ai/suppressedCounts.js";
 import { detectSchemaVersion } from "#utils/schemaVersion.js";
 import type {
+  BinaryRiskFactorResult,
   CovariateRef,
   DataSource,
   IncidenceOptions,
@@ -558,6 +559,15 @@ const CASE_COUNT_FIELDS: SuppressibleFields = {
   counts: ["rowCount", "personCount", "withoutExcludedPersonCount"],
 };
 
+function restoreSuppressedCaseCount({
+  suppressedCaseCount,
+  ...row
+}: BinaryRiskFactorResult) {
+  return suppressedCaseCount === undefined
+    ? row
+    : { ...row, caseCount: -suppressedCaseCount, caseAverage: -1 };
+}
+
 async function binaryRiskFactorFields(
   schema: string,
 ): Promise<SuppressibleFields> {
@@ -759,7 +769,7 @@ export async function getBinaryRiskFactorsAnswer({
     if (result?.[0]) ctx.washout = result[0].outcomeWashoutDays;
 
     const masked = maskSuppressed(
-      limited.rows,
+      limited.rows.map(restoreSuppressedCaseCount),
       await binaryRiskFactorFields(schema),
     );
 
