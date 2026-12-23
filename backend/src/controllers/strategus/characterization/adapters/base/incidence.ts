@@ -52,19 +52,19 @@ export async function getIncidenceRates({
   );
   const subgroupClause = addOptionalClause(
     subgroupName !== null && subgroupName !== undefined,
-    `AND i.subgroup_name = @subgroupName`,
+    `AND LOWER(i.subgroup_name) = LOWER(@subgroupName)`,
   );
   if (subgroupName !== null && subgroupName !== undefined)
     params["subgroupName"] = subgroupName;
   const ageGroupClause = addOptionalClause(
     ageGroupName !== null && ageGroupName !== undefined,
-    `AND i.age_group_name = @ageGroupName`,
+    `AND LOWER(i.age_group_name) = LOWER(@ageGroupName)`,
   );
   if (ageGroupName !== null && ageGroupName !== undefined)
     params["ageGroupName"] = ageGroupName;
   const genderClause = addOptionalClause(
     genderName !== null && genderName !== undefined,
-    `AND i.gender_name = @genderName`,
+    `AND LOWER(i.gender_name) = LOWER(@genderName)`,
   );
   if (genderName !== null && genderName !== undefined)
     params["genderName"] = genderName;

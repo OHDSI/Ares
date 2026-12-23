@@ -1,6 +1,7 @@
 import { DBSQLClient } from "@databricks/sql";
 import { AsyncLocalStorage } from "async_hooks";
 import logger from "#utils/logger.js";
+import { isTextColumn } from "#shared/textColumns.js";
 import type {
   DatabricksConfig,
   NamedParams,
@@ -72,7 +73,7 @@ function camelCaseRow(row: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const key of Object.keys(row)) {
     let val = row[key];
-    if (typeof val === "string" && val !== "") {
+    if (typeof val === "string" && val !== "" && !isTextColumn(key)) {
       const num = Number(val);
       if (!isNaN(num) && String(num) === val) val = num;
     }

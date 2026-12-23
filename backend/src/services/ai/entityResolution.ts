@@ -71,11 +71,20 @@ export async function resolveDataSource(
   );
 }
 
+export async function listReleases(): Promise<
+  Pick<DbListEntry, "schemaName" | "dbName">[]
+> {
+  if (DB_LIST_SCHEMA) {
+    const rows = await getDbList({ listSchema: DB_LIST_SCHEMA });
+    if (rows.length > 0) return rows;
+  }
+  return [{ schemaName: DEFAULT_SCHEMA, dbName: DEFAULT_SCHEMA }];
+}
+
 export async function resolveSchema(
   release: string,
-): Promise<MatchResult<DbListEntry>> {
-  if (!DB_LIST_SCHEMA) return { kind: "none" };
-  const rows = await getDbList({ listSchema: DB_LIST_SCHEMA });
+): Promise<MatchResult<Pick<DbListEntry, "schemaName" | "dbName">>> {
+  const rows = await listReleases();
   return firstMatch(
     () => matchCandidates(rows, release, (r) => r.schemaName),
     () => matchCandidates(rows, release, (r) => r.dbName),
@@ -83,10 +92,6 @@ export async function resolveSchema(
 }
 
 export async function resolveLatestSchema(): Promise<string> {
-  if (DB_LIST_SCHEMA) {
-    const rows = await getDbList({ listSchema: DB_LIST_SCHEMA });
-    const [latest] = rows;
-    if (latest) return latest.schemaName;
-  }
-  return DEFAULT_SCHEMA;
+  const [latest] = await listReleases();
+  return latest?.schemaName ?? DEFAULT_SCHEMA;
 }

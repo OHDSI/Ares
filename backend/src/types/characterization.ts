@@ -297,17 +297,31 @@ export interface DeChallengeRechallengeResult {
 
 export interface DeChallengeFailRow {
   databaseId: string;
-  databaseName: string;
-  targetId: number;
-  outcomeId: number;
-  subjectId: number;
+  targetCohortDefinitionId: number;
+  outcomeCohortDefinitionId: number;
+  personKey: number;
+  subjectId: number | null;
   dechallengeStopInterval: number;
   dechallengeEvaluationWindow: number;
+  dechallengeExposureNumber: number;
+  dechallengeExposureStartDateOffset: number | null;
+  dechallengeExposureEndDateOffset: number | null;
+  dechallengeOutcomeNumber: number;
+  dechallengeOutcomeStartDateOffset: number | null;
+  rechallengeExposureNumber: number;
+  rechallengeExposureStartDateOffset: number | null;
+  rechallengeExposureEndDateOffset: number | null;
+  rechallengeOutcomeNumber: number;
+  rechallengeOutcomeStartDateOffset: number | null;
   [key: string]: unknown;
 }
 
 export interface OutcomeAvailabilityResult {
-  targetId: number;
   outcomeId: number;
+  hasDechalData: boolean;
+  hasRiskFactorData: boolean;
+  hasCaseSeriesData: boolean;
+  hasTimeToEventData: boolean;
+  hasIncidenceData: boolean;
   [key: string]: unknown;
 }

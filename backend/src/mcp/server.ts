@@ -21,6 +21,8 @@ import {
   getDechallengeRechallengeFailsAnswer,
   getTimeToEventSourcesAnswer,
   getTimeToEventAnswer,
+  getDatabaseComparisonAnswer,
+  getCohortComparisonAnswer,
   getOutcomeDataAvailabilityAnswer,
   listCharacterizationCohortsAnswer,
   listCharacterizationOutcomesAnswer,
@@ -46,11 +48,11 @@ function toErrorResult(error: unknown, label: string) {
 const ANNOTATIONS_ENABLED = process.env["ANNOTATIONS_ENABLED"] !== "false";
 
 const ARES_INSTRUCTIONS = [
-  `ARES (A Research Exploration System) is a web app for exploring and assessing observational healthcare data standardized to the OMOP Common Data Model (CDM). It is NOT a patient-record lookup system - everything it shows is aggregate counts, statistics, and distributions computed across a population, never an individual patient's record. Do not imply otherwise.`,
+  `ARES (A Research Exploration System) is a web app for exploring and assessing observational healthcare data standardized to the OMOP Common Data Model (CDM). It is NOT a patient-record lookup system - it shows aggregate counts, statistics, and distributions computed across a population. The one exception is the failed dechallenge/rechallenge cases, which are de-identified timelines without patient identifiers. Do not imply otherwise.`,
   `ARES organizes data at three levels: Network (summary across every connected data source), Data Source (one provider/payer's dataset), and Release (one versioned snapshot of a data source's data - a data source can have multiple releases over time, e.g. a 2023 and a 2024 release). Most reports exist at exactly one of these levels.`,
   `Two distinct kinds of content live in ARES, backed by different tool groups:`,
   `- Classic data characterization and quality reports - demographics, data quality checks, costs, observation periods, unmapped vocabulary codes, feasibility, generation performance, and similar, at the network/source/release levels described above. Reachable via the "navigate" tool, which knows the full catalog of these report types.`,
-  `- Strategus characterization - cohort-based epidemiological analyses (binary/continuous risk factors, case series, incidence rates, dechallenge/rechallenge, time-to-event, outcome data availability) computed against user-defined cohorts within a specific release. Reachable via the "qa_*" tools for numeric answers and the "list_characterization_*" tools to discover valid cohort/outcome names first. Cohort comparison and database comparison (the other two Strategus analysis types "list_characterization_cohorts"/"list_characterization_outcomes" can flag as present) have no qa_* tool yet - if a user asks about those, say so and point them at "navigate" for the general Characterization report rather than guessing at numbers.`,
+  `- Strategus characterization - cohort-based epidemiological analyses (binary/continuous risk factors, case series, incidence rates, dechallenge/rechallenge, time-to-event, outcome data availability, comparing one cohort across databases, comparing two cohorts within a database) computed against user-defined cohorts within a specific release. Reachable via the "qa_*" tools for numeric answers and the "list_characterization_*" tools to discover valid cohort/outcome names first.`,
   `Users can also leave annotations (notes/comments) on individual charts in either kind of report - searchable via "search_annotations".`,
   `If a question doesn't clearly map to one of these tool groups, say so and ask for clarification rather than guessing - never invent report names, URLs, cohort names, or capabilities ARES doesn't have. When a tool call fails or returns no match, relay that honestly rather than filling the gap with a plausible-sounding guess.`,
   `All Strategus characterization analyses (risk factors, incidence, dechallenge/rechallenge, time-to-event) are DESCRIPTIVE AND ASSOCIATIONAL, computed from unadjusted observational data within one database/release — none of them establish causation on their own, none of them generalize beyond the queried database, and small counts may reflect noise as much as signal. Every qa_* result includes a "note" field with the specific statistical caveats for that analysis (what the numbers actually mean, common misreadings to avoid) — read and apply it, don't just relay the raw numbers. Never phrase a characterization result as "X causes Y"; phrase it as an association observed in that data.`,
@@ -61,10 +63,13 @@ const NAVIGATE_DESCRIPTION = [
   `Return a link to an ARES report page for a topic the user is asking about.`,
   `This tool knows about ${reportRegistry.length} report types spanning the network, data source, and release levels - the list below is exhaustive, not illustrative, so do not assume a topic isn't covered without calling this tool. The "report" argument is free text matched by keyword against this catalog, not a fixed enum:`,
   reportRegistry.map((entry) => `- ${entry.description}`).join("\n"),
-  `For classic (non-Strategus) reports, the returned link lands on a default data source and release - ARES will show a source/release picker there so the user can switch to the one they meant. For the Strategus Characterization report, the link is scoped to the most recent release.`,
+  `For classic (non-Strategus) reports, the link opens the named data source's latest release, or a default source if none was given; the user can switch source/release there. For the Strategus Characterization report, the link is scoped to the most recent release.`,
   `Always relay the exact "url" field from this tool's result verbatim in your answer - never invent, guess, or reconstruct a URL yourself, and never claim a report type doesn't exist without having called this tool first.`,
   `Use this tool when the user wants to be shown or taken to a page, not when they want a specific numeric answer (use a qa_* tool for that).`,
 ].join("\n\n");
+
+const NARROW_FIRST =
+  'Unless the user already named a database and time-at-risk (TAR), call qa_riskFactorFilters first and let them pick; a call with no filters is rejected. Returns the top rows up to "limit" plus totalCount.';
 
 export function createMcpServer(): McpServer {
   const server = new McpServer(
@@ -88,17 +93,19 @@ export function createMcpServer(): McpServer {
           .string()
           .optional()
           .describe(
-            "Data source name, if mentioned - passed through as a hint for the frontend to try to match, not resolved to an ID by the backend",
+            "Data source name, if mentioned. ARES matches it by name when the link is opened, and asks the user to pick a source if it matches none or several - so do not claim the source exists.",
           ),
       },
       outputSchema: qaOutputSchemas.navigate,
     },
     async ({ report, source }) => {
-      const candidates = matchRegistry(report);
+      const candidates = matchRegistry(report, {
+        preferSingleSource: Boolean(source),
+      });
       const best = candidates[0];
       if (!best) {
         return errorResult(
-          `No ARES report matches "${report}" by keyword. This does not necessarily mean no such report exists - try a shorter or more literal keyword drawn from the report's subject matter.`,
+          `No ARES report matches "${report}". Retry at most once with a one- or two-word topic from this tool's catalog; if that fails too, tell the user no matching report was found.`,
         );
       }
 
@@ -127,8 +134,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Risk factor filter options",
       annotations: { readOnlyHint: true, openWorldHint: false },
-      description:
-        'Return the actual Database / Washout / TAR (time-at-risk) combinations that have data for a target (optionally narrowed to an outcome), each with the person count it covers - a cheap discovery call, not the full analysis. These are the SAME three choices the ARES app itself presents on its Risk Factors (and Case Series) screen (a database picker, a Washout dropdown, and a TAR dropdown) - each option\'s "source" is the database, "tar" is the exact label the app\'s TAR dropdown would show (e.g. "(cohort start + 1) - (cohort start + 365)"), and "washout" is the outcome\'s washout period in days (informational - the app doesn\'t let you filter by it, every combination for an outcome already has a fixed washout). Present choices to the user as "which database and time-at-risk window", using the tar label verbatim, NOT as separate riskWindowStart/riskWindowEnd/startAnchor/endAnchor numbers - those are internal values only, present for you to pass through to the analysis tool once the user has picked a tar option, never to show the user directly. ALWAYS call this before qa_binaryRiskFactors, qa_continuousRiskFactors, qa_caseCounts, qa_binaryCaseSeries, or qa_continuousCaseSeries unless the user has already told you exactly which database and TAR they want: present the returned options (or a representative subset if there are many) and let the user pick, rather than guessing values or silently running the unnarrowed analysis. If the user explicitly says they don\'t want to narrow it, you may skip straight to the analysis tool without filters (set unfilteredConfirmed: true there) - but warn them first that the unnarrowed result covers every combination at once and can be very large, possibly too large for your context window.',
+      description: `List the database / TAR (time-at-risk) / washout combinations that have data for a target (optionally one outcome), with person counts. Call this before the qa_* risk factor and case series tools unless the user already chose. Show users each option's "source" and its "tar" label verbatim, never the raw riskWindowStart/riskWindowEnd/startAnchor/endAnchor values - those are only for passing to the next tool once the user has picked.`,
       inputSchema: qaToolSchemas.qa_riskFactorFilters,
       outputSchema: qaOutputSchemas.qa_riskFactorFilters,
     },
@@ -146,8 +152,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Binary risk factors",
       annotations: { readOnlyHint: true, openWorldHint: false },
-      description:
-        "Return binary (yes/no) covariates whose prevalence differs between people who had the outcome and people who didn't, within a target cohort — an unadjusted association (measured by standardized mean difference), not a causal risk factor in the epidemiological sense. Use this for questions like 'what's associated with X leading to Y' or 'what's different about people who had Y' — do not use it to answer 'what causes Y', and don't present results as causal. See the result's \"note\" field for how to read SMD. IMPORTANT: if the user hasn't specified a risk window (riskWindowStart/riskWindowEnd/startAnchor/endAnchor) or data source, call qa_riskFactorFilters first and let the user pick from the real options rather than omitting these and getting every combination at once - the unnarrowed result can be tens of thousands of tokens and may get truncated by the calling client. This tool enforces this: calling it with none of source/riskWindowStart/riskWindowEnd/startAnchor/endAnchor set returns an error instead of data, unless unfilteredConfirmed is explicitly set true - only set that after the user has said, in this conversation, that they want everything unfiltered.",
+      description: `Yes/no covariates whose prevalence differs between people in the target cohort who had the outcome and those who did not, largest standardized mean difference first. Use for "what is associated with Y after X". An unadjusted association, never a cause. ${NARROW_FIRST}`,
       inputSchema: qaToolSchemas.qa_binaryRiskFactors,
       outputSchema: qaOutputSchemas.qa_binaryRiskFactors,
     },
@@ -165,8 +170,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Incidence rates",
       annotations: { readOnlyHint: true, openWorldHint: false },
-      description:
-        "Return incidence results for a target cohort (optionally narrowed to a specific outcome). Returns TWO distinct metrics that must not be confused: incidenceProportionP100p (a plain proportion, per 100 people) and incidenceRateP100py (a rate normalized per 100 person-years of follow-up) — see the result's \"note\" field for the exact formulas and which one applies to a given question. Use this for questions like 'what's the incidence of X' or 'how often does Y happen after X'. IMPORTANT: unfiltered, this returns every data-source/subgroup/age-group/gender/calendar-year combination the release computes, which can be a lot of rows for a release with heavy stratification. If the user hasn't said which they want, ask which data source (and subgroup/age group/gender/year, if this release stratifies by them) before calling, rather than defaulting to everything. This tool enforces this: calling it with none of source/subgroup/ageGroup/gender/startYear set returns an error instead of data, unless unfilteredConfirmed is explicitly set true - only set that after the user has said, in this conversation, that they want the full unfiltered breakdown.",
+      description: `Incidence of an outcome in a target cohort. Returns two different metrics: incidenceProportionP100p (per 100 people) and incidenceRateP100py (per 100 person-years) - always say which one you quote. Ask the user which data source (and subgroup, age group, gender or year) they want first; a call with none of these is rejected. Overall rows come first, up to "limit", plus totalCount.`,
       inputSchema: qaToolSchemas.qa_incidenceRates,
       outputSchema: qaOutputSchemas.qa_incidenceRates,
     },
@@ -184,8 +188,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Continuous risk factors",
       annotations: { readOnlyHint: true, openWorldHint: false },
-      description:
-        "Return continuous (numeric, e.g. age, days) covariates whose average differs between people who had the outcome and people who didn't, within a target cohort — an unadjusted association (measured by standardized mean difference), not a causal risk factor. Use this for 'what's associated with X leading to Y' when the answer is a numeric average/distribution rather than yes/no (for yes/no covariates use qa_binaryRiskFactors) — don't present results as causal. See the result's \"note\" field for how to read SMD. IMPORTANT: if the user hasn't specified a risk window (riskWindowStart/riskWindowEnd/startAnchor/endAnchor) or data source, call qa_riskFactorFilters first and let the user pick from the real options rather than omitting these and getting every combination at once - the unnarrowed result can be tens of thousands of tokens and may get truncated by the calling client. This tool enforces this: calling it with none of source/riskWindowStart/riskWindowEnd/startAnchor/endAnchor set returns an error instead of data, unless unfilteredConfirmed is explicitly set true - only set that after the user has said, in this conversation, that they want everything unfiltered.",
+      description: `Numeric covariates (age, days, scores) whose average differs between people in the target cohort who had the outcome and those who did not, largest standardized mean difference first. For yes/no covariates use qa_binaryRiskFactors. An unadjusted association, never a cause. ${NARROW_FIRST}`,
       inputSchema: qaToolSchemas.qa_continuousRiskFactors,
       outputSchema: qaOutputSchemas.qa_continuousRiskFactors,
     },
@@ -241,8 +244,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Binary case series features",
       annotations: { readOnlyHint: true, openWorldHint: false },
-      description:
-        "Return binary (yes/no) covariates observed among people who HAD the outcome, split into three time phases relative to it - Before (the days before target cohort entry), During (between target entry and the outcome), and After (the days after the outcome) - for a target/outcome, optionally narrowed to a data source and time-at-risk window. Unlike qa_binaryRiskFactors this has NO non-case comparison group - it cannot show association, only what the case group looked like over time. Use it for 'what did patients typically have/take before, during, and after this outcome' - use qa_binaryRiskFactors instead for 'what's associated with having the outcome'. See the result's \"note\" field for exactly what the three phases mean. IMPORTANT: if the user hasn't specified a risk window (riskWindowStart/riskWindowEnd/startAnchor/endAnchor) or data source, call qa_riskFactorFilters first and let the user pick from the real options rather than omitting these and getting every combination at once - the unnarrowed result can be tens of thousands of tokens. This tool enforces this: calling it with none of source/riskWindowStart/riskWindowEnd/startAnchor/endAnchor set returns an error instead of data, unless unfilteredConfirmed is explicitly set true - only set that after the user has said, in this conversation, that they want everything unfiltered.",
+      description: `Yes/no covariates among people who HAD the outcome, in three phases: Before target entry, During (target entry to outcome) and After the outcome. Use for "what did these patients have or take before/during/after". There is no comparison group, so it cannot show association - use qa_binaryRiskFactors for that. ${NARROW_FIRST}`,
       inputSchema: qaToolSchemas.qa_binaryCaseSeries,
       outputSchema: qaOutputSchemas.qa_binaryCaseSeries,
     },
@@ -260,8 +262,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Continuous case series features",
       annotations: { readOnlyHint: true, openWorldHint: false },
-      description:
-        "Return continuous (numeric, e.g. age, days) covariates observed among people who HAD the outcome, split into three time phases relative to it - Before, During, and After (see qa_binaryCaseSeries for exactly what each phase means) - for a target/outcome, optionally narrowed to a data source and time-at-risk window. Unlike qa_continuousRiskFactors this has NO non-case comparison group - it cannot show association, only what the case group's numeric distributions looked like over time. Use it for 'what's associated with X leading to Y' when framed as a case-only descriptive question with a numeric answer rather than yes/no (for yes/no covariates use qa_binaryCaseSeries) - use qa_continuousRiskFactors instead for actual case-vs-non-case association questions. IMPORTANT: if the user hasn't specified a risk window (riskWindowStart/riskWindowEnd/startAnchor/endAnchor) or data source, call qa_riskFactorFilters first and let the user pick from the real options rather than omitting these and getting every combination at once - the unnarrowed result can be tens of thousands of tokens. This tool enforces this: calling it with none of source/riskWindowStart/riskWindowEnd/startAnchor/endAnchor set returns an error instead of data, unless unfilteredConfirmed is explicitly set true - only set that after the user has said, in this conversation, that they want everything unfiltered.",
+      description: `Numeric covariates among people who HAD the outcome, in the same Before/During/After phases as qa_binaryCaseSeries. There is no comparison group, so it cannot show association - use qa_continuousRiskFactors for that. ${NARROW_FIRST}`,
       inputSchema: qaToolSchemas.qa_continuousCaseSeries,
       outputSchema: qaOutputSchemas.qa_continuousCaseSeries,
     },
@@ -296,10 +297,10 @@ export function createMcpServer(): McpServer {
   server.registerTool(
     "qa_dechallengeRechallengeFails",
     {
-      title: "Dechallenge/rechallenge failures (subject-level)",
+      title: "Dechallenge/rechallenge failed cases",
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
-        "Return subject-level dechallenge/rechallenge failure detail for a target/outcome/data source combination - a drill-down into individual cases, not a summary count (use qa_dechallengeRechallenge for the summary). Requires target, outcome, and a data source (this analysis is always scoped to one source). The stop-interval/evaluation-window numbers are internal parameters from the summary analysis, not something a user would name - leave stopInterval/evaluationWindow unset unless you already have exact values from a prior qa_dechallengeRechallenge result; this tool will look up sensible ones automatically otherwise.",
+        "De-identified timelines of the failed cases behind one dechallenge/rechallenge result: when each person's exposures and outcomes started and ended, in days from first exposure - the same data as the ARES 'Failed Dechallenge Cases' chart. For counts and percentages use qa_dechallengeRechallenge instead. Requires target, outcome and data source. Leave stopInterval/evaluationWindow unset unless you have exact values from a prior qa_dechallengeRechallenge result.",
       inputSchema: qaToolSchemas.qa_dechallengeRechallengeFails,
       outputSchema: qaOutputSchemas.qa_dechallengeRechallengeFails,
     },
@@ -336,8 +337,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Time to event",
       annotations: { readOnlyHint: true, openWorldHint: false },
-      description:
-        "Return a descriptive distribution of how long after target cohort entry the outcome tends to occur, optionally narrowed to a specific outcome and/or data source — a histogram of observed timing, NOT a survival curve, hazard estimate, or causal claim about risk changing over time. Use this for questions like 'how long after X does Y typically happen'. IMPORTANT: unfiltered, this returns the full timing histogram for every data source that has data for this target/outcome, which can be a lot of rows. If the user hasn't said which data source they want, call qa_timeToEventSources first to see which sources exist for this target/outcome and ask before defaulting to all of them. This tool enforces this: calling it without source set returns an error instead of data, unless unfilteredConfirmed is explicitly set true - only set that after the user has said, in this conversation, that they want every data source.",
+      description: `Histogram of how long after target cohort entry the outcome occurs - not a survival curve, hazard or causal claim. Use for "how long after X does Y happen". Call qa_timeToEventSources first unless the user named a data source; a call without source is rejected. Returns whole histograms up to "limit" rows, plus totalCount.`,
       inputSchema: qaToolSchemas.qa_timeToEvent,
       outputSchema: qaOutputSchemas.qa_timeToEvent,
     },
@@ -346,6 +346,44 @@ export function createMcpServer(): McpServer {
         return jsonResult(await getTimeToEventAnswer(args));
       } catch (error) {
         return toErrorResult(error, "qa_timeToEvent");
+      }
+    },
+  );
+
+  server.registerTool(
+    "qa_databaseComparison",
+    {
+      title: "Database comparison",
+      annotations: { readOnlyHint: true, openWorldHint: false },
+      description:
+        "Compare the characteristics of ONE cohort between two or more data sources, e.g. 'how do diabetes patients differ between Optum and CPRD'. Largest differences first, up to 'limit', plus totalCount.",
+      inputSchema: qaToolSchemas.qa_databaseComparison,
+      outputSchema: qaOutputSchemas.qa_databaseComparison,
+    },
+    async (args) => {
+      try {
+        return jsonResult(await getDatabaseComparisonAnswer(args));
+      } catch (error) {
+        return toErrorResult(error, "qa_databaseComparison");
+      }
+    },
+  );
+
+  server.registerTool(
+    "qa_cohortComparison",
+    {
+      title: "Cohort comparison",
+      annotations: { readOnlyHint: true, openWorldHint: false },
+      description:
+        "Compare the characteristics of TWO cohorts within one data source, e.g. 'how do ACE inhibitor users differ from beta blocker users'. Not for people with vs without an outcome - use qa_binaryRiskFactors for that. Largest differences first, up to 'limit', plus totalCount.",
+      inputSchema: qaToolSchemas.qa_cohortComparison,
+      outputSchema: qaOutputSchemas.qa_cohortComparison,
+    },
+    async (args) => {
+      try {
+        return jsonResult(await getCohortComparisonAnswer(args));
+      } catch (error) {
+        return toErrorResult(error, "qa_cohortComparison");
       }
     },
   );
@@ -447,6 +485,8 @@ export function createMcpServer(): McpServer {
           limit: z
             .number()
             .int()
+            .min(1)
+            .max(100)
             .optional()
             .describe("Max number of results to return, default 10"),
         },

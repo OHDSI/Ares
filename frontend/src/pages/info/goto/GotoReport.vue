@@ -1,6 +1,24 @@
 <template>
   <div class="flex flex-col justify-center items-center h-[50vh]">
+    <div v-if="unresolvedSource" class="flex flex-col gap-3 items-center">
+      <p>
+        "{{ unresolvedSource }}" doesn't match exactly one data source. Pick the
+        one you meant:
+      </p>
+      <ul class="flex flex-col gap-1 items-center">
+        <li v-for="source in sourceChoices" :key="source.cdm_source_key">
+          <router-link
+            class="underline"
+            replace
+            :to="reportLocation(source, undefined)"
+          >
+            {{ source.cdm_source_name }}
+          </router-link>
+        </li>
+      </ul>
+    </div>
     <BlackHoleLoader
+      v-else
       :escalate="true"
       text="Redirecting..."
       size="lg"
@@ -10,17 +28,46 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { useStore } from "vuex";
 import { explorerActions } from "@/widgets/explorer";
 import { useDefaultSource } from "@/widgets/explorer/lib/useDefaultSource";
+import { matchSources } from "@/pages/info/goto/matchSources";
+import type { Source } from "@/processes/exploreReports/model/interfaces/files/SourceIndex";
 import BlackHoleLoader from "@/shared/ui/blackHoleLoader";
 
 const route = useRoute();
 const router = useRouter();
 const store = useStore();
 const { getDefaultSourceRelease } = useDefaultSource();
+
+const reportRouteName = route.params.reportRouteName as string;
+const domain = route.query.domain as string | undefined;
+const extraParams = domain ? { domain } : {};
+
+const unresolvedSource = ref<string | null>(null);
+const sourceChoices = ref<Source[]>([]);
+
+function reportLocation(
+  source: Source,
+  release: string | undefined,
+): RouteLocationRaw {
+  return {
+    name: reportRouteName,
+    params: {
+      ...extraParams,
+      cdm: source.cdm_source_key,
+      release: release ?? source.releases[0]?.release_id,
+    },
+  };
+}
+
+function isNetworkReport(): boolean {
+  const target = router.getRoutes().find((r) => r.name === reportRouteName);
+  return target !== undefined && !target.path.includes(":cdm");
+}
 
 onMounted(async () => {
   if (!store.getters.explorerLoaded) {
@@ -29,32 +76,35 @@ onMounted(async () => {
     });
   }
 
-  const reportRouteName = route.params.reportRouteName as string;
-
   // networkComparisonTool's own path chains multiple optional positional
   // params (:report?/:cdm?/:release?/:domain?/:concept?) starting with one
   // we never set — passing cdm/release would land them in the wrong slot
   // positionally, silently swapping on the next reload of the resulting URL.
-  if (reportRouteName === "networkComparisonTool") {
+  if (isNetworkReport() || reportRouteName === "networkComparisonTool") {
     router.replace({ name: reportRouteName });
     return;
   }
 
-  // Exact cdm/release (e.g. from an annotation's recorded scope) skip default
-  // resolution entirely and land precisely, rather than on a guessed default.
-  const exactCdm = route.query.cdm as string | undefined;
-  const exactRelease = route.query.release as string | undefined;
-  if (exactCdm) {
-    router.replace({
-      name: reportRouteName,
-      params: exactRelease
-        ? { cdm: exactCdm, release: exactRelease }
-        : { cdm: exactCdm },
-    });
+  const sources: Source[] = store.getters.getSources ?? [];
+  const requested = (route.query.cdm ?? route.query.source) as
+    string | undefined;
+  if (requested) {
+    const matches = matchSources(sources, requested);
+    if (matches.length === 1) {
+      router.replace(
+        reportLocation(matches[0], route.query.release as string | undefined),
+      );
+      return;
+    }
+    sourceChoices.value = matches.length > 0 ? matches : sources;
+    unresolvedSource.value = requested;
     return;
   }
 
   const defaults = getDefaultSourceRelease();
-  router.replace({ name: reportRouteName, params: defaults ?? {} });
+  router.replace({
+    name: reportRouteName,
+    params: { ...extraParams, ...(defaults ?? {}) },
+  });
 });
 </script>

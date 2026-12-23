@@ -1,6 +1,7 @@
 import { queryDb } from "#config/db.js";
 import { parseCovariateNameString } from "../parseCovariateNameString.js";
 import { buildCommonFilterClauses } from "../shared/filterClauses.js";
+import { addOptionalClause } from "#shared/queryHelpers.js";
 import type {
   CharacterizationCohortOptions,
   CharacterizationCohortBinaryResult,
@@ -20,6 +21,7 @@ async function getCharacterizationTargetCohortCounts({
   databaseTable = "database_meta_data",
   targetIds = null,
   databaseIds = null,
+  minPriorObservation = null,
 }: CharacterizationCohortOptions): Promise<Row[]> {
   const params: NamedParams = {};
   const { targetClause, databaseClause: dbClause } = buildCommonFilterClauses(
@@ -27,6 +29,14 @@ async function getCharacterizationTargetCohortCounts({
     { target: "ts.target_id", database: "ts.database_id" },
     params,
   );
+
+  const priorObservationClause = addOptionalClause(
+    minPriorObservation !== null,
+    "AND ts.min_prior_observation = @minPriorObservation",
+  );
+  if (minPriorObservation !== null) {
+    params["minPriorObservation"] = minPriorObservation;
+  }
 
   const sql = `
     SELECT
@@ -47,6 +57,7 @@ async function getCharacterizationTargetCohortCounts({
     WHERE 1 = 1
       ${targetClause}
       ${dbClause}
+      ${priorObservationClause}
     GROUP BY ts.database_id, d.CDM_SOURCE_ABBREVIATION, ts.target_id, cg.cohort_name, ts.min_prior_observation
   `;
 
@@ -61,6 +72,7 @@ export async function getCharacterizationCohortBinary({
   targetIds = null,
   databaseIds = null,
   minThreshold = 0,
+  minPriorObservation = null,
 }: CharacterizationCohortOptions): Promise<CharacterizationCohortBinaryResult> {
   let counts = await getCharacterizationTargetCohortCounts({
     schema,
@@ -69,6 +81,7 @@ export async function getCharacterizationCohortBinary({
     databaseTable,
     targetIds,
     databaseIds,
+    minPriorObservation,
   });
 
   if (targetIds !== null && targetIds !== undefined) {
@@ -190,6 +203,7 @@ export async function getCharacterizationCohortContinuous({
   targetIds = null,
   databaseIds = null,
   minThreshold = 0,
+  minPriorObservation = null,
 }: CharacterizationCohortOptions): Promise<CharacterizationCohortContinuousResult> {
   let counts = await getCharacterizationTargetCohortCounts({
     schema,
@@ -198,6 +212,7 @@ export async function getCharacterizationCohortContinuous({
     databaseTable,
     targetIds,
     databaseIds,
+    minPriorObservation,
   });
 
   if (targetIds !== null && targetIds !== undefined) {

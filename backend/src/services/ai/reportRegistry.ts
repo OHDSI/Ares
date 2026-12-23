@@ -8,7 +8,69 @@ export interface ReportEntry {
   level: ReportLevel;
   description: string;
   keywords: string[];
+  query?: Record<string, string>;
 }
+
+const DOMAIN_TABLES: { domain: string; label: string; keywords: string[] }[] = [
+  {
+    domain: "condition_occurrence",
+    label: "Condition Occurrence",
+    keywords: ["conditions", "condition occurrence", "diagnoses", "diseases"],
+  },
+  {
+    domain: "condition_era",
+    label: "Condition Era",
+    keywords: ["condition era"],
+  },
+  {
+    domain: "drug_exposure",
+    label: "Drug Exposure",
+    keywords: ["drugs", "drug exposure", "medications", "prescriptions"],
+  },
+  { domain: "drug_era", label: "Drug Era", keywords: ["drug era"] },
+  {
+    domain: "visit_occurrence",
+    label: "Visit Occurrence",
+    keywords: ["visits", "visit occurrence", "encounters", "hospitalizations"],
+  },
+  {
+    domain: "visit_detail",
+    label: "Visit Detail",
+    keywords: ["visit detail"],
+  },
+  {
+    domain: "measurement",
+    label: "Measurement",
+    keywords: ["measurements", "lab results", "lab tests"],
+  },
+  {
+    domain: "observation",
+    label: "Observation",
+    keywords: ["observations", "observation domain"],
+  },
+  {
+    domain: "procedure_occurrence",
+    label: "Procedure Occurrence",
+    keywords: ["procedures", "procedure occurrence", "surgeries"],
+  },
+  {
+    domain: "device_exposure",
+    label: "Device Exposure",
+    keywords: ["devices", "device exposure"],
+  },
+];
+
+const domainTableEntries: ReportEntry[] = DOMAIN_TABLES.map(
+  ({ domain, label, keywords }) => ({
+    id: `domainTable:${domain}`,
+    routeName: "domainTable",
+    source: "classic",
+    level: "release",
+    description: `${label} table for this release: every concept with its number and percentage of persons, drilling down into a per-concept report.`,
+    keywords,
+    query: { domain },
+  }),
+);
 
 export const reportRegistry: ReportEntry[] = [
   // --- network level (frontend routes.ts: children of "/network") ---
@@ -187,6 +249,7 @@ export const reportRegistry: ReportEntry[] = [
     keywords: [
       "domain density",
       "network domain density",
+      "network data density",
       "records per domain across sources",
       "compare record density across sources",
       "data volume by domain across network",
@@ -279,6 +342,7 @@ export const reportRegistry: ReportEntry[] = [
       "ethnicity",
       "year of birth",
       "how many people",
+      "patients",
       "population pyramid",
     ],
   },
@@ -291,6 +355,7 @@ export const reportRegistry: ReportEntry[] = [
       "Full Data Quality Dashboard (DQD) results for this specific release: an overview summary, run metadata, the detailed check-by-check results table (status, table, field, check name, category, subcategory, check level), and a pivot table for slicing results.",
     keywords: [
       "data quality",
+      "quality",
       "dqd",
       "quality checks",
       "quality results",
@@ -471,6 +536,8 @@ export const reportRegistry: ReportEntry[] = [
     ],
   },
 
+  ...domainTableEntries,
+
   // --- Strategus (Postgres-backed) ---
   {
     id: "characterizationHome",
@@ -496,16 +563,65 @@ export function getReportEntry(id: string): ReportEntry | undefined {
   return reportRegistry.find((entry) => entry.id === id);
 }
 
-export function matchRegistry(query: string): ReportEntry[] {
-  const needle = query.trim().toLowerCase();
-  if (!needle) return [];
+const STOPWORDS = new Set(
+  "a an and are at by do does for from how i in is it me my of on or per report reports see show that the there this to what where which with".split(
+    " ",
+  ),
+);
+
+const WEAK_WORDS = new Set(
+  "access count concept data frequency number record source table trend time".split(
+    " ",
+  ),
+);
+const WEAK_WEIGHT = 0.25;
+const MIN_SCORE = 0.3;
+
+function tokenize(text: string): Set<string> {
+  const words = text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return new Set(
+    words
+      .filter((word) => !STOPWORDS.has(word))
+      .map((word) => {
+        if (word.length > 4 && word.endsWith("ies"))
+          return `${word.slice(0, -3)}y`;
+        if (word.length > 3 && word.endsWith("s") && !/(ss|is|us)$/.test(word))
+          return word.slice(0, -1);
+        return word;
+      }),
+  );
+}
+
+function weigh(tokens: Iterable<string>): number {
+  let total = 0;
+  for (const token of tokens) total += WEAK_WORDS.has(token) ? WEAK_WEIGHT : 1;
+  return total;
+}
+
+export function matchRegistry(
+  query: string,
+  { preferSingleSource = false }: { preferSingleSource?: boolean } = {},
+): ReportEntry[] {
+  const queryTokens = tokenize(query);
+  if (queryTokens.size === 0) return [];
+  const queryWeight = weigh(queryTokens);
+
   return reportRegistry
-    .map((entry) => ({
-      entry,
-      score: entry.keywords.filter((keyword) => needle.includes(keyword))
-        .length,
-    }))
-    .filter(({ score }) => score > 0)
+    .map((entry) => {
+      const scores = entry.keywords.map((keyword) => {
+        const keywordTokens = tokenize(keyword);
+        const shared = weigh(
+          [...keywordTokens].filter((token) => queryTokens.has(token)),
+        );
+        const keywordWeight = weigh(keywordTokens);
+        const overlap = (2 * shared) / (queryWeight + keywordWeight);
+        return shared > 0 && shared === keywordWeight ? overlap + 1 : overlap;
+      });
+      const best = Math.max(...scores);
+      const penalty = preferSingleSource && entry.level === "network" ? 0.2 : 0;
+      return { entry, best, score: best - penalty };
+    })
+    .filter(({ best }) => best >= MIN_SCORE)
     .sort((a, b) => b.score - a.score)
     .map(({ entry }) => entry);
 }

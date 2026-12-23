@@ -72,6 +72,7 @@ export interface CharacterizationCohortOptions extends CharacterizationBaseOptio
   targetIds?: number[] | null;
   databaseIds?: string[] | null;
   minThreshold?: number;
+  minPriorObservation?: number | null;
 }
 
 export interface OutcomeAvailabilityOptions extends CharacterizationBaseOptions {

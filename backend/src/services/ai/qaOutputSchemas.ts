@@ -14,6 +14,8 @@ import { z } from "zod";
 const orAny = <T extends z.ZodTypeAny>(schema: T) =>
   z.union([schema, z.literal("Any")]);
 
+const maskable = z.union([z.number(), z.string()]);
+
 const parsedCovariateName = z.object({
   domain: z.string().nullable(),
   concept: z.string().nullable(),
@@ -41,12 +43,12 @@ const binaryRiskFactorResult = z.object({
   covariateId: z.number(),
   // adapters/v2/riskFactors.ts derives these via a windowed
   // MAX(CASE WHEN ... END) with no ELSE - null when the condition is false.
-  casePersonCount: z.number().nullable(),
-  nonCasePersonCount: z.number().nullable(),
-  caseCount: z.number(),
-  caseAverage: z.number(),
-  nonCaseCount: z.number(),
-  nonCaseAverage: z.number(),
+  casePersonCount: maskable.nullable(),
+  nonCasePersonCount: maskable.nullable(),
+  caseCount: maskable,
+  caseAverage: maskable,
+  nonCaseCount: maskable,
+  nonCaseAverage: maskable,
   // adapters/v2/riskFactors.ts normalizes the raw standardized_mean_difference
   // column (which can be NaN, not just null/undefined - 0/0 in the pooled-SD
   // calculation) to 0, matching v1's own divide-by-zero guard. Always a real number.
@@ -70,7 +72,7 @@ const continuousRiskFactorResult = z.object({
   riskWindowEnd: z.number(),
   startAnchor: z.string(),
   endAnchor: z.string(),
-  targetCountValue: z.number(),
+  targetCountValue: maskable,
   targetMinValue: z.number(),
   targetMaxValue: z.number(),
   targetAverageValue: z.number(),
@@ -80,7 +82,7 @@ const continuousRiskFactorResult = z.object({
   targetP25Value: z.number(),
   targetP75Value: z.number(),
   targetP90Value: z.number(),
-  caseCountValue: z.number(),
+  caseCountValue: maskable,
   caseMinValue: z.number(),
   caseMaxValue: z.number(),
   caseAverageValue: z.number(),
@@ -116,8 +118,8 @@ const binaryCaseSeriesResult = z.object({
   startAnchor: z.string(),
   riskWindowEnd: z.number(),
   endAnchor: z.string(),
-  sumValue: z.number(),
-  averageValue: z.number(),
+  sumValue: maskable,
+  averageValue: maskable,
 });
 
 // getContinuousCaseSeries is typed `Record<string, unknown>[]` in
@@ -146,7 +148,7 @@ const continuousCaseSeriesResult = z
     startAnchor: z.string(),
     riskWindowEnd: z.number(),
     endAnchor: z.string(),
-    countValue: z.number().nullable(),
+    countValue: maskable.nullable(),
     minValue: z.number(),
     maxValue: z.number(),
     averageValue: z.number(),
@@ -168,8 +170,8 @@ const caseCountResult = z.object({
   outcomeId: z.number(),
   // adapters/v2/riskFactors.ts derives these via
   // MAX(CASE WHEN ... END) with no ELSE - null when the condition is false.
-  rowCount: z.number().nullable(),
-  personCount: z.number().nullable(),
+  rowCount: maskable.nullable(),
+  personCount: maskable.nullable(),
   minPriorObservation: z.number(),
   outcomeWashoutDays: z.number(),
   riskWindowStart: z.number(),
@@ -185,9 +187,9 @@ const caseTargetCountResult = z.object({
   targetId: z.number(),
   outcomeName: z.string(),
   outcomeId: z.number(),
-  rowCount: z.number(),
-  personCount: z.number(),
-  withoutExcludedPersonCount: z.number(),
+  rowCount: maskable,
+  personCount: maskable,
+  withoutExcludedPersonCount: maskable,
   minPriorObservation: z.number(),
   outcomeWashoutDays: z.number(),
 });
@@ -214,16 +216,17 @@ const incidenceRateResult = z.object({
   tarStartOffset: orAny(z.number()),
   tarEndWith: orAny(z.string()),
   tarEndOffset: orAny(z.number()),
-  personsAtRiskPe: orAny(z.number()),
-  personsAtRisk: orAny(z.number()),
-  personDaysPe: orAny(z.number()),
-  personDays: orAny(z.number()),
-  personOutcomesPe: orAny(z.number()),
-  personOutcomes: orAny(z.number()),
-  outcomesPe: orAny(z.number()),
-  outcomes: orAny(z.number()),
-  incidenceProportionP100p: z.number(),
-  incidenceRateP100py: z.number(),
+  personsAtRiskPe: orAny(maskable),
+  personsAtRisk: orAny(maskable),
+  personDaysPe: orAny(maskable),
+  personDays: orAny(maskable),
+  personOutcomesPe: orAny(maskable),
+  personOutcomes: orAny(maskable),
+  outcomesPe: orAny(maskable),
+  outcomes: orAny(maskable),
+  incidenceProportionP100p: maskable,
+  incidenceRateP100py: maskable,
+  tar: z.string(),
 });
 
 const timeToEventResult = z.object({
@@ -236,7 +239,7 @@ const timeToEventResult = z.object({
   outcomeType: z.string(),
   targetOutcomeType: z.string(),
   timeToEvent: z.number(),
-  numEvents: z.number(),
+  numEvents: maskable,
   timeScale: z.string(),
 });
 
@@ -249,43 +252,47 @@ const deChallengeRechallengeResult = z.object({
   outcomeId: z.number(),
   dechallengeStopInterval: z.number(),
   dechallengeEvaluationWindow: z.number(),
-  numExposureEras: z.number(),
-  numPersonsExposed: z.number(),
-  numCases: z.number(),
-  dechallengeAttempt: z.number(),
-  dechallengeFail: z.number(),
-  dechallengeSuccess: z.number(),
-  rechallengeAttempt: z.number(),
-  rechallengeFail: z.number(),
-  rechallengeSuccess: z.number(),
-  pctDechallengeAttempt: z.number(),
-  pctDechallengeFail: z.number(),
-  pctDechallengeSuccess: z.number(),
-  pctRechallengeAttempt: z.number(),
-  pctRechallengeFail: z.number(),
-  pctRechallengeSuccess: z.number(),
+  numExposureEras: maskable,
+  numPersonsExposed: maskable,
+  numCases: maskable,
+  dechallengeAttempt: maskable,
+  dechallengeFail: maskable,
+  dechallengeSuccess: maskable,
+  rechallengeAttempt: maskable,
+  rechallengeFail: maskable,
+  rechallengeSuccess: maskable,
+  pctDechallengeAttempt: maskable,
+  pctDechallengeFail: maskable,
+  pctDechallengeSuccess: maskable,
+  pctRechallengeAttempt: maskable,
+  pctRechallengeFail: maskable,
+  pctRechallengeSuccess: maskable,
 });
 
-// Has a `[key: string]: unknown` index signature in characterization.ts -
-// passthrough so extra columns survive instead of being stripped.
-const deChallengeFailRow = z
-  .object({
-    databaseId: z.string(),
-    databaseName: z.string(),
-    targetId: z.number(),
-    outcomeId: z.number(),
-    subjectId: z.number(),
-    dechallengeStopInterval: z.number(),
-    dechallengeEvaluationWindow: z.number(),
-  })
-  .passthrough();
+const deChallengeFailCase = z.object({
+  person: z.number(),
+  dechallengeExposureNumber: z.number(),
+  dechallengeExposureStartDateOffset: z.number().nullable(),
+  dechallengeExposureEndDateOffset: z.number().nullable(),
+  dechallengeOutcomeNumber: z.number(),
+  dechallengeOutcomeStartDateOffset: z.number().nullable(),
+  rechallengeExposureNumber: z.number(),
+  rechallengeExposureStartDateOffset: z.number().nullable(),
+  rechallengeExposureEndDateOffset: z.number().nullable(),
+  rechallengeOutcomeNumber: z.number(),
+  rechallengeOutcomeStartDateOffset: z.number().nullable(),
+});
 
 // Has a `[key: string]: unknown` index signature in characterization.ts -
 // passthrough so extra columns survive instead of being stripped.
 const outcomeAvailabilityResult = z
   .object({
-    targetId: z.number(),
     outcomeId: z.number(),
+    hasDechalData: z.boolean(),
+    hasRiskFactorData: z.boolean(),
+    hasCaseSeriesData: z.boolean(),
+    hasTimeToEventData: z.boolean(),
+    hasIncidenceData: z.boolean(),
   })
   .passthrough();
 
@@ -312,6 +319,34 @@ const annotationScope = z.object({
   release: z.array(z.string()).default([]),
 });
 
+const comparisonGroup = z.object({
+  group: z.string(),
+  source: z.string(),
+  cohort: z.string(),
+  minPriorObservation: z.number(),
+  persons: z.number().nullable(),
+});
+
+const comparisonRow = z.object({
+  covariateId: z.number(),
+  covariateName: z.string(),
+  SMD: z.number().nullable(),
+  absSMD: z.number().nullable(),
+  values: z.array(
+    z.object({ group: z.string() }).catchall(maskable.nullable()),
+  ),
+});
+
+const comparisonOutput = {
+  schema: z.string(),
+  covariateType: z.enum(["binary", "continuous"]),
+  note: z.string(),
+  groups: z.array(comparisonGroup),
+  result: z.array(comparisonRow),
+  totalCount: z.number(),
+  sourceUrl: z.string(),
+};
+
 export const qaOutputSchemas = {
   navigate: {
     report: z.string(),
@@ -328,11 +363,12 @@ export const qaOutputSchemas = {
         source: z.string(),
         tar: z.string(),
         washout: z.number(),
+        minPriorObservation: z.number(),
         riskWindowStart: z.number(),
         riskWindowEnd: z.number(),
         startAnchor: z.string(),
         endAnchor: z.string(),
-        personCount: z.number().nullable(),
+        personCount: maskable.nullable(),
       }),
     ),
     sourceUrl: z.string(),
@@ -347,7 +383,8 @@ export const qaOutputSchemas = {
     endAnchor: z.string().nullable(),
     schema: z.string(),
     note: z.string(),
-    result: z.array(binaryRiskFactorResult).nullable(),
+    result: z.array(binaryRiskFactorResult),
+    totalCount: z.number(),
     sourceUrl: z.string(),
   },
   qa_continuousRiskFactors: {
@@ -360,7 +397,8 @@ export const qaOutputSchemas = {
     endAnchor: z.string().nullable(),
     schema: z.string(),
     note: z.string(),
-    result: z.array(continuousRiskFactorResult).nullable(),
+    result: z.array(continuousRiskFactorResult),
+    totalCount: z.number(),
     sourceUrl: z.string(),
   },
   qa_incidenceRates: {
@@ -374,6 +412,7 @@ export const qaOutputSchemas = {
     schema: z.string(),
     note: z.string(),
     result: z.array(incidenceRateResult),
+    totalCount: z.number(),
     sourceUrl: z.string(),
   },
   qa_caseCounts: {
@@ -409,6 +448,7 @@ export const qaOutputSchemas = {
     schema: z.string(),
     note: z.string(),
     result: z.array(binaryCaseSeriesResult),
+    totalCount: z.number(),
     sourceUrl: z.string(),
   },
   qa_continuousCaseSeries: {
@@ -422,6 +462,7 @@ export const qaOutputSchemas = {
     schema: z.string(),
     note: z.string(),
     result: z.array(continuousCaseSeriesResult),
+    totalCount: z.number(),
     sourceUrl: z.string(),
   },
   qa_dechallengeRechallenge: {
@@ -441,7 +482,9 @@ export const qaOutputSchemas = {
     dechallengeStopInterval: z.number(),
     dechallengeEvaluationWindow: z.number(),
     note: z.string(),
-    result: z.array(deChallengeFailRow),
+    result: z.array(deChallengeFailCase),
+    totalCount: z.number(),
+    personCount: z.number(),
     sourceUrl: z.string(),
   },
   qa_timeToEventSources: {
@@ -452,7 +495,7 @@ export const qaOutputSchemas = {
     options: z.array(
       z.object({
         source: z.string(),
-        totalEvents: z.number(),
+        totalEvents: maskable,
       }),
     ),
     sourceUrl: z.string(),
@@ -464,7 +507,19 @@ export const qaOutputSchemas = {
     schema: z.string(),
     note: z.string(),
     result: z.array(timeToEventResult),
+    totalCount: z.number(),
     sourceUrl: z.string(),
+  },
+  qa_databaseComparison: {
+    target: z.string(),
+    minThreshold: z.number(),
+    ...comparisonOutput,
+  },
+  qa_cohortComparison: {
+    target: z.string(),
+    comparator: z.string(),
+    source: z.string(),
+    ...comparisonOutput,
   },
   qa_outcomeDataAvailability: {
     target: z.string(),

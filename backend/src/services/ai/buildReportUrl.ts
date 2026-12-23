@@ -17,6 +17,11 @@ export interface BuildReportUrlParams {
   outcomeIds?: number[] | undefined;
   /** Strategus database_id — only read by the riskFactors tab, to preselect a single data source. */
   databaseId?: string | undefined;
+  databaseIds?: string[] | undefined;
+  comparatorId?: number | undefined;
+  dbThresh?: number | undefined;
+  dbView?: number | undefined;
+  ccView?: number | undefined;
   /** Exact TAR label (matches ARES's own TAR dropdown and qa_riskFactorFilters's "tar" field) — deep-links the riskFactors tab's time-at-risk selection. */
   tar?: string | undefined;
   /** Outcome washout days for the selected TAR — deep-links the riskFactors tab's washout selection. */
@@ -54,21 +59,32 @@ export function buildReportUrl(
       schema: params.schema,
       report: "1",
     };
-    if (params.targetId != null)
+    if (params.targetId !== undefined)
       queryParams["targetId"] = String(params.targetId);
     if (params.tab) queryParams["tab"] = params.tab;
     if (params.outcomeIds?.length)
       queryParams["outcomeIds"] = params.outcomeIds.join(",");
-    else if (params.outcomeId != null)
+    else if (params.outcomeId !== undefined)
       queryParams["outcomeId"] = String(params.outcomeId);
     if (params.databaseId) queryParams["databaseId"] = params.databaseId;
+    if (params.databaseIds?.length)
+      queryParams["databaseIds"] = params.databaseIds.join(",");
+    for (const key of [
+      "comparatorId",
+      "dbThresh",
+      "dbView",
+      "ccView",
+    ] as const) {
+      if (params[key] !== undefined) queryParams[key] = String(params[key]);
+    }
     if (params.tar) queryParams["tar"] = params.tar;
-    if (params.washout != null) queryParams["washout"] = String(params.washout);
+    if (params.washout !== undefined)
+      queryParams["washout"] = String(params.washout);
     const query = new URLSearchParams(queryParams);
     return `${base}#/characterization?${query.toString()}`;
   }
 
-  const queryParams: Record<string, string> = {};
+  const queryParams: Record<string, string> = { ...entry.query };
   if (params.cdm) queryParams["cdm"] = params.cdm;
   if (params.release) queryParams["release"] = params.release;
   if (!params.cdm && params.sourceHint)

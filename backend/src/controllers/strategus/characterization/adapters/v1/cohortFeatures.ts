@@ -1,6 +1,7 @@
 import { queryDb } from "#config/db.js";
 import { parseCovariateNameString } from "../parseCovariateNameString.js";
 import { buildCommonFilterClauses } from "../shared/filterClauses.js";
+import { addOptionalClause } from "#shared/queryHelpers.js";
 import type {
   CharacterizationCohortOptions,
   CharacterizationCohortBinaryResult,
@@ -18,6 +19,7 @@ async function getCharacterizationCohortCounts({
   databaseTable = "database_meta_data",
   targetIds = null,
   databaseIds = null,
+  minPriorObservation = null,
 }: CharacterizationCohortOptions): Promise<Record<string, unknown>[]> {
   const params: NamedParams = {};
   const { targetClause, databaseClause: dbClause } = buildCommonFilterClauses(
@@ -25,6 +27,14 @@ async function getCharacterizationCohortCounts({
     { target: "cc.target_cohort_id", database: "cc.database_id" },
     params,
   );
+
+  const priorObservationClause = addOptionalClause(
+    minPriorObservation !== null,
+    "AND cc.min_prior_observation = @minPriorObservation",
+  );
+  if (minPriorObservation !== null) {
+    params["minPriorObservation"] = minPriorObservation;
+  }
 
   const sql = `
     SELECT
@@ -42,6 +52,7 @@ async function getCharacterizationCohortCounts({
     WHERE cc.cohort_type = 'Target'
       ${targetClause}
       ${dbClause}
+      ${priorObservationClause}
     GROUP BY
       cc.database_id, d.CDM_SOURCE_ABBREVIATION,
       cc.target_cohort_id, cg.cohort_name, cc.min_prior_observation
@@ -61,6 +72,7 @@ export async function getCharacterizationCohortBinary(
     targetIds = null,
     databaseIds = null,
     minThreshold = 0,
+    minPriorObservation = null,
   } = options;
 
   let counts = await getCharacterizationCohortCounts({
@@ -70,6 +82,7 @@ export async function getCharacterizationCohortBinary(
     databaseTable,
     targetIds,
     databaseIds,
+    minPriorObservation,
   });
 
   if (targetIds !== null && targetIds !== undefined) {
@@ -128,7 +141,7 @@ export async function getCharacterizationCohortBinary(
   const merged = rows
     .map((r) => {
       const ref = colRefMap.get(colRefKey(r));
-      return ref ? { ...r, id: ref["id"], n: ref["n"] } : null;
+      return ref ? { ...r, id: ref["id"] } : null;
     })
     .filter((r): r is NonNullable<typeof r> => r !== null) as Record<
     string,
@@ -155,7 +168,6 @@ export async function getCharacterizationCohortBinary(
     const sum = r["sumValue"] as number;
     row[`sumValue_${r["id"]}`] = avg < 0 ? -Math.abs(sum) : sum;
     row[`averageValue_${r["id"]}`] = avg;
-    row[`n_${r["id"]}`] = r["n"];
   }
 
   const res = [...pivotMap.values()];
@@ -164,12 +176,10 @@ export async function getCharacterizationCohortBinary(
     for (const ref of colRef) {
       const avgKey = `averageValue_${ref["id"]}`;
       const sumKey = `sumValue_${ref["id"]}`;
-      const nKey = `n_${ref["id"]}`;
       if (row[avgKey] === null || row[avgKey] === undefined)
         row[avgKey] = -1 * minThreshold;
       if (row[sumKey] === null || row[sumKey] === undefined)
         row[sumKey] = -1 * Math.floor(minThreshold * (ref["n"] as number));
-      if (row[nKey] === null || row[nKey] === undefined) row[nKey] = ref["n"];
     }
   }
 
@@ -178,29 +188,11 @@ export async function getCharacterizationCohortBinary(
   );
   if (colRef.length === 2 && sumCols.length === 2) {
     for (const row of res) {
-      const av1 = row["averageValue_1"] as number;
-      const sv1 = row["sumValue_1"] as number;
-      const n1 = row["n_1"] as number;
-      const av2 = row["averageValue_2"] as number;
-      const sv2 = row["sumValue_2"] as number;
-      const n2 = row["n_2"] as number;
-      const sd1 =
-        ((Math.abs(av1) - 1) ** 2 * Math.abs(sv1) +
-          (Math.abs(av1) - 0) ** 2 * (n1 - Math.abs(sv1))) /
-        n1;
-      const sd2 =
-        ((Math.abs(av2) - 1) ** 2 * Math.abs(sv2) +
-          (Math.abs(av2) - 0) ** 2 * (n2 - Math.abs(sv2))) /
-        n2;
-      const denom = Math.sqrt((sd1 ** 2 + sd2 ** 2) / 2);
-      row["SMD"] = denom === 0 ? 0 : (av1 - av2) / denom;
+      const p1 = Math.abs(row["averageValue_1"] as number);
+      const p2 = Math.abs(row["averageValue_2"] as number);
+      const denom = Math.sqrt((p1 * (1 - p1) + p2 * (1 - p2)) / 2);
+      row["SMD"] = denom === 0 ? 0 : (p1 - p2) / denom;
       row["absSMD"] = Math.abs(row["SMD"] as number);
-    }
-  }
-
-  for (const row of res) {
-    for (const key of Object.keys(row)) {
-      if (key.startsWith("n_")) delete row[key];
     }
   }
 
@@ -221,6 +213,7 @@ export async function getCharacterizationCohortContinuous(
     targetIds = null,
     databaseIds = null,
     minThreshold = 0,
+    minPriorObservation = null,
   } = options;
 
   let counts = await getCharacterizationCohortCounts({
@@ -230,6 +223,7 @@ export async function getCharacterizationCohortContinuous(
     databaseTable,
     targetIds,
     databaseIds,
+    minPriorObservation,
   });
 
   if (targetIds !== null && targetIds !== undefined) {
