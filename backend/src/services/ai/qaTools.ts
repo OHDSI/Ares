@@ -257,6 +257,8 @@ function requireNarrowedOrConfirmed(
   );
 }
 
+const MAX_COMPARED_SOURCES = 50;
+
 export const qaToolSchemas = {
   qa_riskFactorFilters: {
     target: targetArg("diabetes"),
@@ -402,6 +404,7 @@ export const qaToolSchemas = {
     target: targetArg("diabetes"),
     sources: z
       .array(z.string())
+      .max(MAX_COMPARED_SOURCES)
       .optional()
       .describe(
         "Two or more data source names to compare. If the user has not named them, omit this to get the list of available ones.",

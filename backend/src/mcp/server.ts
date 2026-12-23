@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import dbInstance from "#config/duckdbConnection.js";
 import {
@@ -74,10 +74,15 @@ const NAVIGATE_DESCRIPTION = [
 const NARROW_FIRST =
   'Unless the user already named a database and time-at-risk (TAR), call qa_riskFactorFilters first and let them pick; a call with no filters is rejected. Returns the top rows up to "limit" plus totalCount.';
 
+const MAX_TOOL_INPUT_ELEMENTS = 100;
+
 export function createMcpServer(): McpServer {
   const server = new McpServer(
     { name: "ares", version: "0.1.0" },
-    { instructions: ARES_INSTRUCTIONS },
+    {
+      instructions: ARES_INSTRUCTIONS,
+      maxToolInputElements: MAX_TOOL_INPUT_ELEMENTS,
+    },
   );
 
   server.registerTool(
@@ -86,7 +91,7 @@ export function createMcpServer(): McpServer {
       title: "Navigate to an ARES report",
       annotations: { readOnlyHint: true, openWorldHint: false },
       description: NAVIGATE_DESCRIPTION,
-      inputSchema: {
+      inputSchema: z.object({
         report: z
           .string()
           .describe(
@@ -98,8 +103,8 @@ export function createMcpServer(): McpServer {
           .describe(
             "Data source name, if mentioned. ARES matches it by name when the link is opened, and asks the user to pick a source if it matches none or several - so do not claim the source exists.",
           ),
-      },
-      outputSchema: qaOutputSchemas.navigate,
+      }),
+      outputSchema: z.object(qaOutputSchemas.navigate),
     },
     async ({ report, source }) => {
       const candidates = matchRegistry(report, {
@@ -138,8 +143,8 @@ export function createMcpServer(): McpServer {
       title: "Risk factor filter options",
       annotations: { readOnlyHint: true, openWorldHint: false },
       description: `List the database / TAR (time-at-risk) / washout combinations that have data for a target (optionally one outcome), with person counts. Call this before the qa_* risk factor and case series tools unless the user already chose. Show users each option's "source" and its "tar" label verbatim, never the raw riskWindowStart/riskWindowEnd/startAnchor/endAnchor values - those are only for passing to the next tool once the user has picked.`,
-      inputSchema: qaToolSchemas.qa_riskFactorFilters,
-      outputSchema: qaOutputSchemas.qa_riskFactorFilters,
+      inputSchema: z.object(qaToolSchemas.qa_riskFactorFilters),
+      outputSchema: z.object(qaOutputSchemas.qa_riskFactorFilters),
     },
     async (args) => {
       try {
@@ -156,8 +161,8 @@ export function createMcpServer(): McpServer {
       title: "Binary risk factors",
       annotations: { readOnlyHint: true, openWorldHint: false },
       description: `Yes/no covariates whose prevalence differs between people in the target cohort who had the outcome and those who did not, largest standardized mean difference first. Use for "what is associated with Y after X". An unadjusted association, never a cause. ${NARROW_FIRST}`,
-      inputSchema: qaToolSchemas.qa_binaryRiskFactors,
-      outputSchema: qaOutputSchemas.qa_binaryRiskFactors,
+      inputSchema: z.object(qaToolSchemas.qa_binaryRiskFactors),
+      outputSchema: z.object(qaOutputSchemas.qa_binaryRiskFactors),
     },
     async (args) => {
       try {
@@ -174,8 +179,8 @@ export function createMcpServer(): McpServer {
       title: "Incidence rates",
       annotations: { readOnlyHint: true, openWorldHint: false },
       description: `Incidence of an outcome in a target cohort. Returns two different metrics: incidenceProportionP100p (per 100 people) and incidenceRateP100py (per 100 person-years) - always say which one you quote. Ask the user which data source (and subgroup, age group, gender or year) they want first; a call with none of these is rejected. Overall rows come first, up to "limit", plus totalCount.`,
-      inputSchema: qaToolSchemas.qa_incidenceRates,
-      outputSchema: qaOutputSchemas.qa_incidenceRates,
+      inputSchema: z.object(qaToolSchemas.qa_incidenceRates),
+      outputSchema: z.object(qaOutputSchemas.qa_incidenceRates),
     },
     async (args) => {
       try {
@@ -192,8 +197,8 @@ export function createMcpServer(): McpServer {
       title: "Continuous risk factors",
       annotations: { readOnlyHint: true, openWorldHint: false },
       description: `Numeric covariates (age, days, scores) whose average differs between people in the target cohort who had the outcome and those who did not, largest standardized mean difference first. For yes/no covariates use qa_binaryRiskFactors. An unadjusted association, never a cause. ${NARROW_FIRST}`,
-      inputSchema: qaToolSchemas.qa_continuousRiskFactors,
-      outputSchema: qaOutputSchemas.qa_continuousRiskFactors,
+      inputSchema: z.object(qaToolSchemas.qa_continuousRiskFactors),
+      outputSchema: z.object(qaOutputSchemas.qa_continuousRiskFactors),
     },
     async (args) => {
       try {
@@ -211,8 +216,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "Return the number of cases (rows/persons) for a target cohort, optionally narrowed to a specific outcome and/or data source, with a link to the ARES report it's drawn from. Use this for questions like 'how many cases of X are there' or 'how many people had Y after X'. Unlike qa_binaryRiskFactors/qa_continuousRiskFactors this returns one row per risk-window/anchor/database combination (no per-covariate blow-up), so it's usually safe to call unnarrowed - but if the user cares about a specific risk window, offer to call qa_riskFactorFilters first so they can pick from the real options instead of guessing.",
-      inputSchema: qaToolSchemas.qa_caseCounts,
-      outputSchema: qaOutputSchemas.qa_caseCounts,
+      inputSchema: z.object(qaToolSchemas.qa_caseCounts),
+      outputSchema: z.object(qaOutputSchemas.qa_caseCounts),
     },
     async (args) => {
       try {
@@ -230,8 +235,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "Return case counts for a target cohort against an outcome, with and without excluded persons factored in, with a link to the ARES report it's drawn from. Use this for questions like 'how many cases of X remain after applying exclusions'.",
-      inputSchema: qaToolSchemas.qa_caseTargetCounts,
-      outputSchema: qaOutputSchemas.qa_caseTargetCounts,
+      inputSchema: z.object(qaToolSchemas.qa_caseTargetCounts),
+      outputSchema: z.object(qaOutputSchemas.qa_caseTargetCounts),
     },
     async (args) => {
       try {
@@ -248,8 +253,8 @@ export function createMcpServer(): McpServer {
       title: "Binary case series features",
       annotations: { readOnlyHint: true, openWorldHint: false },
       description: `Yes/no covariates among people who HAD the outcome, in three phases: Before target entry, During (target entry to outcome) and After the outcome. Use for "what did these patients have or take before/during/after". There is no comparison group, so it cannot show association - use qa_binaryRiskFactors for that. ${NARROW_FIRST}`,
-      inputSchema: qaToolSchemas.qa_binaryCaseSeries,
-      outputSchema: qaOutputSchemas.qa_binaryCaseSeries,
+      inputSchema: z.object(qaToolSchemas.qa_binaryCaseSeries),
+      outputSchema: z.object(qaOutputSchemas.qa_binaryCaseSeries),
     },
     async (args) => {
       try {
@@ -266,8 +271,8 @@ export function createMcpServer(): McpServer {
       title: "Continuous case series features",
       annotations: { readOnlyHint: true, openWorldHint: false },
       description: `Numeric covariates among people who HAD the outcome, in the same Before/During/After phases as qa_binaryCaseSeries. There is no comparison group, so it cannot show association - use qa_continuousRiskFactors for that. ${NARROW_FIRST}`,
-      inputSchema: qaToolSchemas.qa_continuousCaseSeries,
-      outputSchema: qaOutputSchemas.qa_continuousCaseSeries,
+      inputSchema: z.object(qaToolSchemas.qa_continuousCaseSeries),
+      outputSchema: z.object(qaOutputSchemas.qa_continuousCaseSeries),
     },
     async (args) => {
       try {
@@ -285,8 +290,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "Return dechallenge/rechallenge counts for a target drug exposure cohort, optionally narrowed to a specific outcome and/or data source — a pharmacovigilance signal-detection pattern (how often stopping the drug near the outcome, then restarting it, precedes the outcome recurring), NOT a causality determination on its own. Use this for questions like 'what happens if patients stop and restart X, does Y recur' — phrase the answer as an observed pattern/count, never as proof the drug causes the outcome. See the result's \"note\" field for exactly what the attempt/success/fail counts mean. If the user cares about one specific data source, pass source to narrow it rather than getting every source's rows back.",
-      inputSchema: qaToolSchemas.qa_dechallengeRechallenge,
-      outputSchema: qaOutputSchemas.qa_dechallengeRechallenge,
+      inputSchema: z.object(qaToolSchemas.qa_dechallengeRechallenge),
+      outputSchema: z.object(qaOutputSchemas.qa_dechallengeRechallenge),
     },
     async (args) => {
       try {
@@ -304,8 +309,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "De-identified timelines of the failed cases behind one dechallenge/rechallenge result: when each person's exposures and outcomes started and ended, in days from first exposure - the same data as the ARES 'Failed Dechallenge Cases' chart. For counts and percentages use qa_dechallengeRechallenge instead. Requires target, outcome and data source. Leave stopInterval/evaluationWindow unset unless you have exact values from a prior qa_dechallengeRechallenge result.",
-      inputSchema: qaToolSchemas.qa_dechallengeRechallengeFails,
-      outputSchema: qaOutputSchemas.qa_dechallengeRechallengeFails,
+      inputSchema: z.object(qaToolSchemas.qa_dechallengeRechallengeFails),
+      outputSchema: z.object(qaOutputSchemas.qa_dechallengeRechallengeFails),
     },
     async (args) => {
       try {
@@ -323,8 +328,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "Return which data sources actually have time-to-event data for a target (optionally narrowed to an outcome), each with its total event count as a rough sense of data volume - a cheap discovery call, not the full histogram. NOTE: this is a different set of sources than qa_riskFactorFilters returns - a database can have risk-factor data without time-to-event data, or vice versa, so don't substitute one for the other. Call this before qa_timeToEvent unless the user already named a specific data source.",
-      inputSchema: qaToolSchemas.qa_timeToEventSources,
-      outputSchema: qaOutputSchemas.qa_timeToEventSources,
+      inputSchema: z.object(qaToolSchemas.qa_timeToEventSources),
+      outputSchema: z.object(qaOutputSchemas.qa_timeToEventSources),
     },
     async (args) => {
       try {
@@ -341,8 +346,8 @@ export function createMcpServer(): McpServer {
       title: "Time to event",
       annotations: { readOnlyHint: true, openWorldHint: false },
       description: `Histogram of how long after target cohort entry the outcome occurs - not a survival curve, hazard or causal claim. Use for "how long after X does Y happen". Call qa_timeToEventSources first unless the user named a data source; a call without source is rejected. Returns whole histograms up to "limit" rows, plus totalCount.`,
-      inputSchema: qaToolSchemas.qa_timeToEvent,
-      outputSchema: qaOutputSchemas.qa_timeToEvent,
+      inputSchema: z.object(qaToolSchemas.qa_timeToEvent),
+      outputSchema: z.object(qaOutputSchemas.qa_timeToEvent),
     },
     async (args) => {
       try {
@@ -360,8 +365,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "Compare the characteristics of ONE cohort between two or more data sources, e.g. 'how do diabetes patients differ between Optum and CPRD'. Largest differences first, up to 'limit', plus totalCount.",
-      inputSchema: qaToolSchemas.qa_databaseComparison,
-      outputSchema: qaOutputSchemas.qa_databaseComparison,
+      inputSchema: z.object(qaToolSchemas.qa_databaseComparison),
+      outputSchema: z.object(qaOutputSchemas.qa_databaseComparison),
     },
     async (args) => {
       try {
@@ -379,8 +384,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "Compare the characteristics of TWO cohorts within one data source, e.g. 'how do ACE inhibitor users differ from beta blocker users'. Not for people with vs without an outcome - use qa_binaryRiskFactors for that. Largest differences first, up to 'limit', plus totalCount.",
-      inputSchema: qaToolSchemas.qa_cohortComparison,
-      outputSchema: qaOutputSchemas.qa_cohortComparison,
+      inputSchema: z.object(qaToolSchemas.qa_cohortComparison),
+      outputSchema: z.object(qaOutputSchemas.qa_cohortComparison),
     },
     async (args) => {
       try {
@@ -398,8 +403,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "Return which analysis types have data available for a specific target/outcome pair, with a link to the ARES report it's drawn from. Use this to check whether an outcome has been analyzed for a target at all, before asking a more specific numeric question about it.",
-      inputSchema: qaToolSchemas.qa_outcomeDataAvailability,
-      outputSchema: qaOutputSchemas.qa_outcomeDataAvailability,
+      inputSchema: z.object(qaToolSchemas.qa_outcomeDataAvailability),
+      outputSchema: z.object(qaOutputSchemas.qa_outcomeDataAvailability),
     },
     async (args) => {
       try {
@@ -417,8 +422,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "List the cohorts (targets) available in the Strategus Characterization module, with flags for which analysis types have data for each (risk factors, dechallenge/rechallenge, time-to-event, incidence, case series, database comparison, cohort comparison), plus a link to the ARES Characterization report for this release. Use this BEFORE calling a qa_* characterization tool if you're not certain of the exact cohort name, or if the user's target/outcome name is vague or might match multiple cohorts - this avoids guessing at a name and getting an ambiguous-match or not-found error.",
-      inputSchema: qaToolSchemas.list_characterization_cohorts,
-      outputSchema: qaOutputSchemas.list_characterization_cohorts,
+      inputSchema: z.object(qaToolSchemas.list_characterization_cohorts),
+      outputSchema: z.object(qaOutputSchemas.list_characterization_cohorts),
     },
     async (args) => {
       try {
@@ -436,8 +441,8 @@ export function createMcpServer(): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
       description:
         "List the outcomes with analyzable data for a specific target cohort in the Strategus Characterization module, with flags for which analysis types have data for each, plus a link to the ARES Characterization report for this release. Use this to discover valid outcome names for a target before calling a qa_* characterization tool with an outcome argument.",
-      inputSchema: qaToolSchemas.list_characterization_outcomes,
-      outputSchema: qaOutputSchemas.list_characterization_outcomes,
+      inputSchema: z.object(qaToolSchemas.list_characterization_outcomes),
+      outputSchema: z.object(qaOutputSchemas.list_characterization_outcomes),
     },
     async (args) => {
       try {
@@ -485,7 +490,7 @@ export function createMcpServer(): McpServer {
         annotations: { readOnlyHint: true, openWorldHint: false },
         description:
           "Search notes and comments that ARES users have left on charts and reports. Matches any of the search words against the note text, its title/description, and the report/domain/chart it's attached to - not an exact-phrase match, so pass one or a few plain keywords rather than a full sentence. Omit the query entirely to list the most recent annotations instead of searching. Each result includes the exact data source/release it's scoped to (when recorded) and, where resolvable, a direct link to that report - relay that url verbatim rather than the navigate tool's link when both are available, since this one is precise to the annotation's actual source/release rather than a default landing page. Use this when the user asks what's been noted, discussed, or flagged about a topic, chart, or report - not for computed characterization numbers (use a qa_* tool) and not for finding where a report lives with nothing already noted about it (use navigate). An empty result means no matching annotation exists, not that the tool failed.",
-        inputSchema: {
+        inputSchema: z.object({
           query: z
             .string()
             .optional()
@@ -499,8 +504,8 @@ export function createMcpServer(): McpServer {
             .max(100)
             .optional()
             .describe("Max number of results to return, default 10"),
-        },
-        outputSchema: qaOutputSchemas.search_annotations,
+        }),
+        outputSchema: z.object(qaOutputSchemas.search_annotations),
       },
       async ({ query, limit }) => {
         const connection = await dbInstance.connect();
@@ -519,7 +524,7 @@ export function createMcpServer(): McpServer {
               domain: a.domainName,
               chart: a.chartName,
               createdBy: a.createdBy,
-              createdAt: a.createdAt,
+              createdAt: new Date(a.createdAt).toISOString(),
               scope: a.scope,
               url: buildAnnotationUrl(a),
             })),

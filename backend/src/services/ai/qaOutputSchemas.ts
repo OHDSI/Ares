@@ -555,7 +555,7 @@ export const qaOutputSchemas = {
         domain: z.string().nullable(),
         chart: z.string(),
         createdBy: z.string(),
-        createdAt: z.number(),
+        createdAt: z.string(),
         scope: annotationScope.nullable(),
         url: z.string().nullable(),
       }),
